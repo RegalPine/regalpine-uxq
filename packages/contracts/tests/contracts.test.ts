@@ -172,6 +172,10 @@ describe('唯一 Schema 与判别联合', () => {
       () => parseContract('ExecutionProfile', { ...profile, maxRedirects: 11 }),
       'SCHEMA_VALIDATION',
     );
+    rejectsCode(
+      () => parseContract('ExecutionProfile', { ...profile, maxRedirects: 1 }),
+      'SCHEMA_VALIDATION',
+    );
   });
 });
 

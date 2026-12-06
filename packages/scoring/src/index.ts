@@ -1,10 +1,11 @@
-import { digest, invariant, newId } from '@uxq/core';
+import { digest, invariant, newId, UxqError } from '@uxq/core';
 import type {
   ScoringPolicy, ScoreBinding, MetricResult, ScoreResult, DimensionResult,
   EvaluationResult, Coverage, DimensionId, RuleResult, RiskConstraint,
   NormalizationResult, PassCriteria,
 } from '@uxq/contracts';
 import { assertPolicy, assertCoverage } from '@uxq/contracts';
+import { scoreLimitationTag, hasImputedLimitation } from './missing.js';
 
 /** 将指标值标准化到 0–100 分，返回状态化结果。 */
 export function normalizeWithValue(binding: ScoreBinding, rawValue: number): NormalizationResult {
@@ -133,9 +134,11 @@ export function aggregateDimension(policy: ScoringPolicy, dimensionId: Dimension
     id: newId('dimension'), schemaVersion: '1.0.0' as const, createdAt: now, runId, dimensionId,
     scoreResultIds: scored.map((score) => score.id),
     excludedMetricIds: scores.filter((score) => score.status !== 'SCORED').map((score) => score.metricId),
-    coverage, weight: config.weight, limitations: [] as string[],
+    coverage, weight: config.weight, limitations: scores
+      .filter((score) => score.status !== 'SCORED')
+      .map((score) => scoreLimitationTag(score.status)),
   };
-  const blocked = shouldBlockAggregation(policy, coverage, applicable, scored.length);
+  const blocked = shouldBlockAggregation(policy, coverage, applicable, scored.length, config.minimumCoverage);
   if (!totalWeight || blocked) {
     return { ...base, status: 'INSUFFICIENT_INPUTS', reason: '有效评分输入或维度覆盖率不足' };
   }
@@ -143,19 +146,28 @@ export function aggregateDimension(policy: ScoringPolicy, dimensionId: Dimension
   return { ...base, status: 'SCORED', value: Math.round(value * 100) / 100 };
 }
 
+/** 有效最低覆盖率：取全局与维度阈值中的较严者（UXQ-IMP-01-02 §10.5）。 */
+export function effectiveMinimumCoverage(
+  policyMinCoverage: number,
+  dimensionMinCoverage?: number,
+): number {
+  return Math.max(policyMinCoverage, dimensionMinCoverage ?? 0);
+}
+
 /** 根据缺失值策略决定是否阻塞聚合。 */
-function shouldBlockAggregation(policy: ScoringPolicy, coverage: Coverage, applicable: number, scored: number): boolean {
+function shouldBlockAggregation(policy: ScoringPolicy, coverage: Coverage, applicable: number, scored: number, dimensionMinCoverage?: number): boolean {
+  const threshold = effectiveMinimumCoverage(policy.minimumCoverage, dimensionMinCoverage);
   switch (policy.missingPolicy) {
     case 'BLOCK_AGGREGATION':
-      return scored < applicable || (coverage.ratio ?? 0) < policy.minimumCoverage;
+      return scored < applicable || (coverage.ratio ?? 0) < threshold;
     case 'EXCLUDE_WITH_DISCLOSURE':
-      return (coverage.ratio ?? 0) < policy.minimumCoverage;
+      return (coverage.ratio ?? 0) < threshold;
     case 'REPORT_STATUS_ONLY':
       return true; // 只报告状态，不产生分数
     case 'IMPUTE_WITH_METHOD':
-      return (coverage.ratio ?? 0) < policy.minimumCoverage;
+      throw new UxqError('UNSUPPORTED_MISSING_POLICY', '插补策略尚未实现，请改用 EXCLUDE_WITH_DISCLOSURE');
     default:
-      return (coverage.ratio ?? 0) < policy.minimumCoverage;
+      return (coverage.ratio ?? 0) < threshold;
   }
 }
 
@@ -168,6 +180,7 @@ export function checkDuplicateScoring(
   const issues: { layer: number; description: string; metricIds: string[] }[] = [];
 
   // 第一层：同一逻辑指标结果不能重复进入同一聚合节点
+  // 注：由 assertPolicy (invariants.ts:218) 契约层保证；此层为纵深防御。
   const metricIdCounts = new Map<string, number>();
   for (const binding of policy.bindings) {
     metricIdCounts.set(binding.metricId, (metricIdCounts.get(binding.metricId) ?? 0) + 1);
@@ -202,13 +215,43 @@ export function checkDuplicateScoring(
     }
   }
 
-  // 第三层：已包含在维度分数中的指标不再重复进入总体聚合
-  const dimensionMetricIds = new Set(dimensionResults.flatMap(d => d.scoreResultIds));
+  // 第三层：同一 ScoreResult 被多个维度引用（跨维度双计）
+  const scoreIdToDimensions = new Map<string, string[]>();
+  for (const dim of dimensionResults) {
+    for (const scoreId of dim.scoreResultIds) {
+      const existing = scoreIdToDimensions.get(scoreId);
+      if (existing) {
+        existing.push(dim.dimensionId);
+      } else {
+        scoreIdToDimensions.set(scoreId, [dim.dimensionId]);
+      }
+    }
+  }
+  for (const [scoreId, dims] of scoreIdToDimensions) {
+    if (dims.length > 1) {
+      const metricIds = dimensionResults
+        .filter((d) => dims.includes(d.dimensionId))
+        .flatMap((d) => d.scoreResultIds.filter((id) => id === scoreId));
+      issues.push({
+        layer: 3,
+        description: `ScoreResult ${scoreId} 被 ${dims.length} 个维度重复引用: ${dims.join(', ')}`,
+        metricIds: [...new Set(metricIds)],
+      });
+    }
+  }
+
+  // 第四层：指标绑定的维度在 dimensionResults 中完全缺失（潜在绕过维度直接进总体）
+  const presentDimensionIds = new Set(dimensionResults.map((d) => d.dimensionId));
   for (const binding of policy.bindings) {
-    const metricResult = metricResults.find(m => m.metricId === binding.metricId);
-    if (metricResult && dimensionMetricIds.has(metricResult.id)) {
-      // 指标已通过维度聚合，不应再直接进入总体聚合
-      // 这里只记录，不阻止（由结算逻辑处理）
+    const metricResult = metricResults.find((m) => m.metricId === binding.metricId);
+    if (!metricResult) continue;
+    // 仅当指标对应的维度在 dimensionResults 中不存在，且 policy 声明了维度时，才报告
+    if (policy.dimensions.length > 0 && !presentDimensionIds.has(metricResult.dimensionId)) {
+      issues.push({
+        layer: 4,
+        description: `指标 ${binding.metricId} 的维度 ${metricResult.dimensionId} 未出现在维度结果中`,
+        metricIds: [binding.metricId],
+      });
     }
   }
 
@@ -267,7 +310,7 @@ export function checkPassCriteria(
 
   // 检查是否允许插补分数
   if (!passCriteria.allowImputedScores) {
-    const hasImputed = dimensionResults.some(d => d.limitations.some(l => l.includes('插补')));
+    const hasImputed = dimensionResults.some(d => hasImputedLimitation(d.limitations));
     if (hasImputed) {
       reasons.push('存在插补分数，但合格判定不允许');
     }
@@ -366,7 +409,7 @@ function isEvaluationBlocked(
     case 'REPORT_STATUS_ONLY':
       return true; // 只报告状态，不产生总体结论
     case 'IMPUTE_WITH_METHOD':
-      return (coverage.ratio ?? 0) < policy.minimumCoverage || criticalUnknown;
+      throw new UxqError('UNSUPPORTED_MISSING_POLICY', '插补策略尚未实现，请改用 EXCLUDE_WITH_DISCLOSURE');
     default:
       return (coverage.ratio ?? 0) < policy.minimumCoverage || criticalUnknown ||
         (!policy.allowPartial && !complete) || missingBound;

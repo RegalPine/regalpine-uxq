@@ -16,6 +16,19 @@
     "rootCauseHypothesisIds": {
       "$ref": "#/$defs/IdList"
     },
+    "category": {
+      "enum": [
+        "INTERACTION_DESIGN",
+        "INFORMATION_ARCHITECTURE",
+        "CONTENT_AND_COPY",
+        "ACCESSIBILITY",
+        "ERROR_RECOVERY",
+        "PERFORMANCE",
+        "VISUAL_CONSISTENCY",
+        "RESEARCH_REQUIRED",
+        "TECHNICAL_INVESTIGATION"
+      ]
+    },
     "description": {
       "$ref": "#/$defs/Text"
     },
@@ -35,6 +48,7 @@
   "required": [
     "findingIds",
     "rootCauseHypothesisIds",
+    "category",
     "description",
     "expectedOutcomes",
     "verificationPlanIds",

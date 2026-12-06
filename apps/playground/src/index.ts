@@ -10,6 +10,7 @@ import { Command } from 'commander';
 import chalk from 'chalk';
 import { normalize } from '@uxq/scoring';
 import { evaluateExpression } from '@uxq/rules';
+import { dimensionName } from '@uxq/contracts';
 import type {
   ScoreBinding,
   ScoringPolicy,
@@ -593,7 +594,7 @@ function buildScoringScenarios(): Record<
       dimensions: [
         {
           dimensionId: 'D01',
-          name: '任务效率',
+          name: dimensionName('D01'),
           weight: 0.25,
           score: 92,
           metrics: [
@@ -603,7 +604,7 @@ function buildScoringScenarios(): Record<
         },
         {
           dimensionId: 'D02',
-          name: '交互质量',
+          name: dimensionName('D02'),
           weight: 0.2,
           score: 88,
           metrics: [
@@ -613,7 +614,7 @@ function buildScoringScenarios(): Record<
         },
         {
           dimensionId: 'D03',
-          name: '认知负担',
+          name: dimensionName('D03'),
           weight: 0.15,
           score: 85,
           metrics: [
@@ -623,21 +624,21 @@ function buildScoringScenarios(): Record<
         },
         {
           dimensionId: 'D04',
-          name: '可访问性',
+          name: dimensionName('D04'),
           weight: 0.15,
           score: 90,
           metrics: [{ metricId: 'a11y-score', weight: 1.0, rawValue: 90, score: 90 }],
         },
         {
           dimensionId: 'D05',
-          name: '包容性',
+          name: dimensionName('D05'),
           weight: 0.15,
           score: 86,
           metrics: [{ metricId: 'i18n-coverage', weight: 1.0, rawValue: 86, score: 86 }],
         },
         {
           dimensionId: 'D06',
-          name: '主观体验',
+          name: dimensionName('D06'),
           weight: 0.1,
           score: 91,
           metrics: [{ metricId: 'sus-score', weight: 1.0, rawValue: 91, score: 91 }],
@@ -650,7 +651,7 @@ function buildScoringScenarios(): Record<
       dimensions: [
         {
           dimensionId: 'D01',
-          name: '任务效率',
+          name: dimensionName('D01'),
           weight: 0.25,
           score: 78,
           metrics: [
@@ -660,7 +661,7 @@ function buildScoringScenarios(): Record<
         },
         {
           dimensionId: 'D02',
-          name: '交互质量',
+          name: dimensionName('D02'),
           weight: 0.2,
           score: 65,
           metrics: [
@@ -670,7 +671,7 @@ function buildScoringScenarios(): Record<
         },
         {
           dimensionId: 'D03',
-          name: '认知负担',
+          name: dimensionName('D03'),
           weight: 0.15,
           score: 70,
           metrics: [
@@ -680,21 +681,21 @@ function buildScoringScenarios(): Record<
         },
         {
           dimensionId: 'D04',
-          name: '可访问性',
+          name: dimensionName('D04'),
           weight: 0.15,
           score: 55,
           metrics: [{ metricId: 'a11y-score', weight: 1.0, rawValue: 55, score: 55 }],
         },
         {
           dimensionId: 'D05',
-          name: '包容性',
+          name: dimensionName('D05'),
           weight: 0.15,
           score: 72,
           metrics: [{ metricId: 'i18n-coverage', weight: 1.0, rawValue: 72, score: 72 }],
         },
         {
           dimensionId: 'D06',
-          name: '主观体验',
+          name: dimensionName('D06'),
           weight: 0.1,
           score: 68,
           metrics: [{ metricId: 'sus-score', weight: 1.0, rawValue: 68, score: 68 }],
@@ -707,7 +708,7 @@ function buildScoringScenarios(): Record<
       dimensions: [
         {
           dimensionId: 'D01',
-          name: '任务效率',
+          name: dimensionName('D01'),
           weight: 0.25,
           score: 45,
           metrics: [
@@ -717,7 +718,7 @@ function buildScoringScenarios(): Record<
         },
         {
           dimensionId: 'D02',
-          name: '交互质量',
+          name: dimensionName('D02'),
           weight: 0.2,
           score: 40,
           metrics: [
@@ -727,7 +728,7 @@ function buildScoringScenarios(): Record<
         },
         {
           dimensionId: 'D03',
-          name: '认知负担',
+          name: dimensionName('D03'),
           weight: 0.15,
           score: 50,
           metrics: [
@@ -737,21 +738,21 @@ function buildScoringScenarios(): Record<
         },
         {
           dimensionId: 'D04',
-          name: '可访问性',
+          name: dimensionName('D04'),
           weight: 0.15,
           score: 30,
           metrics: [{ metricId: 'a11y-score', weight: 1.0, rawValue: 30, score: 30 }],
         },
         {
           dimensionId: 'D05',
-          name: '包容性',
+          name: dimensionName('D05'),
           weight: 0.15,
           score: 55,
           metrics: [{ metricId: 'i18n-coverage', weight: 1.0, rawValue: 55, score: 55 }],
         },
         {
           dimensionId: 'D06',
-          name: '主观体验',
+          name: dimensionName('D06'),
           weight: 0.1,
           score: 35,
           metrics: [{ metricId: 'sus-score', weight: 1.0, rawValue: 35, score: 35 }],

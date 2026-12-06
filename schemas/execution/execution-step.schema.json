@@ -39,10 +39,25 @@
       "$ref": "#/$defs/IdList"
     }
   },
-  "required": ["runId", "stepId", "status", "revision", "attemptIds", "outputIds"],
+  "required": [
+    "runId",
+    "stepId",
+    "status",
+    "revision",
+    "attemptIds",
+    "outputIds"
+  ],
   "$defs": {
     "StepStatus": {
-      "enum": ["PENDING", "RUNNING", "PASSED", "FAILED", "SKIPPED", "BLOCKED", "ERROR"]
+      "enum": [
+        "PENDING",
+        "RUNNING",
+        "PASSED",
+        "FAILED",
+        "SKIPPED",
+        "BLOCKED",
+        "ERROR"
+      ]
     },
     "StepAttempt": {
       "allOf": [
@@ -65,7 +80,12 @@
           "maximum": 10
         },
         "status": {
-          "enum": ["RUNNING", "PASSED", "FAILED", "ERROR"]
+          "enum": [
+            "RUNNING",
+            "PASSED",
+            "FAILED",
+            "ERROR"
+          ]
         },
         "startedAt": {
           "$ref": "#/$defs/Timestamp"
@@ -90,7 +110,15 @@
           "$ref": "#/$defs/IdList"
         }
       },
-      "required": ["runId", "stepId", "number", "status", "startedAt", "evidenceIds", "outputIds"]
+      "required": [
+        "runId",
+        "stepId",
+        "number",
+        "status",
+        "startedAt",
+        "evidenceIds",
+        "outputIds"
+      ]
     },
     "ExecutionEvent": {
       "allOf": [
@@ -163,7 +191,14 @@
           "$ref": "#/$defs/IdList"
         }
       },
-      "required": ["runId", "sequence", "type", "occurredAt", "recordedAt", "outputIds"]
+      "required": [
+        "runId",
+        "sequence",
+        "type",
+        "occurredAt",
+        "recordedAt",
+        "outputIds"
+      ]
     }
   }
 }

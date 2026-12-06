@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { LOCAL_CHECKS } from './quality-gates.mjs';
 
 // 本地门禁证据，不代表未实现的浏览器或领域要求已经通过。
 const artifactRoot = path.resolve('artifacts/verification');
@@ -34,21 +35,8 @@ for (const filename of files.sort()) {
     .update(await readFile(filename))
     .update('\0');
 }
-const checks = [
-  ['format:check'],
-  ['contracts:check'],
-  ['lint'],
-  ['typecheck'],
-  [
-    'exec',
-    'vitest',
-    'run',
-    '--reporter=default',
-    '--reporter=json',
-    '--outputFile=artifacts/verification/unit-tests.json',
-  ],
-  ['build'],
-];
+// 门禁清单来自单一真源 scripts/quality-gates.mjs（RG-01~RG-12 中 local=true 的项）。
+const checks = LOCAL_CHECKS;
 const report = {
   scope: '当前已实现的本地快速、契约、架构、治理、单元和构建门禁；不代表 G1–G3 或 M4 全部达成',
   startedAt: new Date().toISOString(),

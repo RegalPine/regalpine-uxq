@@ -99,13 +99,11 @@ export class PlaywrightBrowserAdapter implements BrowserAdapter {
           await assertBrowserUrl(route.request().url(), profile);
           invariant(profile.allowSideEffects || ['GET', 'HEAD', 'OPTIONS'].includes(route.request().method()),
             'SIDE_EFFECT_DENIED', '非只读网络请求需要 allowSideEffects 授权');
-          // 浏览器内部的重定向不会再次经过 route；按 profile.maxRedirects 控制是否自动跟随。
-          const response = await route.fetch({ maxRedirects: profile.maxRedirects, timeout: profile.stepTimeoutMs });
+          // 重定向一律拒绝；逐跳校验待 egress gateway（Phase 2）。
+          const response = await route.fetch({ maxRedirects: 0, timeout: profile.stepTimeoutMs });
           try {
-            if (profile.maxRedirects === 0) {
-              invariant(response.status() < 300 || response.status() >= 400 || response.status() === 304,
-                'REDIRECT_UNSUPPORTED', '当前采集拒绝 HTTP 重定向；请提供最终授权 URL 或设置 maxRedirects > 0');
-            }
+            invariant(response.status() < 300 || response.status() >= 400 || response.status() === 304,
+              'REDIRECT_UNSUPPORTED', '当前采集拒绝 HTTP 重定向，请提供最终授权 URL');
             await route.fulfill({ response });
           } finally { await response.dispose(); }
         } catch (error) {

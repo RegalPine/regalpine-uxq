@@ -91,7 +91,10 @@
           ]
         }
       },
-      "required": ["stepId", "contract"]
+      "required": [
+        "stepId",
+        "contract"
+      ]
     },
     "PlannedStep": {
       "type": "object",
@@ -242,7 +245,10 @@
           "default": 2000
         },
         "backoff": {
-          "enum": ["FIXED", "EXPONENTIAL"],
+          "enum": [
+            "FIXED",
+            "EXPONENTIAL"
+          ],
           "default": "FIXED"
         },
         "failureMode": {
@@ -250,7 +256,11 @@
           "default": "CONTINUE_INDEPENDENT_STEPS"
         },
         "browser": {
-          "enum": ["chromium", "firefox", "webkit"],
+          "enum": [
+            "chromium",
+            "firefox",
+            "webkit"
+          ],
           "default": "chromium"
         },
         "viewport": {
@@ -266,7 +276,10 @@
           "default": "zh-CN"
         },
         "colorScheme": {
-          "enum": ["light", "dark"],
+          "enum": [
+            "light",
+            "dark"
+          ],
           "default": "light"
         },
         "allowedOrigins": {
@@ -319,13 +332,17 @@
         },
         "maxRedirects": {
           "type": "integer",
-          "minimum": 0,
-          "maximum": 10,
-          "default": 0
+          "const": 0,
+          "default": 0,
+          "description": "强制拒绝自动重定向；逐跳校验待 Phase 2"
         },
         "allowPopup": {
           "type": "boolean",
           "default": false
+        },
+        "authStatePath": {
+          "type": "string",
+          "description": "Playwright storageState JSON 文件路径，用于加载认证状态（cookies + localStorage）"
         }
       },
       "required": [
@@ -434,10 +451,14 @@
           "type": "boolean"
         },
         "maxRedirects": {
-          "type": "integer"
+          "type": "integer",
+          "const": 0
         },
         "allowPopup": {
           "type": "boolean"
+        },
+        "authStatePath": {
+          "type": "string"
         }
       }
     },
@@ -458,10 +479,19 @@
           "$ref": "#/$defs/ExecutionProfile/properties/maxDelayMs"
         },
         "backoff": {
-          "enum": ["FIXED", "EXPONENTIAL"]
+          "enum": [
+            "FIXED",
+            "EXPONENTIAL"
+          ]
         }
       },
-      "required": ["maxAttempts", "retryableErrorCodes", "initialDelayMs", "maxDelayMs", "backoff"]
+      "required": [
+        "maxAttempts",
+        "retryableErrorCodes",
+        "initialDelayMs",
+        "maxDelayMs",
+        "backoff"
+      ]
     },
     "Viewport": {
       "type": "object",
@@ -478,7 +508,10 @@
           "maximum": 4320
         }
       },
-      "required": ["width", "height"]
+      "required": [
+        "width",
+        "height"
+      ]
     }
   }
 }

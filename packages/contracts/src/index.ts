@@ -1,13 +1,15 @@
 import type { DimensionId } from './generated.js';
+import { DIMENSION_NAMES_FROM_CATALOG } from './dimension-catalog.js';
 
-/** 六维名称的统一来源；代码与展示文档共用。 */
-export const DIMENSION_NAMES: Readonly<Record<DimensionId, string>> = Object.freeze({
-  D01: '任务有效性', D02: '操作效率', D03: '可理解性与认知支持',
-  D04: '可访问性与包容性', D05: '交互可靠性与错误恢复', D06: '主观体验',
-});
+/** 六维名称的统一来源；由 dimension-catalog.ts 派生，保持导出签名不变。 */
+export const DIMENSION_NAMES: Readonly<Record<DimensionId, string>> = DIMENSION_NAMES_FROM_CATALOG;
 export function dimensionName(id: string): string {
   return Object.hasOwn(DIMENSION_NAMES, id) ? DIMENSION_NAMES[id as DimensionId] : id;
 }
+
+// --- Dimension Catalog API (UXQ-IMP-01-01) ---
+export { DIMENSION_CATALOG, getDimension, listDimensions } from './dimension-catalog.js';
+export type { DimensionDescriptor } from './dimension-catalog.js';
 export type * from './generated.js';
 export type { ContractName } from './registry.js';
 export {

@@ -24,13 +24,23 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm exec vitest run --reporter=default --reporter=json --outputFile=test-results/unit.json
+      - run: pnpm exec vitest run tests/architecture
+      - run: pnpm test:security
+      - run: pnpm test:governance
       - run: pnpm build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: |
+            packages/*/dist
+            apps/*/dist
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: offline-test-evidence
           path: test-results/
-          if-no-files-found: warn
+          if-no-files-found: error
 
   # ─── 浏览器端到端测试：Playwright 真实浏览器采集与执行链路 ───
   browser-e2e:
@@ -47,9 +57,14 @@ jobs:
           node-version: 24.13.0
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: .
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --reporter=list
+        # 降级路径（UXQ-IMP-01-06 §6c）：真实浏览器 E2E 基线尚未连续两次全绿（预存的跨进程结算失败），
+        # 暂不硬阻断合并；改由 merge-gate 输出 ::warning:: 并列入 Gate Summary。待前置满足后删除本行。
         continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: always()
@@ -58,7 +73,7 @@ jobs:
           path: |
             playwright-report/
             test-results/
-          if-no-files-found: warn
+          if-no-files-found: error
 
   # ─── Golden 与回归测试：固定输入预期输出比对 ───
   golden:
@@ -75,27 +90,49 @@ jobs:
           node-version: 24.13.0
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - run: pnpm exec vitest run tests/golden --reporter=default
-        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: .
+      - run: pnpm test:golden
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: golden-test-evidence
           path: tests/golden/__snapshots__/
-          if-no-files-found: warn
+          if-no-files-found: error
 
-  # ─── 合并门禁：所有阶段通过后标记成功 ───
+  # ─── 合并门禁：聚合全部阻断 job，任一非 success 则拒绝合并 ───
   merge-gate:
     needs: [offline, browser-e2e, golden]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check all jobs
+      - name: Aggregate quality gates
+        env:
+          OFFLINE: ${{ needs.offline.result }}
+          BROWSER_E2E: ${{ needs.browser-e2e.result }}
+          GOLDEN: ${{ needs.golden.result }}
         run: |
-          if [ "${{ needs.offline.result }}" != "success" ]; then
-            echo "::error::offline job failed"
+          echo "## Gate Summary" >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          # 硬阻断门禁：offline、golden（blocking job）。
+          for pair in "offline:$OFFLINE" "golden:$GOLDEN"; do
+            name="${pair%%:*}"; result="${pair#*:}"
+            printf -- '- %s: %s\n' "$name" "$result" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$result" != "success" ]; then
+              echo "::error::$name job result=$result (blocking)"
+              status=1
+            fi
+          done
+          # 降级门禁：browser-e2e 预存红，仅告警不阻断。
+          if [ "$BROWSER_E2E" != "success" ]; then
+            echo "::warning::browser-e2e job result=$BROWSER_E2E (non-blocking, pending UXQ-IMP-01-06 §6c 前置)"
+          fi
+          printf -- '- browser-e2e: %s (non-blocking/warning)\n' "$BROWSER_E2E" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -ne 0 ]; then
+            echo "Merge BLOCKED: one or more blocking gates did not pass."
             exit 1
           fi
-          echo "All quality gates passed or are non-blocking (browser-e2e, golden)"
+          echo "All blocking quality gates passed (browser-e2e advisory)."

@@ -881,7 +881,10 @@ export interface ExecutionProfile {
   cacheEnabled: boolean;
   headless: boolean;
   allowWebSocket: boolean;
-  maxRedirects: number;
+  /**
+   * 强制拒绝自动重定向；逐跳校验待 Phase 2
+   */
+  maxRedirects: 0;
   allowPopup: boolean;
   /**
    * Playwright storageState JSON 文件路径，用于加载认证状态（cookies + localStorage）
@@ -913,7 +916,7 @@ export interface ProfileOverrides {
   cacheEnabled?: boolean;
   headless?: boolean;
   allowWebSocket?: boolean;
-  maxRedirects?: number;
+  maxRedirects?: 0;
   allowPopup?: boolean;
   authStatePath?: string;
 }

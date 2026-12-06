@@ -48,6 +48,13 @@ async function writeSnapshot(name: string, content: string): Promise<void> {
   await writeFile(resolve(SNAPSHOT_DIR, name), content + '\n', 'utf8');
 }
 
+/** 快照缺失时的处理：CI 环境禁止静默自补写（会导致新回归被误当作基线通过），本地允许首建。 */
+function assertSnapshotPresent(name: string): void {
+  if (process.env.CI) {
+    throw new Error(`Golden snapshot missing and cannot be auto-created in CI: ${name}`);
+  }
+}
+
 /** 将对象中的随机 ID 规范化为稳定占位符，以便 Golden 快照比对 */
 function stabilizeIds(obj: unknown): unknown {
   const json = JSON.stringify(obj);
@@ -161,6 +168,7 @@ describe('Golden: 评分结算', () => {
     const existing = await readSnapshot('scoring-settlement.json');
 
     if (existing === null) {
+      assertSnapshotPresent('scoring-settlement.json');
       await writeSnapshot('scoring-settlement.json', snapshot);
       expect(settlement.overallScore).toBeTypeOf('number');
     } else {
@@ -252,6 +260,7 @@ describe('Golden: 回归报告', () => {
     const existing = await readSnapshot('regression-report.json');
 
     if (existing === null) {
+      assertSnapshotPresent('regression-report.json');
       await writeSnapshot('regression-report.json', snapshot);
       expect(report.reportType).toBe('REGRESSION');
     } else {
@@ -318,6 +327,7 @@ describe('Golden: Finding 去重', () => {
 
     const existing = await readSnapshot('finding-dedup.json');
     if (existing === null) {
+      assertSnapshotPresent('finding-dedup.json');
       await writeSnapshot('finding-dedup.json', snapshot);
     } else {
       expect(snapshot).toBe(existing);
