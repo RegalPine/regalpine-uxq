@@ -43,7 +43,17 @@ function policy(overrides: Partial<ScoringPolicy> = {}): ScoringPolicy {
     name: '测试策略',
     mode: 'SCORE',
     bindings: [
-      { metricId: 'metric-1', weight: 1, normalization: 'PIECEWISE_LINEAR', min: 0, max: 100, controlPoints: [{x: 0, y: 100}, {x: 100, y: 0}] },
+      {
+        metricId: 'metric-1',
+        weight: 1,
+        normalization: 'PIECEWISE_LINEAR',
+        min: 0,
+        max: 100,
+        controlPoints: [
+          { x: 0, y: 100 },
+          { x: 100, y: 0 },
+        ],
+      },
     ],
     dimensions: [{ dimensionId: 'D02', weight: 1, minimumCoverage: 0 }],
     missingPolicy: 'EXCLUDE_WITH_DISCLOSURE',
@@ -65,7 +75,10 @@ describe('标准化', () => {
       normalization: 'PIECEWISE_LINEAR',
       min: 0,
       max: 100,
-      controlPoints: [{ x: 0, y: 100 }, { x: 100, y: 0 }],
+      controlPoints: [
+        { x: 0, y: 100 },
+        { x: 100, y: 0 },
+      ],
     };
     expect(normalize(0, binding)).toBe(100);
     expect(normalize(100, binding)).toBe(0);
@@ -78,7 +91,10 @@ describe('标准化', () => {
       normalization: 'PIECEWISE_LINEAR',
       min: 0,
       max: 100,
-      controlPoints: [{ x: 0, y: 0 }, { x: 100, y: 100 }],
+      controlPoints: [
+        { x: 0, y: 0 },
+        { x: 100, y: 100 },
+      ],
     };
     expect(normalize(0, binding)).toBe(0);
     expect(normalize(100, binding)).toBe(100);
@@ -97,7 +113,13 @@ describe('标准化', () => {
     expect(normalize(0, binding)).toBe(0);
   });
   it('FIXED_THRESHOLD 阈值映射', () => {
-    const binding: ScoreBinding = { metricId: 'metric-1', weight: 1, normalization: 'FIXED_THRESHOLD', thresholds: [0, 1], scores: [0, 100] };
+    const binding: ScoreBinding = {
+      metricId: 'metric-1',
+      weight: 1,
+      normalization: 'FIXED_THRESHOLD',
+      thresholds: [0, 1],
+      scores: [0, 100],
+    };
     expect(normalize(1, binding)).toBe(100);
     expect(normalize(0, binding)).toBe(0);
   });
@@ -162,8 +184,28 @@ describe('维度聚合', () => {
     const dimension = aggregateDimension(
       policy({
         bindings: [
-          { metricId: 'metric-1', weight: 1, normalization: 'PIECEWISE_LINEAR', min: 0, max: 100, controlPoints: [{x: 0, y: 100}, {x: 100, y: 0}] },
-          { metricId: 'metric-2', weight: 1, normalization: 'PIECEWISE_LINEAR', min: 0, max: 100, controlPoints: [{x: 0, y: 100}, {x: 100, y: 0}] },
+          {
+            metricId: 'metric-1',
+            weight: 1,
+            normalization: 'PIECEWISE_LINEAR',
+            min: 0,
+            max: 100,
+            controlPoints: [
+              { x: 0, y: 100 },
+              { x: 100, y: 0 },
+            ],
+          },
+          {
+            metricId: 'metric-2',
+            weight: 1,
+            normalization: 'PIECEWISE_LINEAR',
+            min: 0,
+            max: 100,
+            controlPoints: [
+              { x: 0, y: 100 },
+              { x: 100, y: 0 },
+            ],
+          },
         ],
       }),
       'D02',
@@ -277,7 +319,12 @@ describe('总体结算', () => {
     expect(result.overallScore).toBe(80);
 
     const withoutMeasurements = settleEvaluation(
-      lenientPolicy, [dimension], [], [], 'run-1', '2026-01-01T00:00:00Z',
+      lenientPolicy,
+      [dimension],
+      [],
+      [],
+      'run-1',
+      '2026-01-01T00:00:00Z',
     );
     expect(withoutMeasurements.overallScore).toBeNull();
     expect(withoutMeasurements.overallOutcome).toBe('INCONCLUSIVE');

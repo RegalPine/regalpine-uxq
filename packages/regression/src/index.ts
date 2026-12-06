@@ -13,6 +13,7 @@ import type {
   Finding,
   IdList,
   MeasuredValue,
+  VersionRef,
 } from '@uxq/contracts';
 
 export interface Baseline {
@@ -31,6 +32,9 @@ export interface Baseline {
   updateReason?: string;
   previousVersion?: Baseline;
   evaluationResultId: string;
+  /** 2.6-C：关联指标与规则版本，便于判断基线是否可比。 */
+  metricVersions?: VersionRef[];
+  ruleVersions?: VersionRef[];
 }
 
 export interface ComparisonDimension {
@@ -54,6 +58,17 @@ export interface RuleDelta {
   changed: boolean;
 }
 
+/** 2.6-B：变化归因——真实变化 vs 测量口径变化 vs 不可归因。 */
+export type ChangeAttribution =
+  'REAL_CHANGE' | 'MEASUREMENT_CALIBER' | 'UNATTRIBUTABLE' | 'UNCHANGED';
+
+export interface MetricAttribution {
+  metricId: string;
+  delta: number | null;
+  attribution: ChangeAttribution;
+  reason: string;
+}
+
 export interface ComparisonResult {
   comparability: Comparability;
   dimensions: ComparisonDimension[];
@@ -65,6 +80,7 @@ export interface ComparisonResult {
   baselineOutcome: string;
   currentOutcome: string;
   caveats: string[];
+  metricAttributions: MetricAttribution[];
 }
 
 export interface BaselineStore {
@@ -110,6 +126,8 @@ export function createInMemoryBaselineStore(clock: Clock = systemClock): Baselin
         createdAt: now,
         updatedAt: now,
         evaluationResultId: evaluation.id,
+        metricVersions: plan.metricVersions,
+        ruleVersions: plan.ruleVersions,
       };
       if (context.browserVersion) base.browserVersion = context.browserVersion;
       const baseline = base as unknown as Baseline;
@@ -137,6 +155,8 @@ export function createInMemoryBaselineStore(clock: Clock = systemClock): Baselin
         updateReason: reason,
         previousVersion: { ...existing },
         evaluationResultId: evaluation.id,
+        metricVersions: plan.metricVersions,
+        ruleVersions: plan.ruleVersions,
       };
       if (context.browserVersion) base.browserVersion = context.browserVersion;
       const updated = base as unknown as Baseline;
@@ -339,5 +359,55 @@ export function compareRuns(
     baselineOutcome: baseline.evaluation.overallOutcome,
     currentOutcome: current.evaluation.overallOutcome,
     caveats,
+    metricAttributions: attributeMetricChanges(comparability, dimensions, metricDeltas),
   };
+}
+
+/**
+ * 2.6-B：区分"真实变化"与"测量口径变化"。
+ * - 完全可比（同定义版本、同评分策略）下的非零差异 → REAL_CHANGE。
+ * - 定义版本或评分策略变化但整体可比 → 差异可能来自测量口径 → MEASUREMENT_CALIBER。
+ * - 关键口径不一致（NOT_COMPARABLE） → 无法归因 → UNATTRIBUTABLE。
+ * - 无差异 → UNCHANGED。
+ */
+export function attributeMetricChanges(
+  comparability: Comparability,
+  dimensions: readonly ComparisonDimension[],
+  metricDeltas: readonly MetricDelta[],
+): MetricAttribution[] {
+  const caliberChanged = dimensions.some(
+    (d) => !d.comparable && ['scoring-policy', 'definition-version'].includes(d.name),
+  );
+  return metricDeltas.map((metric) => {
+    if (metric.delta === null || metric.delta === 0) {
+      return {
+        metricId: metric.metricId,
+        delta: metric.delta,
+        attribution: 'UNCHANGED',
+        reason: '无测量值差异或不可比较',
+      };
+    }
+    if (comparability === 'NOT_COMPARABLE') {
+      return {
+        metricId: metric.metricId,
+        delta: metric.delta,
+        attribution: 'UNATTRIBUTABLE',
+        reason: '关键口径不一致，差异无法归因于产品变化',
+      };
+    }
+    if (caliberChanged) {
+      return {
+        metricId: metric.metricId,
+        delta: metric.delta,
+        attribution: 'MEASUREMENT_CALIBER',
+        reason: '定义版本或评分策略变化，差异可能来自测量口径',
+      };
+    }
+    return {
+      metricId: metric.metricId,
+      delta: metric.delta,
+      attribution: 'REAL_CHANGE',
+      reason: '口径一致，差异归因于真实变化',
+    };
+  });
 }

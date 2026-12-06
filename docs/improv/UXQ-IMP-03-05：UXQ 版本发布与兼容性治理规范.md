@@ -274,22 +274,22 @@ UXQ 不得只依赖单个 `version` 字段表达全部版本信息。
 
 必须明确以下版本对象：
 
-| 版本对象 | 作用 |
-|---|---|
-| Package Version | npm Package 版本 |
-| Product Version | UXQ 产品级版本 |
-| Public API Version | 公共接口版本 |
-| Schema Version | 数据结构版本 |
-| Contract Version | 契约兼容版本 |
-| Extension API Version | 扩展运行 API 版本 |
-| Capability Contract Version | 能力输入输出契约版本 |
-| Metric Definition Version | 指标语义版本 |
-| Dimension Catalog Version | 维度目录版本 |
-| Measurement Protocol Version | 测量执行协议版本 |
-| ScoringPolicy Version | 评分策略版本 |
-| Calibration Profile Version | 校准配置版本 |
-| Evaluation Definition Version | 评价定义版本 |
-| Prompt Version | AI 提示词版本 |
+| 版本对象                      | 作用                 |
+| ----------------------------- | -------------------- |
+| Package Version               | npm Package 版本     |
+| Product Version               | UXQ 产品级版本       |
+| Public API Version            | 公共接口版本         |
+| Schema Version                | 数据结构版本         |
+| Contract Version              | 契约兼容版本         |
+| Extension API Version         | 扩展运行 API 版本    |
+| Capability Contract Version   | 能力输入输出契约版本 |
+| Metric Definition Version     | 指标语义版本         |
+| Dimension Catalog Version     | 维度目录版本         |
+| Measurement Protocol Version  | 测量执行协议版本     |
+| ScoringPolicy Version         | 评分策略版本         |
+| Calibration Profile Version   | 校准配置版本         |
+| Evaluation Definition Version | 评价定义版本         |
+| Prompt Version                | AI 提示词版本        |
 
 ### 3.2 版本身份
 
@@ -551,19 +551,19 @@ UXQ 默认采用 Package Independent Versioning。
 
 建议建立：
 
-| Package | Version Policy | Publish Policy |
-|---|---|---|
-| `@uxq/core` | Independent | 按 API 变更发布 |
-| `@uxq/contracts` | Independent | 按契约变化发布 |
-| `@uxq/measurement` | Independent | 按测量 API 发布 |
-| `@uxq/scoring` | Independent | 按评分 API 发布 |
-| `@uxq/evidence` | Independent | 按证据 API 发布 |
-| `@uxq/diagnostic` | Independent | 按诊断 API 发布 |
-| `@uxq/regression` | Independent | 按回归 API 发布 |
-| `@uxq/browser` | Independent | 按适配器 API 发布 |
-| `@uxq/execution` | Independent | 按运行时 API 发布 |
-| Applications | Product Version | 按产品发布流程交付 |
-| Integrations | Independent | 按集成 API 发布 |
+| Package            | Version Policy  | Publish Policy     |
+| ------------------ | --------------- | ------------------ |
+| `@uxq/core`        | Independent     | 按 API 变更发布    |
+| `@uxq/contracts`   | Independent     | 按契约变化发布     |
+| `@uxq/measurement` | Independent     | 按测量 API 发布    |
+| `@uxq/scoring`     | Independent     | 按评分 API 发布    |
+| `@uxq/evidence`    | Independent     | 按证据 API 发布    |
+| `@uxq/diagnostic`  | Independent     | 按诊断 API 发布    |
+| `@uxq/regression`  | Independent     | 按回归 API 发布    |
+| `@uxq/browser`     | Independent     | 按适配器 API 发布  |
+| `@uxq/execution`   | Independent     | 按运行时 API 发布  |
+| Applications       | Product Version | 按产品发布流程交付 |
+| Integrations       | Independent     | 按集成 API 发布    |
 
 该矩阵是目标策略。
 
@@ -859,8 +859,8 @@ pnpm changeset publish
 
 ```markdown
 ---
-"@uxq/measurement": minor
-"@uxq/execution": patch
+'@uxq/measurement': minor
+'@uxq/execution': patch
 ---
 
 Added an additional measurement result validation capability.
@@ -1139,11 +1139,11 @@ TypeScript 类型必须从正式权威 Schema 生成，或通过明确的契约�
 
 例如：
 
-| Host Runtime | Extension API | 兼容状态 |
-|---|---|---|
-| 1.x | 1.x | 按兼容规则 |
-| 2.x | 1.x | 需要兼容适配或拒绝 |
-| 2.x | 2.x | 按新契约验证 |
+| Host Runtime | Extension API | 兼容状态           |
+| ------------ | ------------- | ------------------ |
+| 1.x          | 1.x           | 按兼容规则         |
+| 2.x          | 1.x           | 需要兼容适配或拒绝 |
+| 2.x          | 2.x           | 按新契约验证       |
 
 以上仅为结构示例。
 
@@ -2086,13 +2086,7 @@ interface ProductReleaseManifest {
 
   releaseNotesReference: string;
 
-  status:
-    | "DRAFT"
-    | "VALIDATING"
-    | "APPROVED"
-    | "RELEASED"
-    | "DEPRECATED"
-    | "REVOKED";
+  status: 'DRAFT' | 'VALIDATING' | 'APPROVED' | 'RELEASED' | 'DEPRECATED' | 'REVOKED';
 }
 ```
 
@@ -2596,38 +2590,38 @@ UXQ 能够处理发布后问题、维护历史版本并持续交付兼容更新�
 
 ## 28. 最终验收标准
 
-| 编号 | 验收项 | 验收要求 |
-|---|---|---|
-| REL-01 | Release Architecture | Package、Product、Ecosystem 三层发布边界明确 |
-| REL-02 | Package Version | 可发布 Package 具有独立版本 |
-| REL-03 | SemVer | 版本升级符合公共 API 变化 |
-| REL-04 | Change Intent | 重要变更具有明确变更意图 |
-| REL-05 | Release Planning | 版本计划能够预览依赖影响 |
-| REL-06 | Package Dependency | Workspace 依赖范围合法 |
-| REL-07 | Public API Baseline | 公共 API 具有版本基线 |
-| REL-08 | API Compatibility | 发布前执行 API Diff |
-| REL-09 | Schema Versioning | Schema 独立版本化 |
-| REL-10 | Schema Compatibility | Schema 变化具有兼容性结论 |
-| REL-11 | Extension API | Extension API 和 Capability Contract 独立版本化 |
-| REL-12 | Evaluation Model | 评价模型能够独立版本化 |
-| REL-13 | Historical Compatibility | 历史 Evaluation 可以正确读取 |
-| REL-14 | Data Migration | 迁移可验证、可审计 |
-| REL-15 | Deprecation | 废弃具有通知和迁移窗口 |
-| REL-16 | Release Train | 产品级版本具有统一组成清单 |
-| REL-17 | Release Channel | 预发布和稳定通道明确 |
-| REL-18 | Release Notes | 发布说明完整 |
-| REL-19 | Release Artifact | 制品具有唯一身份和摘要 |
-| REL-20 | SBOM | 正式制品具有可追溯依赖清单 |
-| REL-21 | Provenance | 构建来源能够验证 |
-| REL-22 | Supply Chain Security | 依赖、许可和凭据受到治理 |
-| REL-23 | Release Gate | 发布前质量门禁通过 |
-| REL-24 | Trusted Publishing | 发布凭据符合最小权限策略 |
-| REL-25 | Post-Publish Verification | 发布后验证实际制品 |
-| REL-26 | Rollback | 发布异常具有恢复策略 |
-| REL-27 | Lifecycle | 版本状态和支持期限明确 |
-| REL-28 | CLI Compatibility | CLI 公共接口兼容性有保障 |
-| REL-29 | Inspector Compatibility | 历史结果和契约读取兼容 |
-| REL-30 | Release Audit | 所有重要发布活动可追溯 |
+| 编号   | 验收项                    | 验收要求                                        |
+| ------ | ------------------------- | ----------------------------------------------- |
+| REL-01 | Release Architecture      | Package、Product、Ecosystem 三层发布边界明确    |
+| REL-02 | Package Version           | 可发布 Package 具有独立版本                     |
+| REL-03 | SemVer                    | 版本升级符合公共 API 变化                       |
+| REL-04 | Change Intent             | 重要变更具有明确变更意图                        |
+| REL-05 | Release Planning          | 版本计划能够预览依赖影响                        |
+| REL-06 | Package Dependency        | Workspace 依赖范围合法                          |
+| REL-07 | Public API Baseline       | 公共 API 具有版本基线                           |
+| REL-08 | API Compatibility         | 发布前执行 API Diff                             |
+| REL-09 | Schema Versioning         | Schema 独立版本化                               |
+| REL-10 | Schema Compatibility      | Schema 变化具有兼容性结论                       |
+| REL-11 | Extension API             | Extension API 和 Capability Contract 独立版本化 |
+| REL-12 | Evaluation Model          | 评价模型能够独立版本化                          |
+| REL-13 | Historical Compatibility  | 历史 Evaluation 可以正确读取                    |
+| REL-14 | Data Migration            | 迁移可验证、可审计                              |
+| REL-15 | Deprecation               | 废弃具有通知和迁移窗口                          |
+| REL-16 | Release Train             | 产品级版本具有统一组成清单                      |
+| REL-17 | Release Channel           | 预发布和稳定通道明确                            |
+| REL-18 | Release Notes             | 发布说明完整                                    |
+| REL-19 | Release Artifact          | 制品具有唯一身份和摘要                          |
+| REL-20 | SBOM                      | 正式制品具有可追溯依赖清单                      |
+| REL-21 | Provenance                | 构建来源能够验证                                |
+| REL-22 | Supply Chain Security     | 依赖、许可和凭据受到治理                        |
+| REL-23 | Release Gate              | 发布前质量门禁通过                              |
+| REL-24 | Trusted Publishing        | 发布凭据符合最小权限策略                        |
+| REL-25 | Post-Publish Verification | 发布后验证实际制品                              |
+| REL-26 | Rollback                  | 发布异常具有恢复策略                            |
+| REL-27 | Lifecycle                 | 版本状态和支持期限明确                          |
+| REL-28 | CLI Compatibility         | CLI 公共接口兼容性有保障                        |
+| REL-29 | Inspector Compatibility   | 历史结果和契约读取兼容                          |
+| REL-30 | Release Audit             | 所有重要发布活动可追溯                          |
 
 所有验收项必须通过实际版本计划、制品验证、兼容性测试、发布演练和迁移测试完成。
 

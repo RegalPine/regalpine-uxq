@@ -26,31 +26,33 @@ steps:
     kind: PAGE_NAVIGATION
     sessionId: s1
     dependsOn: []
-    action: { action: NAVIGATE, url: "https://example.com/page" }
+    action: { action: NAVIGATE, url: 'https://example.com/page' }
 
   - stepId: cap-a
     kind: OBSERVATION_CAPTURE
     sessionId: s1
     dependsOn: [nav]
-    action: { action: CAPTURE, selector: "h1", key: "heading-count", extractor: COUNT, unit: count }
+    action: { action: CAPTURE, selector: 'h1', key: 'heading-count', extractor: COUNT, unit: count }
 
   - stepId: cap-b
     kind: OBSERVATION_CAPTURE
     sessionId: s1
     dependsOn: [cap-a]
-    action: { action: CAPTURE, selector: "input", key: "input-count", extractor: COUNT, unit: count }
+    action:
+      { action: CAPTURE, selector: 'input', key: 'input-count', extractor: COUNT, unit: count }
 
   - stepId: cap-c
     kind: OBSERVATION_CAPTURE
     sessionId: s1
     dependsOn: [cap-b]
-    action: { action: SCREENSHOT, name: "page" }
+    action: { action: SCREENSHOT, name: 'page' }
 
   # 同 sessionId：后续步骤逐个依赖前一个，形成单链
   # 不同 sessionId 的步骤才允许并行
 ```
 
 **规则**：
+
 - 同 sessionId 的步骤必须链式串行（每个 dependsOn 前一个）
 - 不同 sessionId 的步骤可以并行
 - 同组每个 observation key 只能采集一次
@@ -63,6 +65,7 @@ steps:
 > **警示**：CAPTURE 的 COUNT 提取器只做 DOM 计数（`document.querySelectorAll('h1').length`），不验证内容、位置或可见性。`<h1>` 和 `<h1 class="sr-only">` 同等对待，无法识别"为指标优化"的作弊行为。
 
 **推荐做法**：
+
 - 修复 h1 缺失时，在页面组件内添加**可见 `<h1>`**，而非在布局层添加 sr-only 隐藏 h1
 - 后者虽然能通过计数检查，但属于 gaming the metric，对真实无障碍体验无增益，且增加维护成本
 - React.lazy + Suspense 场景下，CAPTURE 可能在组件挂载前执行，导致正确代码也被判 FAIL——确保页面完全加载后再采集

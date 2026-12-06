@@ -6,10 +6,7 @@ import { UxqError, systemClock, digest } from '@uxq/core';
 import { parseContract, isEvidenceUsable, ruleMetricIds } from '@uxq/contracts';
 import { openLocalStore, latestSnapshot } from '@uxq/execution';
 import { checkComparability } from '@uxq/regression';
-import {
-  createVerificationPlan,
-  createVerificationResult,
-} from '@uxq/diagnostic';
+import { createVerificationPlan, createVerificationResult } from '@uxq/diagnostic';
 import { VERSION } from '../version.js';
 import { buildResponse } from '../response.js';
 import { EXIT_CODES } from '../errors.js';
@@ -49,7 +46,9 @@ export async function run(ctx: CommandContext): Promise<CommandResult> {
     const metrics = [
       ...new Set([
         ...stored.metrics.filter((m) => sourceIds.has(m.id)).map((m) => m.metricId),
-        ...stored.definition.rules.filter((r) => rules.includes(r.id)).flatMap((r) => ruleMetricIds(r.expression)),
+        ...stored.definition.rules
+          .filter((r) => rules.includes(r.id))
+          .flatMap((r) => ruleMetricIds(r.expression)),
       ]),
     ];
 
@@ -67,7 +66,10 @@ export async function run(ctx: CommandContext): Promise<CommandResult> {
 
     parseContract('VerificationPlan', plan);
     await mkdir(dir, { recursive: true });
-    await writeFile(join(dir, `${plan.id}.json`), JSON.stringify(plan, null, 2), { encoding: 'utf8', flag: 'wx' });
+    await writeFile(join(dir, `${plan.id}.json`), JSON.stringify(plan, null, 2), {
+      encoding: 'utf8',
+      flag: 'wx',
+    });
 
     return {
       code: EXIT_CODES.SUCCESS,
@@ -83,7 +85,11 @@ export async function run(ctx: CommandContext): Promise<CommandResult> {
 
   if (action === 'result') {
     if (!ctx.options.sourceRun) {
-      throw new UxqError('MISSING_RUN', 'verify result 需要 --source-run 指向新的实际运行', 'INPUT');
+      throw new UxqError(
+        'MISSING_RUN',
+        'verify result 需要 --source-run 指向新的实际运行',
+        'INPUT',
+      );
     }
 
     const plan = parseContract(
@@ -106,12 +112,19 @@ export async function run(ctx: CommandContext): Promise<CommandResult> {
 
     const comparison = checkComparability(shape(baseline), shape(current));
     const sameDefinition = digest(current.definition) === digest(plan.definition);
-    const fresh = current.run.id !== baseline.run.id && Date.parse(current.run.createdAt) >= Date.parse(plan.createdAt);
-    const samePolicy = latestSnapshot(baseline).evaluation.policyDigest === latestSnapshot(current).evaluation.policyDigest;
-    const comparable = sameDefinition && fresh && samePolicy && comparison.comparability === 'COMPARABLE';
+    const fresh =
+      current.run.id !== baseline.run.id &&
+      Date.parse(current.run.createdAt) >= Date.parse(plan.createdAt);
+    const samePolicy =
+      latestSnapshot(baseline).evaluation.policyDigest ===
+      latestSnapshot(current).evaluation.policyDigest;
+    const comparable =
+      sameDefinition && fresh && samePolicy && comparison.comparability === 'COMPARABLE';
 
     const now = systemClock.now();
-    const metrics = plan.requiredMetricIds.map((mid) => current.metrics.find((m) => m.metricId === mid));
+    const metrics = plan.requiredMetricIds.map((mid) =>
+      current.metrics.find((m) => m.metricId === mid),
+    );
     const rules = plan.requiredRuleIds.map((rid) => current.rules.find((r) => r.ruleId === rid));
     const evidenceIds = [
       ...new Set([
@@ -120,9 +133,11 @@ export async function run(ctx: CommandContext): Promise<CommandResult> {
       ]),
     ];
 
-    const validEvidence = evidenceIds.length > 0 && evidenceIds.every((eid) =>
-      current.evidence.some((e) => e.id === eid && isEvidenceUsable(e, now, 'VERIFICATION')),
-    );
+    const validEvidence =
+      evidenceIds.length > 0 &&
+      evidenceIds.every((eid) =>
+        current.evidence.some((e) => e.id === eid && isEvidenceUsable(e, now, 'VERIFICATION')),
+      );
 
     for (const evidence of current.evidence.filter((e) => evidenceIds.includes(e.id))) {
       if (evidence.artifact) await store.readArtifact(current.run.id, evidence.artifact);
@@ -150,18 +165,23 @@ export async function run(ctx: CommandContext): Promise<CommandResult> {
           ? 'PASSED'
           : 'INCONCLUSIVE';
 
-    result.reason = result.status === 'PASSED'
-      ? '新运行中的关联指标、规则和证据满足验证条件'
-      : '复测失败、条件不可比或证据不足';
+    result.reason =
+      result.status === 'PASSED'
+        ? '新运行中的关联指标、规则和证据满足验证条件'
+        : '复测失败、条件不可比或证据不足';
 
     parseContract('VerificationResult', result);
-    await writeFile(join(dir, `${result.id}.json`), JSON.stringify(result, null, 2), { encoding: 'utf8', flag: 'wx' });
+    await writeFile(join(dir, `${result.id}.json`), JSON.stringify(result, null, 2), {
+      encoding: 'utf8',
+      flag: 'wx',
+    });
 
-    const code = result.status === 'PASSED'
-      ? EXIT_CODES.SUCCESS
-      : result.status === 'FAILED'
-        ? EXIT_CODES.POLICY_FAIL
-        : EXIT_CODES.EXECUTION_ERROR;
+    const code =
+      result.status === 'PASSED'
+        ? EXIT_CODES.SUCCESS
+        : result.status === 'FAILED'
+          ? EXIT_CODES.POLICY_FAIL
+          : EXIT_CODES.EXECUTION_ERROR;
 
     return {
       code,

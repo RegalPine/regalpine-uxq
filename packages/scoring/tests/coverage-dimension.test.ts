@@ -57,11 +57,18 @@ function makePolicy(globalMin: number, dimMin: number): ScoringPolicy {
 
 function score(id: string, status: ScoreResult['status'], weight = 1): ScoreResult {
   return {
-    id, schemaVersion: '1.0.0', createdAt: '2026-01-01T00:00:00Z',
-    runId: 'run-1', metricResultId: `mr-${id}`, metricId: id,
-    policyId: 'policy-test', policyVersion: '1.0.0', weight,
+    id,
+    schemaVersion: '1.0.0',
+    createdAt: '2026-01-01T00:00:00Z',
+    runId: 'run-1',
+    metricResultId: `mr-${id}`,
+    metricId: id,
+    policyId: 'policy-test',
+    policyVersion: '1.0.0',
+    weight,
     calculatedAt: '2026-01-01T00:00:00Z',
-    status, ...(status === 'SCORED' ? { value: 80 } : {}),
+    status,
+    ...(status === 'SCORED' ? { value: 80 } : {}),
   } as ScoreResult;
 }
 
@@ -95,7 +102,12 @@ describe('aggregateDimension 维度覆盖率阈值', () => {
       score('m3', 'INSUFFICIENT_INPUTS'),
     ];
     // Add m3 binding
-    policy.bindings.push({ metricId: 'm3', dimensionId: 'D01', normalization: { method: 'NONE' }, weight: 1 } as never);
+    policy.bindings.push({
+      metricId: 'm3',
+      dimensionId: 'D01',
+      normalization: { method: 'NONE' },
+      weight: 1,
+    } as never);
     const result = aggregateDimension(policy, 'D01', scores, 'run-1', '2026-01-01T00:00:00Z');
     // ratio = 2/3 ≈ 0.667 < 0.8
     expect(result.status).toBe('INSUFFICIENT_INPUTS');
@@ -108,7 +120,12 @@ describe('aggregateDimension 维度覆盖率阈值', () => {
       score('m2', 'SCORED'),
       score('m3', 'INSUFFICIENT_INPUTS'),
     ];
-    policy.bindings.push({ metricId: 'm3', dimensionId: 'D01', normalization: { method: 'NONE' }, weight: 1 } as never);
+    policy.bindings.push({
+      metricId: 'm3',
+      dimensionId: 'D01',
+      normalization: { method: 'NONE' },
+      weight: 1,
+    } as never);
     const result = aggregateDimension(policy, 'D01', scores, 'run-1', '2026-01-01T00:00:00Z');
     // ratio = 2/3 ≈ 0.667 < 0.8 (global stricter)
     expect(result.status).toBe('INSUFFICIENT_INPUTS');

@@ -214,11 +214,11 @@ Metric Evaluation State
 
 支持：
 
-| 状态 | 含义 |
-|---|---|
-| APPLICABLE | 指标适用 |
-| NOT_APPLICABLE | 指标不适用 |
-| UNDETERMINED | 适用性尚未确定 |
+| 状态           | 含义           |
+| -------------- | -------------- |
+| APPLICABLE     | 指标适用       |
+| NOT_APPLICABLE | 指标不适用     |
+| UNDETERMINED   | 适用性尚未确定 |
 
 要求：
 
@@ -234,14 +234,14 @@ UNDETERMINED 必须在正式评价完成前解决，或者触发评价限制。
 
 支持：
 
-| 状态 | 含义 |
-|---|---|
-| NOT_STARTED | 尚未开始 |
-| PENDING | 等待执行 |
-| NOT_MEASURED | 未获得测量结果 |
-| MEASURED | 已获得测量结果 |
-| MEASUREMENT_FAILED | 测量执行失败 |
-| INVALID | 测量结果无效 |
+| 状态               | 含义           |
+| ------------------ | -------------- |
+| NOT_STARTED        | 尚未开始       |
+| PENDING            | 等待执行       |
+| NOT_MEASURED       | 未获得测量结果 |
+| MEASURED           | 已获得测量结果 |
+| MEASUREMENT_FAILED | 测量执行失败   |
+| INVALID            | 测量结果无效   |
 
 其中：
 
@@ -271,14 +271,14 @@ UNDETERMINED 必须在正式评价完成前解决，或者触发评价限制。
 
 支持：
 
-| 状态 | 含义 |
-|---|---|
-| PENDING | 尚未确定处理方式 |
-| INCLUDED | 使用有效实测数据参与评分 |
-| EXCLUDED | 按正式策略排除 |
-| IMPUTED | 使用正式插补结果参与评分 |
-| BLOCKED | 无法参与评分，触发阻断 |
-| NOT_SCORABLE | 指标不具备可评分条件 |
+| 状态         | 含义                     |
+| ------------ | ------------------------ |
+| PENDING      | 尚未确定处理方式         |
+| INCLUDED     | 使用有效实测数据参与评分 |
+| EXCLUDED     | 按正式策略排除           |
+| IMPUTED      | 使用正式插补结果参与评分 |
+| BLOCKED      | 无法参与评分，触发阻断   |
+| NOT_SCORABLE | 指标不具备可评分条件     |
 
 注意：
 
@@ -292,16 +292,16 @@ EXCLUDED 不应自动从覆盖率分母中删除。
 
 ### 3.5 三维状态组合示例
 
-| 适用性 | 测量状态 | 评分处理 | 解释 |
-|---|---|---|---|
-| APPLICABLE | MEASURED | INCLUDED | 有效实测数据参与评分 |
-| APPLICABLE | NOT_MEASURED | BLOCKED | 尚未测量 |
-| APPLICABLE | MEASUREMENT_FAILED | BLOCKED | 测量失败 |
-| APPLICABLE | INVALID | BLOCKED | 数据无效 |
-| NOT_APPLICABLE | NOT_STARTED | NOT_SCORABLE | 当前评价不适用 |
-| APPLICABLE | MEASURED | EXCLUDED | 有数据，但按策略排除 |
-| APPLICABLE | NOT_MEASURED | IMPUTED | 使用经过批准的插补数据 |
-| UNDETERMINED | NOT_STARTED | BLOCKED | 适用性未确定 |
+| 适用性         | 测量状态           | 评分处理     | 解释                   |
+| -------------- | ------------------ | ------------ | ---------------------- |
+| APPLICABLE     | MEASURED           | INCLUDED     | 有效实测数据参与评分   |
+| APPLICABLE     | NOT_MEASURED       | BLOCKED      | 尚未测量               |
+| APPLICABLE     | MEASUREMENT_FAILED | BLOCKED      | 测量失败               |
+| APPLICABLE     | INVALID            | BLOCKED      | 数据无效               |
+| NOT_APPLICABLE | NOT_STARTED        | NOT_SCORABLE | 当前评价不适用         |
+| APPLICABLE     | MEASURED           | EXCLUDED     | 有数据，但按策略排除   |
+| APPLICABLE     | NOT_MEASURED       | IMPUTED      | 使用经过批准的插补数据 |
+| UNDETERMINED   | NOT_STARTED        | BLOCKED      | 适用性未确定           |
 
 上述状态组合必须受到合法性校验，不能允许任意组合。
 
@@ -445,12 +445,12 @@ EXCLUDED 不应自动从覆盖率分母中删除。
 
 缺失原因还应标记：
 
-| 类型 | 含义 |
-|---|---|
-| RECOVERABLE | 可以通过重新测量恢复 |
-| CONDITIONALLY_RECOVERABLE | 满足条件后可以恢复 |
-| NON_RECOVERABLE | 当前评价任务无法恢复 |
-| UNKNOWN | 暂时不能判断 |
+| 类型                      | 含义                 |
+| ------------------------- | -------------------- |
+| RECOVERABLE               | 可以通过重新测量恢复 |
+| CONDITIONALLY_RECOVERABLE | 满足条件后可以恢复   |
+| NON_RECOVERABLE           | 当前评价任务无法恢复 |
+| UNKNOWN                   | 暂时不能判断         |
 
 对于 RECOVERABLE，系统应允许重新执行测量。
 
@@ -600,13 +600,13 @@ Missing Data Policy 用于规定不同缺失状态下的处理方式。
 
 本规范定义以下策略：
 
-| 策略 | 标识 | 行为 |
-|---|---|---|
-| 排除并披露 | EXCLUDE_WITH_DISCLOSURE | 不参与评分，披露缺失 |
-| 阻断评分 | BLOCK_SCORING | 阻止对应评分 |
-| 重新测量 | RETRY_MEASUREMENT | 重新执行测量 |
-| 指定方法插补 | IMPUTE_WITH_METHOD | 使用正式插补方法 |
-| 人工复核 | REQUIRE_MANUAL_REVIEW | 由人工决定后续处理 |
+| 策略         | 标识                    | 行为                 |
+| ------------ | ----------------------- | -------------------- |
+| 排除并披露   | EXCLUDE_WITH_DISCLOSURE | 不参与评分，披露缺失 |
+| 阻断评分     | BLOCK_SCORING           | 阻止对应评分         |
+| 重新测量     | RETRY_MEASUREMENT       | 重新执行测量         |
+| 指定方法插补 | IMPUTE_WITH_METHOD      | 使用正式插补方法     |
+| 人工复核     | REQUIRE_MANUAL_REVIEW   | 由人工决定后续处理   |
 
 ### 7.3 默认策略
 
@@ -676,11 +676,11 @@ EXCLUDED 表示一个本来适用于评价范围的指标，没有使用其原�
 
 例如：
 
-| Metric | 权重 | 状态 |
-|---|---:|---|
-| M01 | 40 | INCLUDED |
-| M02 | 30 | EXCLUDED |
-| M03 | 30 | INCLUDED |
+| Metric | 权重 | 状态     |
+| ------ | ---: | -------- |
+| M01    |   40 | INCLUDED |
+| M02    |   30 | EXCLUDED |
+| M03    |   30 | INCLUDED |
 
 其适用指标权重仍然是 100。
 
@@ -801,12 +801,12 @@ UXQ 默认不启用插补。
 
 在适当的数据条件下，可以评估：
 
-| 方法 | 适用方向 |
-|---|---|
-| Mean Imputation | 满足条件的近似连续数据 |
-| Median Imputation | 具有合理稳健性依据的连续数据 |
-| Regression Imputation | 有足够观测变量和模型验证的数据 |
-| Multiple Imputation | 适合统计推断的缺失数据 |
+| 方法                    | 适用方向                             |
+| ----------------------- | ------------------------------------ |
+| Mean Imputation         | 满足条件的近似连续数据               |
+| Median Imputation       | 具有合理稳健性依据的连续数据         |
+| Regression Imputation   | 有足够观测变量和模型验证的数据       |
+| Multiple Imputation     | 适合统计推断的缺失数据               |
 | Domain-based Estimation | 具有明确业务模型和经验验证的领域数据 |
 
 上述方法不代表已经获得 UXQ 插补能力认证。
@@ -895,18 +895,21 @@ interface ImputationResult {
 \[
 C_{observed}
 =
+
 \frac{W_{observed}}{W_{applicable}}
 \]
 
 \[
 C_{imputed}
 =
+
 \frac{W_{imputed}}{W_{applicable}}
 \]
 
 \[
 C_{scoring}
 =
+
 \frac{W_{observed}+W_{imputed}}{W_{applicable}}
 \]
 
@@ -972,13 +975,13 @@ Scoring Integrity 表示评分结果的数据基础是否充分、有效和可�
 
 采用：
 
-| 状态 | 含义 |
-|---|---|
-| COMPLETE | 适用范围内全部计划数据均有效 |
-| ACCEPTABLE_PARTIAL | 存在缺失，但满足评分完整性门禁 |
-| DEGRADED | 数据质量下降，允许有限评价但必须披露 |
-| BLOCKED | 不满足正式评分条件 |
-| INVALID | 数据或评分过程存在完整性错误 |
+| 状态               | 含义                                 |
+| ------------------ | ------------------------------------ |
+| COMPLETE           | 适用范围内全部计划数据均有效         |
+| ACCEPTABLE_PARTIAL | 存在缺失，但满足评分完整性门禁       |
+| DEGRADED           | 数据质量下降，允许有限评价但必须披露 |
+| BLOCKED            | 不满足正式评分条件                   |
+| INVALID            | 数据或评分过程存在完整性错误         |
 
 ### 11.4 COMPLETE
 
@@ -1043,13 +1046,13 @@ DEGRADED 结果必须明确披露其可信度限制。
 
 UXQ 必须区分：
 
-| 覆盖率 | 含义 |
-|---|---|
-| Applicability Coverage | 适用性判断完成程度 |
-| Observed Coverage | 有效实测数据覆盖程度 |
-| Imputed Coverage | 插补数据覆盖程度 |
-| Scoring Coverage | 可用于评分的数据覆盖程度 |
-| Evidence Coverage | 必要证据完整程度 |
+| 覆盖率                 | 含义                     |
+| ---------------------- | ------------------------ |
+| Applicability Coverage | 适用性判断完成程度       |
+| Observed Coverage      | 有效实测数据覆盖程度     |
+| Imputed Coverage       | 插补数据覆盖程度         |
+| Scoring Coverage       | 可用于评分的数据覆盖程度 |
+| Evidence Coverage      | 必要证据完整程度         |
 
 各覆盖率必须有独立计算定义。
 
@@ -1229,26 +1232,13 @@ UXQ-IMP-01-02 定义的：
 建议采用以下目标契约：
 
 ```typescript
-type ApplicabilityStatus =
-  | "APPLICABLE"
-  | "NOT_APPLICABLE"
-  | "UNDETERMINED";
+type ApplicabilityStatus = 'APPLICABLE' | 'NOT_APPLICABLE' | 'UNDETERMINED';
 
 type MeasurementStatus =
-  | "NOT_STARTED"
-  | "PENDING"
-  | "NOT_MEASURED"
-  | "MEASURED"
-  | "MEASUREMENT_FAILED"
-  | "INVALID";
+  'NOT_STARTED' | 'PENDING' | 'NOT_MEASURED' | 'MEASURED' | 'MEASUREMENT_FAILED' | 'INVALID';
 
 type ScoringDisposition =
-  | "PENDING"
-  | "INCLUDED"
-  | "EXCLUDED"
-  | "IMPUTED"
-  | "BLOCKED"
-  | "NOT_SCORABLE";
+  'PENDING' | 'INCLUDED' | 'EXCLUDED' | 'IMPUTED' | 'BLOCKED' | 'NOT_SCORABLE';
 
 interface MetricEvaluationState {
   metricId: string;
@@ -1278,19 +1268,9 @@ interface MissingReason {
   description: string;
 
   category:
-    | "EXECUTION"
-    | "ENVIRONMENT"
-    | "ACCESS"
-    | "DATA_QUALITY"
-    | "SCOPE"
-    | "EVIDENCE"
-    | "OTHER";
+    'EXECUTION' | 'ENVIRONMENT' | 'ACCESS' | 'DATA_QUALITY' | 'SCOPE' | 'EVIDENCE' | 'OTHER';
 
-  recoverability:
-    | "RECOVERABLE"
-    | "CONDITIONALLY_RECOVERABLE"
-    | "NON_RECOVERABLE"
-    | "UNKNOWN";
+  recoverability: 'RECOVERABLE' | 'CONDITIONALLY_RECOVERABLE' | 'NON_RECOVERABLE' | 'UNKNOWN';
 
   detectedAt: string;
 
@@ -1326,12 +1306,7 @@ interface ExclusionRecord {
 interface ScoringCompletenessResult {
   evaluationId: string;
 
-  status:
-    | "COMPLETE"
-    | "ACCEPTABLE_PARTIAL"
-    | "DEGRADED"
-    | "BLOCKED"
-    | "INVALID";
+  status: 'COMPLETE' | 'ACCEPTABLE_PARTIAL' | 'DEGRADED' | 'BLOCKED' | 'INVALID';
 
   applicabilityCoverage: number;
 
@@ -1589,16 +1564,16 @@ Regression 必须比较两次评价中的：
 
 必须覆盖：
 
-| 数据状态 | 适用分母 | 实测覆盖分子 | 评分覆盖分子 |
-|---|---|---|---|
-| INCLUDED | 是 | 是 | 是 |
-| NOT_MEASURED | 是 | 否 | 否 |
-| MEASUREMENT_FAILED | 是 | 否 | 否 |
-| INVALID | 是 | 否 | 否 |
-| NOT_APPLICABLE | 否 | 否 | 否 |
-| EXCLUDED | 是 | 否 | 否 |
-| IMPUTED | 是 | 否 | 是 |
-| UNDETERMINED | 未解决前不得正式确定 | 否 | 否 |
+| 数据状态           | 适用分母             | 实测覆盖分子 | 评分覆盖分子 |
+| ------------------ | -------------------- | ------------ | ------------ |
+| INCLUDED           | 是                   | 是           | 是           |
+| NOT_MEASURED       | 是                   | 否           | 否           |
+| MEASUREMENT_FAILED | 是                   | 否           | 否           |
+| INVALID            | 是                   | 否           | 否           |
+| NOT_APPLICABLE     | 否                   | 否           | 否           |
+| EXCLUDED           | 是                   | 否           | 否           |
+| IMPUTED            | 是                   | 否           | 是           |
+| UNDETERMINED       | 未解决前不得正式确定 | 否           | 否           |
 
 ### 18.4 Imputation Tests
 

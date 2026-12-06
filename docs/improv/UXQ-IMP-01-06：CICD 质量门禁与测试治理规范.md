@@ -479,20 +479,20 @@ Required Gates 是 Pull Request 必须通过的质量检查。
 
 ### 5.2 Required Gate 清单
 
-| 编号 | Gate | 核心内容 |
-|---|---|---|
-| RG-01 | Repository Integrity | 文件与目录治理 |
-| RG-02 | Format and Lint | 格式与静态规范 |
-| RG-03 | Type Safety | TypeScript 类型检查 |
-| RG-04 | Schema Contract | Schema 和契约验证 |
-| RG-05 | Unit Testing | 核心单元测试 |
-| RG-06 | Architecture Testing | 架构依赖约束 |
-| RG-07 | Core Integration | 核心模块集成 |
-| RG-08 | Browser E2E | 核心浏览器执行 |
-| RG-09 | Golden Regression | 核心评分回归 |
-| RG-10 | Browser Security | 核心网络安全测试 |
-| RG-11 | Build Validation | 全项目构建 |
-| RG-12 | Governance Validation | 工程治理验证 |
+| 编号  | Gate                  | 核心内容            |
+| ----- | --------------------- | ------------------- |
+| RG-01 | Repository Integrity  | 文件与目录治理      |
+| RG-02 | Format and Lint       | 格式与静态规范      |
+| RG-03 | Type Safety           | TypeScript 类型检查 |
+| RG-04 | Schema Contract       | Schema 和契约验证   |
+| RG-05 | Unit Testing          | 核心单元测试        |
+| RG-06 | Architecture Testing  | 架构依赖约束        |
+| RG-07 | Core Integration      | 核心模块集成        |
+| RG-08 | Browser E2E           | 核心浏览器执行      |
+| RG-09 | Golden Regression     | 核心评分回归        |
+| RG-10 | Browser Security      | 核心网络安全测试    |
+| RG-11 | Build Validation      | 全项目构建          |
+| RG-12 | Governance Validation | 工程治理验证        |
 
 ### 5.3 RG-01 Repository Integrity
 
@@ -691,17 +691,17 @@ PR 全部通过不代表可以直接发布生产版本。
 
 ### 6.2 Release Gate 清单
 
-| 编号 | Gate | 内容 |
-|---|---|---|
-| RL-01 | Full Test Suite | 完整测试集 |
-| RL-02 | Full Browser E2E | 完整浏览器场景 |
-| RL-03 | Security Validation | 完整安全验证 |
-| RL-04 | Compatibility Validation | 兼容性测试 |
-| RL-05 | Performance Baseline | 性能基线验证 |
-| RL-06 | Package Integrity | 包依赖和产物检查 |
-| RL-07 | Release Build | 正式构建 |
-| RL-08 | Release Documentation | 发布文档 |
-| RL-09 | Quality Report | 发布质量报告 |
+| 编号  | Gate                     | 内容             |
+| ----- | ------------------------ | ---------------- |
+| RL-01 | Full Test Suite          | 完整测试集       |
+| RL-02 | Full Browser E2E         | 完整浏览器场景   |
+| RL-03 | Security Validation      | 完整安全验证     |
+| RL-04 | Compatibility Validation | 兼容性测试       |
+| RL-05 | Performance Baseline     | 性能基线验证     |
+| RL-06 | Package Integrity        | 包依赖和产物检查 |
+| RL-07 | Release Build            | 正式构建         |
+| RL-08 | Release Documentation    | 发布文档         |
+| RL-09 | Quality Report           | 发布质量报告     |
 
 ### 6.3 RL-01 Full Test Suite
 
@@ -822,18 +822,18 @@ Extended Gates 用于持续进行更深入的测试。
 
 ### 7.2 Extended Gate 分类
 
-| 编号 | 测试类型 | 主要目的 |
-|---|---|---|
-| EG-01 | Cross-browser Matrix | 浏览器兼容 |
-| EG-02 | Long-running Tests | 长时间稳定性 |
-| EG-03 | Stress Tests | 高负载 |
-| EG-04 | Memory Profiling | 内存分析 |
-| EG-05 | Advanced Security Tests | 深度安全验证 |
-| EG-06 | Mutation Testing | 测试有效性 |
-| EG-07 | Property-based Tests | 算法不变量 |
-| EG-08 | Visual Regression | 视觉回归 |
-| EG-09 | Dependency Audit | 依赖治理 |
-| EG-10 | Accessibility Testing | 无障碍测试扩展 |
+| 编号  | 测试类型                | 主要目的       |
+| ----- | ----------------------- | -------------- |
+| EG-01 | Cross-browser Matrix    | 浏览器兼容     |
+| EG-02 | Long-running Tests      | 长时间稳定性   |
+| EG-03 | Stress Tests            | 高负载         |
+| EG-04 | Memory Profiling        | 内存分析       |
+| EG-05 | Advanced Security Tests | 深度安全验证   |
+| EG-06 | Mutation Testing        | 测试有效性     |
+| EG-07 | Property-based Tests    | 算法不变量     |
+| EG-08 | Visual Regression       | 视觉回归       |
+| EG-09 | Dependency Audit        | 依赖治理       |
+| EG-10 | Accessibility Testing   | 无障碍测试扩展 |
 
 ### 7.3 Cross-browser Matrix
 
@@ -1205,13 +1205,13 @@ JSON Schema、TypeScript 类型、运行时验证三者不存在相互矛盾的�
 
 ### 12.1 安全测试分级
 
-| 级别 | 内容 | 门禁 |
-|---|---|---|
-| Security Unit | 安全函数和策略单元测试 | Required |
-| Security Integration | 跨模块安全测试 | Required |
-| Network Boundary | 真实网络边界检查 | Required |
-| Deep Security | 深度专项测试 | Extended / Release |
-| Dependency Security | 依赖漏洞检查 | Required / Release |
+| 级别                 | 内容                   | 门禁               |
+| -------------------- | ---------------------- | ------------------ |
+| Security Unit        | 安全函数和策略单元测试 | Required           |
+| Security Integration | 跨模块安全测试         | Required           |
+| Network Boundary     | 真实网络边界检查       | Required           |
+| Deep Security        | 深度专项测试           | Extended / Release |
+| Dependency Security  | 依赖漏洞检查           | Required / Release |
 
 ### 12.2 SSRF 测试
 
@@ -1287,14 +1287,14 @@ JSON Schema、TypeScript 类型、运行时验证三者不存在相互矛盾的�
 
 以下情况必须注意：
 
-| 测试状态 | Gate 判定 |
-|---|---|
-| 全部通过 | PASS |
-| 有必需用例失败 | FAIL |
-| 测试环境不可用 | BLOCKED |
-| 未运行必需测试 | BLOCKED |
-| 经批准的不适用测试 | NOT_APPLICABLE |
-| 测试被静默跳过 | FAIL 或 BLOCKED |
+| 测试状态           | Gate 判定       |
+| ------------------ | --------------- |
+| 全部通过           | PASS            |
+| 有必需用例失败     | FAIL            |
+| 测试环境不可用     | BLOCKED         |
+| 未运行必需测试     | BLOCKED         |
+| 经批准的不适用测试 | NOT_APPLICABLE  |
+| 测试被静默跳过     | FAIL 或 BLOCKED |
 
 SKIPPED 不能自动等于 PASS。
 
@@ -1353,13 +1353,13 @@ Final Merge Gate: PASS
 
 建议至少区分：
 
-| Workflow | 职责 |
-|---|---|
-| PR Validation | PR 必要质量门禁 |
-| Main Integration | 主分支集成验证 |
-| Extended Validation | 扩展测试 |
-| Release Validation | 发布前验证 |
-| Publish Workflow | 正式发布 |
+| Workflow            | 职责            |
+| ------------------- | --------------- |
+| PR Validation       | PR 必要质量门禁 |
+| Main Integration    | 主分支集成验证  |
+| Extended Validation | 扩展测试        |
+| Release Validation  | 发布前验证      |
+| Publish Workflow    | 正式发布        |
 
 ### 14.2 PR Validation
 
@@ -1709,11 +1709,7 @@ interface TestExecutionEvidence {
 
   completedAt: string;
 
-  status:
-    | "PASSED"
-    | "FAILED"
-    | "SKIPPED"
-    | "BLOCKED";
+  status: 'PASSED' | 'FAILED' | 'SKIPPED' | 'BLOCKED';
 
   passedCount: number;
 
@@ -2054,22 +2050,22 @@ UXQ 核心业务链有完整可执行的测试保障。
 
 UXQ CI/CD 质量治理必须满足：
 
-| 编号 | 验收项 | 要求 |
-|---|---|---|
-| QA-01 | Required Gate 完整性 | 所有必要门禁纳入 CI |
-| QA-02 | 失败传播 | 必需测试失败必然导致 Gate 失败 |
-| QA-03 | 合并约束 | Branch Protection 实际生效 |
-| QA-04 | 契约测试 | 核心契约得到验证 |
-| QA-05 | 架构测试 | 依赖边界得到验证 |
-| QA-06 | 评分回归 | 核心评分 Golden 阻断合并 |
-| QA-07 | 浏览器测试 | 核心 E2E 阻断合并 |
-| QA-08 | 安全测试 | 关键网络安全边界得到验证 |
-| QA-09 | 测试证据 | 执行报告可以追溯 |
-| QA-10 | 豁免治理 | 例外有审批及失效日期 |
-| QA-11 | 发布治理 | Release Gates 生效 |
-| QA-12 | 构建一致性 | 发布产物对应已验证提交 |
-| QA-13 | 回归有效性 | 测试能够发现真实缺陷 |
-| QA-14 | CI 自身治理 | 门禁机制本身经过验证 |
+| 编号  | 验收项               | 要求                           |
+| ----- | -------------------- | ------------------------------ |
+| QA-01 | Required Gate 完整性 | 所有必要门禁纳入 CI            |
+| QA-02 | 失败传播             | 必需测试失败必然导致 Gate 失败 |
+| QA-03 | 合并约束             | Branch Protection 实际生效     |
+| QA-04 | 契约测试             | 核心契约得到验证               |
+| QA-05 | 架构测试             | 依赖边界得到验证               |
+| QA-06 | 评分回归             | 核心评分 Golden 阻断合并       |
+| QA-07 | 浏览器测试           | 核心 E2E 阻断合并              |
+| QA-08 | 安全测试             | 关键网络安全边界得到验证       |
+| QA-09 | 测试证据             | 执行报告可以追溯               |
+| QA-10 | 豁免治理             | 例外有审批及失效日期           |
+| QA-11 | 发布治理             | Release Gates 生效             |
+| QA-12 | 构建一致性           | 发布产物对应已验证提交         |
+| QA-13 | 回归有效性           | 测试能够发现真实缺陷           |
+| QA-14 | CI 自身治理          | 门禁机制本身经过验证           |
 
 所有 QA 验收项均必须有实际验证结果，不能仅以配置文件存在作为通过依据。
 

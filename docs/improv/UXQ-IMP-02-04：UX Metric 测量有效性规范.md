@@ -231,14 +231,14 @@ Evidence-backed Evaluation
 
 UXQ 必须区分以下对象：
 
-| 层次 | 名称 | 说明 |
-|---|---|---|
-| L1 | UX Construct | 理论或业务概念 |
-| L2 | Construct Facet | 构念的具体组成 |
-| L3 | Observable Variable | 实际可观察变量 |
-| L4 | Metric | 标准化测量定义 |
-| L5 | Measurement | 具体测量活动 |
-| L6 | Measurement Result | 测量结果 |
+| 层次 | 名称                | 说明           |
+| ---- | ------------------- | -------------- |
+| L1   | UX Construct        | 理论或业务概念 |
+| L2   | Construct Facet     | 构念的具体组成 |
+| L3   | Observable Variable | 实际可观察变量 |
+| L4   | Metric              | 标准化测量定义 |
+| L5   | Measurement         | 具体测量活动   |
+| L6   | Measurement Result  | 测量结果       |
 
 例如：
 
@@ -562,16 +562,16 @@ UXQ 应建立统一的 Measurement Method Catalog。
 
 建议支持：
 
-| 方法 | 标识 | 主要用途 |
-|---|---|---|
-| 自动化测量 | AUTOMATED | 可程序化观察的技术数据 |
-| 行为测量 | BEHAVIORAL | 用户行为与交互过程 |
-| 专家评价 | EXPERT_EVALUATION | 专业判断和启发式检查 |
-| 用户研究 | USER_RESEARCH | 用户实际体验与行为研究 |
-| 问卷测量 | SURVEY | 主观体验及结构化反馈 |
-| 实验测量 | EXPERIMENTAL | 受控条件下的比较 |
-| 统计分析 | STATISTICAL | 数据分布和关系分析 |
-| 混合测量 | MIXED_METHOD | 多种方法综合评价 |
+| 方法       | 标识              | 主要用途               |
+| ---------- | ----------------- | ---------------------- |
+| 自动化测量 | AUTOMATED         | 可程序化观察的技术数据 |
+| 行为测量   | BEHAVIORAL        | 用户行为与交互过程     |
+| 专家评价   | EXPERT_EVALUATION | 专业判断和启发式检查   |
+| 用户研究   | USER_RESEARCH     | 用户实际体验与行为研究 |
+| 问卷测量   | SURVEY            | 主观体验及结构化反馈   |
+| 实验测量   | EXPERIMENTAL      | 受控条件下的比较       |
+| 统计分析   | STATISTICAL       | 数据分布和关系分析     |
+| 混合测量   | MIXED_METHOD      | 多种方法综合评价       |
 
 ### 6.2 AUTOMATED
 
@@ -743,11 +743,7 @@ UXQ 必须在 Metric Definition 中明确测量尺度，防止错误使用平均
 建议定义：
 
 ```typescript
-type MeasurementScale =
-  | "NOMINAL"
-  | "ORDINAL"
-  | "INTERVAL"
-  | "RATIO";
+type MeasurementScale = 'NOMINAL' | 'ORDINAL' | 'INTERVAL' | 'RATIO';
 ```
 
 ### 7.4 统计方法约束
@@ -1018,15 +1014,15 @@ X=\theta+b+\varepsilon
 
 ### 10.3 误差分类
 
-| 类型 | 英文名称 | 示例 |
-|---|---|---|
-| 随机误差 | Random Error | 计时波动 |
-| 系统偏差 | Systematic Bias | 固定的时间偏差 |
-| 工具误差 | Instrument Error | 浏览器采集精度不足 |
-| 环境误差 | Environmental Error | 网络环境变化 |
-| 样本误差 | Sampling Error | 样本抽样波动 |
-| 观察者偏差 | Observer Bias | 人工评价偏差 |
-| 方法误差 | Method Error | 测量起止定义不一致 |
+| 类型       | 英文名称            | 示例               |
+| ---------- | ------------------- | ------------------ |
+| 随机误差   | Random Error        | 计时波动           |
+| 系统偏差   | Systematic Bias     | 固定的时间偏差     |
+| 工具误差   | Instrument Error    | 浏览器采集精度不足 |
+| 环境误差   | Environmental Error | 网络环境变化       |
+| 样本误差   | Sampling Error      | 样本抽样波动       |
+| 观察者偏差 | Observer Bias       | 人工评价偏差       |
+| 方法误差   | Method Error        | 测量起止定义不一致 |
 
 ### 10.4 误差记录
 
@@ -1100,15 +1096,15 @@ Proxy Metric 是通过可观测变量间接估计某个目标 UX 构念的指标
 
 ### 11.3 常见代理指标
 
-| Proxy Metric | 可能关联的构念 | 主要局限 |
-|---|---|---|
-| 点击次数 | 操作成本 | 点击少不一定更有效 |
-| 页面停留时间 | 内容参与或理解 | 时间长短存在多种解释 |
-| 滚动深度 | 内容浏览行为 | 不能直接证明兴趣或满意 |
-| 回退次数 | 导航困难 | 可能是合理探索 |
-| 错误重试次数 | 操作困难 | 也可能来自系统异常 |
-| 页面文本数量 | 信息复杂度 | 不等于认知负荷 |
-| DOM 元素数量 | 结构复杂度 | 不代表实际用户理解难度 |
+| Proxy Metric | 可能关联的构念 | 主要局限               |
+| ------------ | -------------- | ---------------------- |
+| 点击次数     | 操作成本       | 点击少不一定更有效     |
+| 页面停留时间 | 内容参与或理解 | 时间长短存在多种解释   |
+| 滚动深度     | 内容浏览行为   | 不能直接证明兴趣或满意 |
+| 回退次数     | 导航困难       | 可能是合理探索         |
+| 错误重试次数 | 操作困难       | 也可能来自系统异常     |
+| 页面文本数量 | 信息复杂度     | 不等于认知负荷         |
+| DOM 元素数量 | 结构复杂度     | 不代表实际用户理解难度 |
 
 ### 11.4 代理关系定义
 
@@ -1415,10 +1411,7 @@ interface MeasurementResult {
 
   measurementMethod: string;
 
-  measurementRole:
-    | "DIRECT"
-    | "PROXY"
-    | "DERIVED";
+  measurementRole: 'DIRECT' | 'PROXY' | 'DERIVED';
 
   rawValue: unknown;
 
@@ -1428,12 +1421,7 @@ interface MeasurementResult {
 
   measurementScale: MeasurementScale;
 
-  status:
-    | "PENDING"
-    | "VALID"
-    | "INVALID"
-    | "PARTIAL"
-    | "INCONCLUSIVE";
+  status: 'PENDING' | 'VALID' | 'INVALID' | 'PARTIAL' | 'INCONCLUSIVE';
 
   contextReference: string;
 
@@ -1511,16 +1499,16 @@ INCONCLUSIVE 表示无法据当前数据作出充分判断。
 
 建议使用：
 
-| 维度 | 说明 |
-|---|---|
+| 维度                | 说明                   |
+| ------------------- | ---------------------- |
 | Construct Alignment | 测量与目标构念是否一致 |
-| Content Coverage | 是否覆盖必要的构念内容 |
-| Method Validity | 测量方法是否适用 |
-| Reliability | 是否具有足够一致性 |
-| Context Validity | 使用情境是否符合要求 |
-| Sampling Validity | 样本是否支持目标解释 |
-| Criterion Evidence | 是否有适当外部效标依据 |
-| Error Control | 是否识别主要测量误差 |
+| Content Coverage    | 是否覆盖必要的构念内容 |
+| Method Validity     | 测量方法是否适用       |
+| Reliability         | 是否具有足够一致性     |
+| Context Validity    | 使用情境是否符合要求   |
+| Sampling Validity   | 样本是否支持目标解释   |
+| Criterion Evidence  | 是否有适当外部效标依据 |
+| Error Control       | 是否识别主要测量误差   |
 
 ### 16.3 有效性状态
 
@@ -1704,14 +1692,14 @@ Scoring 用于根据正式评分策略计算分数。
 
 建议采用以下策略：
 
-| Measurement Validity | 正式评分资格 |
-|---|---|
-| VALIDATED | 允许按策略评分 |
-| CONDITIONALLY_VALIDATED | 条件满足时允许 |
-| LIMITED | 默认不能单独支持正式评分 |
-| INVALID | 禁止评分 |
-| DRAFT | 禁止正式评分 |
-| UNDER_VALIDATION | 禁止正式评分 |
+| Measurement Validity    | 正式评分资格             |
+| ----------------------- | ------------------------ |
+| VALIDATED               | 允许按策略评分           |
+| CONDITIONALLY_VALIDATED | 条件满足时允许           |
+| LIMITED                 | 默认不能单独支持正式评分 |
+| INVALID                 | 禁止评分                 |
+| DRAFT                   | 禁止正式评分             |
+| UNDER_VALIDATION        | 禁止正式评分             |
 
 实际准入应由 ScoringPolicy 和 Metric Definition 共同控制。
 
@@ -1781,10 +1769,7 @@ interface MetricDefinition {
 
   relatedDimensionIds: string[];
 
-  measurementRole:
-    | "DIRECT"
-    | "PROXY"
-    | "DERIVED";
+  measurementRole: 'DIRECT' | 'PROXY' | 'DERIVED';
 
   observableVariables: string[];
 
@@ -1794,20 +1779,11 @@ interface MetricDefinition {
 
   measurementProtocolId: string;
 
-  measurementScale:
-    | "NOMINAL"
-    | "ORDINAL"
-    | "INTERVAL"
-    | "RATIO";
+  measurementScale: 'NOMINAL' | 'ORDINAL' | 'INTERVAL' | 'RATIO';
 
   measurementUnit?: string;
 
-  direction:
-    | "HIGHER_IS_BETTER"
-    | "LOWER_IS_BETTER"
-    | "TARGET_RANGE"
-    | "RUBRIC_BASED"
-    | "MAPPED";
+  direction: 'HIGHER_IS_BETTER' | 'LOWER_IS_BETTER' | 'TARGET_RANGE' | 'RUBRIC_BASED' | 'MAPPED';
 
   applicability: {
     inclusionConditions: string[];
@@ -1826,12 +1802,7 @@ interface MetricDefinition {
   scoringDefinitionReference?: string;
 
   status:
-    | "DRAFT"
-    | "UNDER_VALIDATION"
-    | "ACTIVE"
-    | "CONDITIONALLY_ACTIVE"
-    | "DEPRECATED"
-    | "RETIRED";
+    'DRAFT' | 'UNDER_VALIDATION' | 'ACTIVE' | 'CONDITIONALLY_ACTIVE' | 'DEPRECATED' | 'RETIRED';
 }
 ```
 
@@ -1948,18 +1919,18 @@ UXQ 应当能够对自身 Metric 体系进行 Measurement Quality Assessment。
 
 建议采用：
 
-| 编号 | 维度 | 主要内容 |
-|---|---|---|
-| MQ01 | 构念清晰度 | 构念定义是否明确 |
-| MQ02 | 操作化完整性 | 是否可以重复执行 |
-| MQ03 | 方法适用性 | 测量方法是否合理 |
-| MQ04 | 构念效度 | 测量结果是否支持目标解释 |
-| MQ05 | 信度 | 测量是否稳定一致 |
-| MQ06 | 样本质量 | 样本是否支持目标推断 |
-| MQ07 | 情境适用性 | 测量范围是否明确 |
-| MQ08 | 误差控制 | 误差是否可识别和解释 |
-| MQ09 | 可复现性 | 是否能够重新执行 |
-| MQ10 | 证据完整性 | 是否具有充分可追溯证据 |
+| 编号 | 维度         | 主要内容                 |
+| ---- | ------------ | ------------------------ |
+| MQ01 | 构念清晰度   | 构念定义是否明确         |
+| MQ02 | 操作化完整性 | 是否可以重复执行         |
+| MQ03 | 方法适用性   | 测量方法是否合理         |
+| MQ04 | 构念效度     | 测量结果是否支持目标解释 |
+| MQ05 | 信度         | 测量是否稳定一致         |
+| MQ06 | 样本质量     | 样本是否支持目标推断     |
+| MQ07 | 情境适用性   | 测量范围是否明确         |
+| MQ08 | 误差控制     | 误差是否可识别和解释     |
+| MQ09 | 可复现性     | 是否能够重新执行         |
+| MQ10 | 证据完整性   | 是否具有充分可追溯证据   |
 
 ### 22.3 评价结果
 
@@ -2004,14 +1975,14 @@ UXQ 应当能够对自身 Metric 体系进行 Measurement Quality Assessment。
 
 例如：
 
-| Metric 类型 | 主要 Evidence |
-|---|---|
-| 任务耗时 | Interaction Trace、时间事件 |
-| 页面加载时间 | Performance Entry、Network Evidence |
-| 色彩对比度 | DOM、Computed Style、Contrast Measurement |
-| 主观满意度 | Survey Response |
-| 认知负荷 | 用户研究记录、经过验证的量表 |
-| 可访问性审查 | Accessibility Snapshot、人工审查记录 |
+| Metric 类型  | 主要 Evidence                             |
+| ------------ | ----------------------------------------- |
+| 任务耗时     | Interaction Trace、时间事件               |
+| 页面加载时间 | Performance Entry、Network Evidence       |
+| 色彩对比度   | DOM、Computed Style、Contrast Measurement |
+| 主观满意度   | Survey Response                           |
+| 认知负荷     | 用户研究记录、经过验证的量表              |
+| 可访问性审查 | Accessibility Snapshot、人工审查记录      |
 
 ### 23.3 证据有效性
 
@@ -2353,23 +2324,23 @@ Evidence 必须满足：
 
 ## 29. 最终验收标准
 
-| 编号 | 验收项 | 要求 |
-|---|---|---|
-| MV-01 | Construct Definition | 构念定义明确 |
-| MV-02 | Operational Definition | 操作性定义完整 |
-| MV-03 | Observable Variable | 观察变量明确 |
-| MV-04 | Measurement Method | 测量方法经过定义 |
-| MV-05 | Measurement Scale | 原始数据尺度明确 |
-| MV-06 | Construct Validity | 存在有效性依据 |
-| MV-07 | Reliability | 信度要求明确 |
-| MV-08 | Measurement Error | 误差来源可识别 |
-| MV-09 | Proxy Governance | 代理指标单独管理 |
-| MV-10 | Context of Use | 适用情境明确 |
-| MV-11 | Sampling | 样本设计合理 |
-| MV-12 | Measurement Protocol | 测量过程可执行 |
-| MV-13 | Reproducibility | 结果可复现或可比较 |
-| MV-14 | Evidence Integration | 结果能够追溯原始证据 |
-| MV-15 | Scoring Eligibility | 测量有效性与评分准入关联 |
+| 编号  | 验收项                 | 要求                     |
+| ----- | ---------------------- | ------------------------ |
+| MV-01 | Construct Definition   | 构念定义明确             |
+| MV-02 | Operational Definition | 操作性定义完整           |
+| MV-03 | Observable Variable    | 观察变量明确             |
+| MV-04 | Measurement Method     | 测量方法经过定义         |
+| MV-05 | Measurement Scale      | 原始数据尺度明确         |
+| MV-06 | Construct Validity     | 存在有效性依据           |
+| MV-07 | Reliability            | 信度要求明确             |
+| MV-08 | Measurement Error      | 误差来源可识别           |
+| MV-09 | Proxy Governance       | 代理指标单独管理         |
+| MV-10 | Context of Use         | 适用情境明确             |
+| MV-11 | Sampling               | 样本设计合理             |
+| MV-12 | Measurement Protocol   | 测量过程可执行           |
+| MV-13 | Reproducibility        | 结果可复现或可比较       |
+| MV-14 | Evidence Integration   | 结果能够追溯原始证据     |
+| MV-15 | Scoring Eligibility    | 测量有效性与评分准入关联 |
 
 所有验收项必须结合实际 Metric 和相应证据完成，不能只检查 Schema 是否存在相关字段。
 

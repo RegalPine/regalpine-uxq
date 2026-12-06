@@ -1,0 +1,536 @@
+{
+  "id": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+  "generatedAt": "2026-11-07T01:13:23.899Z",
+  "snapshot": {
+    "evaluation": {
+      "id": "evaluation-5d6591a4-99c4-4195-94fa-1c94af8b9c67",
+      "schemaVersion": "1.0.0",
+      "createdAt": "2026-11-07T01:13:23.899Z",
+      "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+      "policyId": "policy-da5fd57f-89f4-430b-b744-61bc02aa762d",
+      "policyVersion": "0.1.0",
+      "policyDigest": "d2b41052fd709df0547288684d7e1e4190a1a6134f7887af3bf9a86cee889300",
+      "evaluationStatus": "COMPLETE",
+      "overallOutcome": "FAIL",
+      "overallScore": 2.45,
+      "coverage": {
+        "planned": 11,
+        "applicable": 11,
+        "measured": 11,
+        "scored": 11,
+        "ratio": 1
+      },
+      "metricResultIds": [
+        "metric-f8c5407d-9905-4a8c-9d35-716d25d5e67d",
+        "metric-2e95723e-1471-4062-bcaf-63adda086a7d",
+        "metric-46365b44-4abd-40cf-bf43-8bc72592555d",
+        "metric-6f8edda6-a15e-42e1-812c-0409de183ff8",
+        "metric-26a0c9ef-599e-4401-b1b8-04e2688f64a6",
+        "metric-df593ab1-f311-4ae0-9468-a2a04f4cde40",
+        "metric-96ee039f-a290-4a94-be4b-5dc63cfe188b",
+        "metric-a4c78542-b729-4594-80e5-d20e11d1f51d",
+        "metric-71fb546e-fcf4-46e9-ae90-77d07d36e5f5",
+        "metric-3d919277-681a-471b-82ea-9d78cbca249e",
+        "metric-c35fafec-5d86-41da-b4eb-41d8d84a56ac"
+      ],
+      "ruleResultIds": [
+        "rule-21a7bae6-43a7-43cb-af93-b9df202f2e08",
+        "rule-03ff7b50-9050-42e3-9cd0-ba041ce18caf",
+        "rule-1ae27cc7-4c95-429e-ab66-3b430a9949a5",
+        "rule-b90c69a4-4eef-458b-9021-8572ce7e5c7f"
+      ],
+      "scoreResultIds": [
+        "score-d7deba62-c942-4abc-a73d-a780084a54cd",
+        "score-7a5cc01e-a874-4d72-a711-8726346ef5ae",
+        "score-5ea22a5f-05d2-495c-b680-18f7c955980d",
+        "score-83710d62-2f9d-4431-abe3-a4e18647e901",
+        "score-5e094ee0-168c-4d63-b32f-b1bd5786cfdb",
+        "score-fc65afd6-6dc9-40bf-8773-88330475564a",
+        "score-584ecc41-7f20-481a-8d0f-6c6d50fc3283",
+        "score-65bcdeac-446d-4876-9423-a1b4b0507e05",
+        "score-14ffe1f4-f280-4170-88d3-25a26fe05790",
+        "score-43784004-986c-47df-8035-a32c496af78a",
+        "score-7fb2b4ed-ddc1-410c-bf3d-c4d36649ad1e"
+      ],
+      "dimensionResultIds": [
+        "dimension-f4ede029-c717-4d50-98e5-694599b1201a",
+        "dimension-4f4f4bfa-15bf-49d5-b139-7ba09295242a",
+        "dimension-637fde01-70a4-4d1a-8fa9-0777b6266661",
+        "dimension-79573060-4e85-48be-852b-24ed96cd990a",
+        "dimension-d926f944-fff5-48b2-842b-ca2a04d9af08"
+      ],
+      "findingIds": [
+        "finding-1d8530b7-a6f0-4a8f-a725-fba1a2f0ed40",
+        "finding-38ca0c8f-ade5-4676-93b3-1cd097afd46e",
+        "finding-d9ff85c2-d252-4c60-876d-07537b60214c"
+      ],
+      "evidenceIds": [
+        "evidence-85cbe48f-2bcf-4583-8215-2d15684b74df",
+        "evidence-3dd1c944-b29b-4a5a-90c8-2e731d533dbe",
+        "evidence-51a4f501-bad1-4d15-a2c2-7e1dc1bfc52f",
+        "evidence-515e922b-89f9-4455-bdea-fed72f64b69f",
+        "evidence-34ee4746-e907-4905-9ed4-577cf2fc81b8",
+        "evidence-2a5fc02a-0776-46b6-9315-e9507e02dfb3",
+        "evidence-c0e49e44-413c-416e-9a78-5d6c54c4eb10",
+        "evidence-5e20cbe7-0601-448c-8401-b0474d931204",
+        "evidence-75ec4c6f-bb77-4746-91a4-fc55fa49bed7",
+        "evidence-68cae2f0-8f14-41a3-8ef1-93aa79ed838b",
+        "evidence-afd82ecd-ea98-4cb0-b55e-f392bb517494"
+      ],
+      "constraints": [
+        {
+          "kind": "CRITICAL_RULE",
+          "sourceIds": ["rule-03ff7b50-9050-42e3-9cd0-ba041ce18caf"],
+          "reason": "关键规则 r-has-lang 未通过"
+        }
+      ],
+      "limitations": [
+        "自动生成的定义需根据实际页面功能审查后使用",
+        "此为 dashboard 类型页面的初始定义，请根据实际需求调整指标和规则",
+        "自动化 DOM 观测不代表真实用户体验",
+        "截图不代表完整用户体验"
+      ]
+    },
+    "dimensions": [
+      {
+        "id": "dimension-f4ede029-c717-4d50-98e5-694599b1201a",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "dimensionId": "D01",
+        "scoreResultIds": [
+          "score-d7deba62-c942-4abc-a73d-a780084a54cd",
+          "score-7a5cc01e-a874-4d72-a711-8726346ef5ae",
+          "score-43784004-986c-47df-8035-a32c496af78a"
+        ],
+        "excludedMetricIds": [],
+        "coverage": {
+          "planned": 3,
+          "applicable": 3,
+          "measured": 3,
+          "scored": 3,
+          "ratio": 1
+        },
+        "weight": 1,
+        "limitations": [],
+        "status": "SCORED",
+        "value": 0.83
+      },
+      {
+        "id": "dimension-4f4f4bfa-15bf-49d5-b139-7ba09295242a",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "dimensionId": "D03",
+        "scoreResultIds": [
+          "score-5ea22a5f-05d2-495c-b680-18f7c955980d",
+          "score-83710d62-2f9d-4431-abe3-a4e18647e901"
+        ],
+        "excludedMetricIds": [],
+        "coverage": {
+          "planned": 2,
+          "applicable": 2,
+          "measured": 2,
+          "scored": 2,
+          "ratio": 1
+        },
+        "weight": 1,
+        "limitations": [],
+        "status": "SCORED",
+        "value": 2.67
+      },
+      {
+        "id": "dimension-637fde01-70a4-4d1a-8fa9-0777b6266661",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "dimensionId": "D04",
+        "scoreResultIds": [
+          "score-5e094ee0-168c-4d63-b32f-b1bd5786cfdb",
+          "score-584ecc41-7f20-481a-8d0f-6c6d50fc3283",
+          "score-65bcdeac-446d-4876-9423-a1b4b0507e05"
+        ],
+        "excludedMetricIds": [],
+        "coverage": {
+          "planned": 3,
+          "applicable": 3,
+          "measured": 3,
+          "scored": 3,
+          "ratio": 1
+        },
+        "weight": 1,
+        "limitations": [],
+        "status": "SCORED",
+        "value": 0
+      },
+      {
+        "id": "dimension-79573060-4e85-48be-852b-24ed96cd990a",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "dimensionId": "D05",
+        "scoreResultIds": [
+          "score-14ffe1f4-f280-4170-88d3-25a26fe05790",
+          "score-7fb2b4ed-ddc1-410c-bf3d-c4d36649ad1e"
+        ],
+        "excludedMetricIds": [],
+        "coverage": {
+          "planned": 2,
+          "applicable": 2,
+          "measured": 2,
+          "scored": 2,
+          "ratio": 1
+        },
+        "weight": 1,
+        "limitations": [],
+        "status": "SCORED",
+        "value": 0
+      },
+      {
+        "id": "dimension-d926f944-fff5-48b2-842b-ca2a04d9af08",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "dimensionId": "D06",
+        "scoreResultIds": ["score-fc65afd6-6dc9-40bf-8773-88330475564a"],
+        "excludedMetricIds": [],
+        "coverage": {
+          "planned": 1,
+          "applicable": 1,
+          "measured": 1,
+          "scored": 1,
+          "ratio": 1
+        },
+        "weight": 1,
+        "limitations": [],
+        "status": "SCORED",
+        "value": 8.74
+      }
+    ],
+    "scores": [
+      {
+        "id": "score-d7deba62-c942-4abc-a73d-a780084a54cd",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "metricResultId": "metric-f8c5407d-9905-4a8c-9d35-716d25d5e67d",
+        "metricId": "m-data-blocks",
+        "policyId": "policy-da5fd57f-89f4-430b-b744-61bc02aa762d",
+        "policyVersion": "0.1.0",
+        "weight": 2,
+        "calculatedAt": "2026-11-07T01:13:23.899Z",
+        "status": "SCORED",
+        "value": 0
+      },
+      {
+        "id": "score-7a5cc01e-a874-4d72-a711-8726346ef5ae",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "metricResultId": "metric-2e95723e-1471-4062-bcaf-63adda086a7d",
+        "metricId": "m-charts",
+        "policyId": "policy-da5fd57f-89f4-430b-b744-61bc02aa762d",
+        "policyVersion": "0.1.0",
+        "weight": 1,
+        "calculatedAt": "2026-11-07T01:13:23.899Z",
+        "status": "SCORED",
+        "value": 3.33
+      },
+      {
+        "id": "score-5ea22a5f-05d2-495c-b680-18f7c955980d",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "metricResultId": "metric-46365b44-4abd-40cf-bf43-8bc72592555d",
+        "metricId": "m-labeled-regions",
+        "policyId": "policy-da5fd57f-89f4-430b-b744-61bc02aa762d",
+        "policyVersion": "0.1.0",
+        "weight": 2,
+        "calculatedAt": "2026-11-07T01:13:23.899Z",
+        "status": "SCORED",
+        "value": 0
+      },
+      {
+        "id": "score-83710d62-2f9d-4431-abe3-a4e18647e901",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "metricResultId": "metric-6f8edda6-a15e-42e1-812c-0409de183ff8",
+        "metricId": "m-interactive",
+        "policyId": "policy-da5fd57f-89f4-430b-b744-61bc02aa762d",
+        "policyVersion": "0.1.0",
+        "weight": 1,
+        "calculatedAt": "2026-11-07T01:13:23.899Z",
+        "status": "SCORED",
+        "value": 8
+      },
+      {
+        "id": "score-5e094ee0-168c-4d63-b32f-b1bd5786cfdb",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "metricResultId": "metric-26a0c9ef-599e-4401-b1b8-04e2688f64a6",
+        "metricId": "m-aria-roles",
+        "policyId": "policy-da5fd57f-89f4-430b-b744-61bc02aa762d",
+        "policyVersion": "0.1.0",
+        "weight": 1,
+        "calculatedAt": "2026-11-07T01:13:23.899Z",
+        "status": "SCORED",
+        "value": 0
+      },
+      {
+        "id": "score-fc65afd6-6dc9-40bf-8773-88330475564a",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "metricResultId": "metric-df593ab1-f311-4ae0-9468-a2a04f4cde40",
+        "metricId": "m-dom-total",
+        "policyId": "policy-da5fd57f-89f4-430b-b744-61bc02aa762d",
+        "policyVersion": "0.1.0",
+        "weight": 1,
+        "calculatedAt": "2026-11-07T01:13:23.899Z",
+        "status": "SCORED",
+        "value": 8.74
+      },
+      {
+        "id": "score-584ecc41-7f20-481a-8d0f-6c6d50fc3283",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "metricResultId": "metric-96ee039f-a290-4a94-be4b-5dc63cfe188b",
+        "metricId": "m-skip-nav",
+        "policyId": "policy-da5fd57f-89f4-430b-b744-61bc02aa762d",
+        "policyVersion": "0.1.0",
+        "weight": 1,
+        "calculatedAt": "2026-11-07T01:13:23.899Z",
+        "status": "SCORED",
+        "value": 0
+      },
+      {
+        "id": "score-65bcdeac-446d-4876-9423-a1b4b0507e05",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "metricResultId": "metric-a4c78542-b729-4594-80e5-d20e11d1f51d",
+        "metricId": "m-lang-attr",
+        "policyId": "policy-da5fd57f-89f4-430b-b744-61bc02aa762d",
+        "policyVersion": "0.1.0",
+        "weight": 1,
+        "calculatedAt": "2026-11-07T01:13:23.899Z",
+        "status": "SCORED",
+        "value": 0
+      },
+      {
+        "id": "score-14ffe1f4-f280-4170-88d3-25a26fe05790",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "metricResultId": "metric-71fb546e-fcf4-46e9-ae90-77d07d36e5f5",
+        "metricId": "m-focus-visible",
+        "policyId": "policy-da5fd57f-89f4-430b-b744-61bc02aa762d",
+        "policyVersion": "0.1.0",
+        "weight": 1,
+        "calculatedAt": "2026-11-07T01:13:23.899Z",
+        "status": "SCORED",
+        "value": 0
+      },
+      {
+        "id": "score-43784004-986c-47df-8035-a32c496af78a",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "metricResultId": "metric-3d919277-681a-471b-82ea-9d78cbca249e",
+        "metricId": "m-table-grid",
+        "policyId": "policy-da5fd57f-89f4-430b-b744-61bc02aa762d",
+        "policyVersion": "0.1.0",
+        "weight": 1,
+        "calculatedAt": "2026-11-07T01:13:23.899Z",
+        "status": "SCORED",
+        "value": 0
+      },
+      {
+        "id": "score-7fb2b4ed-ddc1-410c-bf3d-c4d36649ad1e",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "metricResultId": "metric-c35fafec-5d86-41da-b4eb-41d8d84a56ac",
+        "metricId": "m-live-regions",
+        "policyId": "policy-da5fd57f-89f4-430b-b744-61bc02aa762d",
+        "policyVersion": "0.1.0",
+        "weight": 1,
+        "calculatedAt": "2026-11-07T01:13:23.899Z",
+        "status": "SCORED",
+        "value": 0
+      }
+    ],
+    "findings": [
+      {
+        "id": "finding-1d8530b7-a6f0-4a8f-a725-fba1a2f0ed40",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "problemKey": "a11y-no-skip-nav",
+        "title": "缺少跳过导航链接",
+        "description": "页面未提供跳过重复导航内容的链接",
+        "type": "IMPROVEMENT_OPPORTUNITY",
+        "severity": "S2",
+        "priority": "P2",
+        "confidence": "MEDIUM",
+        "entityId": "target-27c10304-d5cb-49fe-ac7d-367dd0bd83b5",
+        "scenarioId": "scenario-r-has-skip-nav",
+        "lifecycle": "NEW",
+        "revision": 1,
+        "evaluationRunIds": ["run-63a75b9d-7851-4c3f-ad2b-41f893321d76"],
+        "diagnosticSignalIds": ["signal-114dcd94-fe08-4bdc-9e80-fa2510f89502"],
+        "evidenceLinks": [
+          {
+            "evidenceId": "evidence-c0e49e44-413c-416e-9a78-5d6c54c4eb10",
+            "subjectId": "finding-1d8530b7-a6f0-4a8f-a725-fba1a2f0ed40",
+            "subjectType": "Finding",
+            "relation": "SUPPORTS",
+            "purpose": "规则 r-has-skip-nav 未通过：表达式 GTE 结果 FAIL"
+          }
+        ],
+        "affectedEntityIds": ["target-27c10304-d5cb-49fe-ac7d-367dd0bd83b5"],
+        "rootCauseHypothesisIds": [],
+        "recommendationIds": [],
+        "verificationResultIds": [],
+        "firstObservedAt": "2026-11-07T01:13:23.899Z",
+        "lastObservedAt": "2026-11-07T01:13:23.899Z",
+        "deduplicationKey": "824fd9c875d4d0c635914018821b784b5d6882c853349c218ff156c5d72a1510",
+        "limitations": []
+      },
+      {
+        "id": "finding-38ca0c8f-ade5-4676-93b3-1cd097afd46e",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "problemKey": "a11y-no-lang",
+        "title": "HTML 缺少 lang 属性",
+        "description": "html 元素未设置 lang 属性，影响屏幕阅读器的语言识别",
+        "type": "CONFIRMED_DEFECT",
+        "severity": "S2",
+        "priority": "P1",
+        "confidence": "HIGH",
+        "entityId": "target-27c10304-d5cb-49fe-ac7d-367dd0bd83b5",
+        "scenarioId": "scenario-r-has-lang",
+        "lifecycle": "NEW",
+        "revision": 1,
+        "evaluationRunIds": ["run-63a75b9d-7851-4c3f-ad2b-41f893321d76"],
+        "diagnosticSignalIds": ["signal-8f79f081-ba94-48a1-b556-de4560d10a78"],
+        "evidenceLinks": [
+          {
+            "evidenceId": "evidence-5e20cbe7-0601-448c-8401-b0474d931204",
+            "subjectId": "finding-38ca0c8f-ade5-4676-93b3-1cd097afd46e",
+            "subjectType": "Finding",
+            "relation": "SUPPORTS",
+            "purpose": "规则 r-has-lang 未通过：表达式 EQ 结果 FAIL"
+          }
+        ],
+        "affectedEntityIds": ["target-27c10304-d5cb-49fe-ac7d-367dd0bd83b5"],
+        "rootCauseHypothesisIds": [],
+        "recommendationIds": [],
+        "verificationResultIds": [],
+        "firstObservedAt": "2026-11-07T01:13:23.899Z",
+        "lastObservedAt": "2026-11-07T01:13:23.899Z",
+        "deduplicationKey": "2ea5418b2b4fe761bdf17e0332ee13a609cd448e85978b9f8a7ed5b5f1540fd8",
+        "limitations": []
+      },
+      {
+        "id": "finding-d9ff85c2-d252-4c60-876d-07537b60214c",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "problemKey": "r-has-data-blocks",
+        "title": "规则失败：r-has-data-blocks",
+        "description": "表达式 GTE 结果 FAIL",
+        "type": "CONFIRMED_DEFECT",
+        "severity": "S2",
+        "priority": "P1",
+        "confidence": "HIGH",
+        "entityId": "target-27c10304-d5cb-49fe-ac7d-367dd0bd83b5",
+        "scenarioId": "r-has-data-blocks",
+        "lifecycle": "NEW",
+        "revision": 1,
+        "evaluationRunIds": ["run-63a75b9d-7851-4c3f-ad2b-41f893321d76"],
+        "diagnosticSignalIds": ["signal-75e53f82-752f-46a0-8183-2d71c391e1c8"],
+        "evidenceLinks": [
+          {
+            "evidenceId": "evidence-85cbe48f-2bcf-4583-8215-2d15684b74df",
+            "subjectId": "finding-d9ff85c2-d252-4c60-876d-07537b60214c",
+            "subjectType": "Finding",
+            "relation": "SUPPORTS",
+            "purpose": "规则 r-has-data-blocks 未通过：表达式 GTE 结果 FAIL"
+          }
+        ],
+        "affectedEntityIds": ["target-27c10304-d5cb-49fe-ac7d-367dd0bd83b5"],
+        "rootCauseHypothesisIds": [],
+        "recommendationIds": [],
+        "verificationResultIds": [],
+        "firstObservedAt": "2026-11-07T01:13:23.899Z",
+        "lastObservedAt": "2026-11-07T01:13:23.899Z",
+        "deduplicationKey": "c0dab00c46f102deff6887ffe066626e92ad35a0ac1d2b501e3c5dd2d56c833b",
+        "limitations": []
+      }
+    ],
+    "signals": [
+      {
+        "id": "signal-114dcd94-fe08-4bdc-9e80-fa2510f89502",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "sourceResultIds": ["rule-21a7bae6-43a7-43cb-af93-b9df202f2e08"],
+        "sourceType": "RULE",
+        "valid": true,
+        "reason": "规则 r-has-skip-nav 未通过：表达式 GTE 结果 FAIL",
+        "problemKey": "a11y-no-skip-nav",
+        "title": "缺少跳过导航链接",
+        "description": "页面未提供跳过重复导航内容的链接",
+        "type": "IMPROVEMENT_OPPORTUNITY",
+        "severity": "S2",
+        "priority": "P2",
+        "confidence": "MEDIUM",
+        "entityId": "target-27c10304-d5cb-49fe-ac7d-367dd0bd83b5",
+        "scenarioId": "scenario-r-has-skip-nav",
+        "evidenceIds": ["evidence-c0e49e44-413c-416e-9a78-5d6c54c4eb10"]
+      },
+      {
+        "id": "signal-8f79f081-ba94-48a1-b556-de4560d10a78",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "sourceResultIds": ["rule-03ff7b50-9050-42e3-9cd0-ba041ce18caf"],
+        "sourceType": "RULE",
+        "valid": true,
+        "reason": "规则 r-has-lang 未通过：表达式 EQ 结果 FAIL",
+        "problemKey": "a11y-no-lang",
+        "title": "HTML 缺少 lang 属性",
+        "description": "html 元素未设置 lang 属性，影响屏幕阅读器的语言识别",
+        "type": "CONFIRMED_DEFECT",
+        "severity": "S2",
+        "priority": "P1",
+        "confidence": "HIGH",
+        "entityId": "target-27c10304-d5cb-49fe-ac7d-367dd0bd83b5",
+        "scenarioId": "scenario-r-has-lang",
+        "evidenceIds": ["evidence-5e20cbe7-0601-448c-8401-b0474d931204"]
+      },
+      {
+        "id": "signal-75e53f82-752f-46a0-8183-2d71c391e1c8",
+        "schemaVersion": "1.0.0",
+        "createdAt": "2026-11-07T01:13:23.899Z",
+        "runId": "run-63a75b9d-7851-4c3f-ad2b-41f893321d76",
+        "sourceResultIds": ["rule-b90c69a4-4eef-458b-9021-8572ce7e5c7f"],
+        "sourceType": "RULE",
+        "valid": true,
+        "reason": "规则 r-has-data-blocks 未通过：表达式 GTE 结果 FAIL",
+        "problemKey": "r-has-data-blocks",
+        "title": "规则失败：r-has-data-blocks",
+        "description": "表达式 GTE 结果 FAIL",
+        "type": "CONFIRMED_DEFECT",
+        "severity": "S2",
+        "priority": "P1",
+        "confidence": "HIGH",
+        "entityId": "target-27c10304-d5cb-49fe-ac7d-367dd0bd83b5",
+        "scenarioId": "r-has-data-blocks",
+        "evidenceIds": ["evidence-85cbe48f-2bcf-4583-8215-2d15684b74df"]
+      }
+    ]
+  }
+}

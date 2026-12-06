@@ -61,5 +61,9 @@ export async function run(ctx: CommandContext): Promise<CommandResult> {
     };
   }
 
-  throw new UxqError('INVALID_ARGS', '用法：baseline create|update <name> <run-id>；list；delete <name>', 'INPUT');
+  throw new UxqError(
+    'INVALID_ARGS',
+    '用法：baseline create|update <name> <run-id>；list；delete <name>',
+    'INPUT',
+  );
 }

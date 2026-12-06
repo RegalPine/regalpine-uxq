@@ -90,7 +90,11 @@ class ReferenceBrowserSession implements BrowserSession {
     this.ensureOpen();
     this.ensurePage();
     const el = this.currentPage!.elements.get(selector);
-    invariant(Boolean(el) && el?.visible !== false, 'ELEMENT_NOT_VISIBLE', `元素不可见：${selector}`);
+    invariant(
+      Boolean(el) && el?.visible !== false,
+      'ELEMENT_NOT_VISIBLE',
+      `元素不可见：${selector}`,
+    );
   }
 
   async fill(selector: string, value: string): Promise<void> {
@@ -255,15 +259,31 @@ export async function executeActions(
         };
         if (action.unit) (obs as unknown as Record<string, unknown>).unit = action.unit;
         const ev: Evidence = {
-          id: newId('evidence'), schemaVersion: '1.0.0', createdAt: clock.now(),
-          runId, stepId, attemptId, sourceCategory: 'E1', materialType: 'DOM',
+          id: newId('evidence'),
+          schemaVersion: '1.0.0',
+          createdAt: clock.now(),
+          runId,
+          stepId,
+          attemptId,
+          sourceCategory: 'E1',
+          materialType: 'DOM',
           sourceMethod: `${session.kind ?? 'reference'}.capture`,
-          lifecycle: 'VALIDATED', validity: 'VALID', summary: `DOM 采集 ${action.key}`,
+          lifecycle: 'VALIDATED',
+          validity: 'VALID',
+          summary: `DOM 采集 ${action.key}`,
           content: { selector: action.selector, extractor: action.extractor, value },
-          derivedFromIds: [], observedAt: obs.observedAt,
-          privacy: { classification: 'INTERNAL', redacted: false, allowedPurposes: ['EVALUATION', 'VERIFICATION'],
-            retentionUntil: new Date(Date.parse(clock.now()) + 30 * 86400000).toISOString() },
-          limitations: session.kind === 'playwright' ? ['自动化 DOM 观测不代表真实用户体验'] : ['内存测试数据'],
+          derivedFromIds: [],
+          observedAt: obs.observedAt,
+          privacy: {
+            classification: 'INTERNAL',
+            redacted: false,
+            allowedPurposes: ['EVALUATION', 'VERIFICATION'],
+            retentionUntil: new Date(Date.parse(clock.now()) + 30 * 86400000).toISOString(),
+          },
+          limitations:
+            session.kind === 'playwright'
+              ? ['自动化 DOM 观测不代表真实用户体验']
+              : ['内存测试数据'],
         };
         obs.evidenceIds.push(ev.id);
         observations.push(obs);
@@ -291,10 +311,16 @@ export async function executeActions(
             allowedPurposes: ['EVALUATION', 'VERIFICATION'],
             retentionUntil: new Date(Date.parse(clock.now()) + 30 * 86400000).toISOString(),
           },
-          limitations: session.kind === 'playwright' ? ['截图不代表完整用户体验'] : ['reference 适配器截图为占位数据'],
+          limitations:
+            session.kind === 'playwright'
+              ? ['截图不代表完整用户体验']
+              : ['reference 适配器截图为占位数据'],
         };
         if (options.saveArtifact) {
-          ev.artifact = { ...await options.saveArtifact(`screenshots/${ev.id}.png`, bytes), mediaType: 'image/png' };
+          ev.artifact = {
+            ...(await options.saveArtifact(`screenshots/${ev.id}.png`, bytes)),
+            mediaType: 'image/png',
+          };
         } else {
           ev.content = { encoding: 'base64', data: Buffer.from(bytes).toString('base64') };
         }

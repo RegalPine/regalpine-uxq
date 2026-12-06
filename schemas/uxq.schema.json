@@ -105,12 +105,7 @@
     },
     "Comparability": { "enum": ["COMPARABLE", "COMPARABLE_WITH_CAVEATS", "NOT_COMPARABLE"] },
     "MetricDirection": {
-      "enum": [
-        "HIGHER_IS_BETTER",
-        "LOWER_IS_BETTER",
-        "TARGET_RANGE",
-        "DESCRIPTIVE"
-      ]
+      "enum": ["HIGHER_IS_BETTER", "LOWER_IS_BETTER", "TARGET_RANGE", "DESCRIPTIVE"]
     },
     "ValueKind": { "enum": ["NUMBER", "BOOLEAN", "CATEGORY", "STRUCTURED"] },
     "StepKind": {
@@ -230,9 +225,17 @@
         "cacheEnabled": { "type": "boolean", "default": false },
         "headless": { "type": "boolean", "default": true },
         "allowWebSocket": { "type": "boolean", "default": false },
-        "maxRedirects": { "type": "integer", "const": 0, "default": 0, "description": "强制拒绝自动重定向；逐跳校验待 Phase 2" },
+        "maxRedirects": {
+          "type": "integer",
+          "const": 0,
+          "default": 0,
+          "description": "强制拒绝自动重定向；逐跳校验待 Phase 2"
+        },
         "allowPopup": { "type": "boolean", "default": false },
-        "authStatePath": { "type": "string", "description": "Playwright storageState JSON 文件路径，用于加载认证状态（cookies + localStorage）" }
+        "authStatePath": {
+          "type": "string",
+          "description": "Playwright storageState JSON 文件路径，用于加载认证状态（cookies + localStorage）"
+        }
       },
       "required": [
         "maxConcurrency",
@@ -378,7 +381,22 @@
         "required": { "type": "boolean" },
         "applicable": { "type": "boolean" },
         "evidenceRequired": { "type": "boolean" },
-        "limitations": { "$ref": "#/$defs/TextList" }
+        "limitations": { "$ref": "#/$defs/TextList" },
+        "operationalDefinition": { "$ref": "#/$defs/Text" },
+        "measurementApproach": {
+          "enum": ["AUTOMATED", "EXPERT_REVIEW", "USER_RESEARCH", "BEHAVIORAL"]
+        },
+        "validity": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reliabilityBasis": { "$ref": "#/$defs/Text" },
+            "benchmarkSource": { "$ref": "#/$defs/Text" },
+            "constructValidity": { "$ref": "#/$defs/Text" },
+            "isProxy": { "type": "boolean" },
+            "applicabilityLimits": { "$ref": "#/$defs/TextList" }
+          }
+        }
       },
       "required": [
         "version",
@@ -490,9 +508,7 @@
         "type",
         "severity",
         "priority",
-        "confidence",
-        "entityId",
-        "scenarioId"
+        "confidence"
       ]
     },
     "RuleDefinition": {
@@ -515,7 +531,16 @@
       "properties": {
         "metricId": { "$ref": "#/$defs/Id" },
         "weight": { "type": "number", "exclusiveMinimum": 0 },
-        "normalization": { "enum": ["FIXED_THRESHOLD", "PIECEWISE_LINEAR", "TARGET_RANGE", "BENCHMARK", "STATISTICAL", "NONE"] },
+        "normalization": {
+          "enum": [
+            "FIXED_THRESHOLD",
+            "PIECEWISE_LINEAR",
+            "TARGET_RANGE",
+            "BENCHMARK",
+            "STATISTICAL",
+            "NONE"
+          ]
+        },
         "min": { "type": "number" },
         "max": { "type": "number" },
         "targetMin": { "type": "number" },
@@ -568,7 +593,14 @@
           "items": { "$ref": "#/$defs/DimensionWeight" },
           "maxItems": 6
         },
-        "missingPolicy": { "enum": ["EXCLUDE_WITH_DISCLOSURE", "BLOCK_AGGREGATION", "IMPUTE_WITH_METHOD", "REPORT_STATUS_ONLY"] },
+        "missingPolicy": {
+          "enum": [
+            "EXCLUDE_WITH_DISCLOSURE",
+            "BLOCK_AGGREGATION",
+            "IMPUTE_WITH_METHOD",
+            "REPORT_STATUS_ONLY"
+          ]
+        },
         "minimumCoverage": { "type": "number", "minimum": 0, "maximum": 1 },
         "allowPartial": { "type": "boolean" },
         "overallThreshold": { "type": "number", "minimum": 0, "maximum": 100 },
@@ -1392,7 +1424,9 @@
             "Recommendation"
           ]
         },
-        "relation": { "enum": ["SUPPORTS", "CONTRADICTS", "CONTEXTUALIZES", "DERIVED_FROM", "DUPLICATES"] },
+        "relation": {
+          "enum": ["SUPPORTS", "CONTRADICTS", "CONTEXTUALIZES", "DERIVED_FROM", "DUPLICATES"]
+        },
         "purpose": { "$ref": "#/$defs/Text" }
       },
       "required": ["evidenceId", "subjectId", "subjectType", "relation", "purpose"]
@@ -1482,7 +1516,17 @@
       "properties": {
         "runId": { "$ref": "#/$defs/Id" },
         "sourceResultIds": { "$ref": "#/$defs/IdList" },
-        "sourceType": { "enum": ["RULE", "METRIC", "TASK", "ACCESSIBILITY", "USER_FEEDBACK", "EXPERT_REVIEW", "REGRESSION"] },
+        "sourceType": {
+          "enum": [
+            "RULE",
+            "METRIC",
+            "TASK",
+            "ACCESSIBILITY",
+            "USER_FEEDBACK",
+            "EXPERT_REVIEW",
+            "REGRESSION"
+          ]
+        },
         "valid": { "type": "boolean" },
         "reason": { "$ref": "#/$defs/Text" },
         "evidenceIds": { "$ref": "#/$defs/IdList" }
@@ -1557,7 +1601,9 @@
       "properties": {
         "findingIds": { "$ref": "#/$defs/IdList" },
         "description": { "$ref": "#/$defs/Text" },
-        "status": { "enum": ["PROPOSED", "UNDER_INVESTIGATION", "SUPPORTED", "REJECTED", "UNRESOLVED"] },
+        "status": {
+          "enum": ["PROPOSED", "UNDER_INVESTIGATION", "SUPPORTED", "REJECTED", "UNRESOLVED"]
+        },
         "confidence": { "$ref": "#/$defs/Confidence" },
         "evidenceLinks": { "type": "array", "items": { "$ref": "#/$defs/EvidenceLink" } },
         "limitations": { "$ref": "#/$defs/TextList" }
@@ -1938,13 +1984,24 @@
         "allowPartialEvaluation": { "type": "boolean" },
         "allowImputedScores": { "type": "boolean" }
       },
-      "required": ["requiredDimensions", "requiredRuleIds", "allowPartialEvaluation", "allowImputedScores"]
+      "required": [
+        "requiredDimensions",
+        "requiredRuleIds",
+        "allowPartialEvaluation",
+        "allowImputedScores"
+      ]
     },
     "Reproducibility": {
       "enum": ["REPLAYABLE", "RECONSTRUCTABLE", "AUDITABLE", "LIMITED"]
     },
     "DeduplicationStrategy": {
-      "enum": ["KEEP_SEPARATE", "LINK_AS_RELATED", "MERGE_INTO_EXISTING", "CREATE_NEW", "REVIEW_REQUIRED"]
+      "enum": [
+        "KEEP_SEPARATE",
+        "LINK_AS_RELATED",
+        "MERGE_INTO_EXISTING",
+        "CREATE_NEW",
+        "REVIEW_REQUIRED"
+      ]
     },
     "DeduplicationDecision": {
       "type": "object",
@@ -1957,7 +2014,14 @@
         "reason": { "$ref": "#/$defs/Text" },
         "decidedAt": { "$ref": "#/$defs/Timestamp" }
       },
-      "required": ["decisionId", "findingId", "relatedFindingIds", "strategy", "reason", "decidedAt"]
+      "required": [
+        "decisionId",
+        "findingId",
+        "relatedFindingIds",
+        "strategy",
+        "reason",
+        "decidedAt"
+      ]
     },
     "NormalizationResult": {
       "oneOf": [

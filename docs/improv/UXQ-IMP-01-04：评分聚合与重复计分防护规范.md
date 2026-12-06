@@ -180,13 +180,13 @@ Measurement Results
 
 ### 3.1 评分对象定义
 
-| 对象 | 说明 | 主要输入 |
-|---|---|---|
-| MeasurementResult | 原始测量结果 | 测量活动 |
-| MetricScore | 指标标准化评分 | MeasurementResult |
-| SubdimensionScore | 二级维度评分 | MetricScore |
-| DimensionScore | 一级维度评分 | MetricScore 或 SubdimensionScore |
-| OverallScore | 总体评分 | 一级 DimensionScore |
+| 对象              | 说明           | 主要输入                         |
+| ----------------- | -------------- | -------------------------------- |
+| MeasurementResult | 原始测量结果   | 测量活动                         |
+| MetricScore       | 指标标准化评分 | MeasurementResult                |
+| SubdimensionScore | 二级维度评分   | MetricScore                      |
+| DimensionScore    | 一级维度评分   | MetricScore 或 SubdimensionScore |
+| OverallScore      | 总体评分       | 一级 DimensionScore              |
 
 ### 3.2 对象关系
 
@@ -326,10 +326,7 @@ interface ScoringContribution {
 
   sourceScoreId: string;
 
-  sourceScoreType:
-    | "METRIC_SCORE"
-    | "SUBDIMENSION_SCORE"
-    | "DIMENSION_SCORE";
+  sourceScoreType: 'METRIC_SCORE' | 'SUBDIMENSION_SCORE' | 'DIMENSION_SCORE';
 
   targetDimensionId?: string;
 
@@ -343,10 +340,7 @@ interface ScoringContribution {
 
   sourceVersion: string;
 
-  status:
-    | "VALID"
-    | "EXCLUDED"
-    | "REJECTED";
+  status: 'VALID' | 'EXCLUDED' | 'REJECTED';
 }
 ```
 
@@ -410,9 +404,7 @@ interface MetricScoringBinding {
 
   relatedDimensionIds: string[];
 
-  bindingStatus:
-    | "ACTIVE"
-    | "DEPRECATED";
+  bindingStatus: 'ACTIVE' | 'DEPRECATED';
 }
 ```
 
@@ -591,6 +583,7 @@ D_d=
 \[
 S_{sub,j}
 =
+
 \frac{
 \sum_{i\in M_j}w_iS_i
 }{
@@ -603,6 +596,7 @@ S_{sub,j}
 \[
 S_{root}
 =
+
 \frac{
 \sum_{j\in C(root)}W_jS_{sub,j}
 }{
@@ -713,6 +707,7 @@ Overall Score 只接收 D01、D02、D03 等一级维度的最终评分。
 \[
 S_{overall}
 =
+
 \frac{
 \sum_{d\in R}W_dS_d
 }{
@@ -736,13 +731,13 @@ S_{overall}
 
 重复计分检测分为五层：
 
-| 层次 | 检查对象 | 检查目标 |
-|---|---|---|
-| L1 | MeasurementResult | 输入数据重复 |
-| L2 | MetricScore | 指标评分重复 |
-| L3 | DimensionContribution | 维度贡献重复 |
-| L4 | DimensionScore | 维度结果重复 |
-| L5 | OverallContribution | 总体评分重复 |
+| 层次 | 检查对象              | 检查目标     |
+| ---- | --------------------- | ------------ |
+| L1   | MeasurementResult     | 输入数据重复 |
+| L2   | MetricScore           | 指标评分重复 |
+| L3   | DimensionContribution | 维度贡献重复 |
+| L4   | DimensionScore        | 维度结果重复 |
+| L5   | OverallContribution   | 总体评分重复 |
 
 ### 10.2 L1：MeasurementResult 检测
 
@@ -803,26 +798,26 @@ S_{overall}
 
 ```typescript
 type MetricResultId = string & {
-  readonly __brand: "MetricResultId";
+  readonly __brand: 'MetricResultId';
 };
 
 type MetricScoreId = string & {
-  readonly __brand: "MetricScoreId";
+  readonly __brand: 'MetricScoreId';
 };
 
 type DimensionScoreId = string & {
-  readonly __brand: "DimensionScoreId";
+  readonly __brand: 'DimensionScoreId';
 };
 
 type OverallScoreId = string & {
-  readonly __brand: "OverallScoreId";
+  readonly __brand: 'OverallScoreId';
 };
 ```
 
 禁止：
 
 ```typescript
-metricResult.id === metricScore.id
+metricResult.id === metricScore.id;
 ```
 
 作为重复评分判断依据。
@@ -867,12 +862,7 @@ interface MetricIndependence {
 
   relatedMetricIds: string[];
 
-  redundancyRisk:
-    | "NONE"
-    | "LOW"
-    | "MEDIUM"
-    | "HIGH"
-    | "UNKNOWN";
+  redundancyRisk: 'NONE' | 'LOW' | 'MEDIUM' | 'HIGH' | 'UNKNOWN';
 }
 ```
 
@@ -918,10 +908,7 @@ interface AggregationIdentity {
 
   scoringExecutionId: string;
 
-  aggregationType:
-    | "SUBDIMENSION"
-    | "DIMENSION"
-    | "OVERALL";
+  aggregationType: 'SUBDIMENSION' | 'DIMENSION' | 'OVERALL';
 
   targetId: string;
 
@@ -1134,36 +1121,36 @@ S=\sum_{i=1}^{n}\hat{w_i}S_i
 
 建议定义：
 
-| 错误代码 | 说明 |
-|---|---|
-| DUPLICATE_METRIC_SCORE | 指标评分重复 |
-| DUPLICATE_METRIC_CONTRIBUTION | 指标贡献重复 |
-| DUPLICATE_DIMENSION_SCORE | 维度评分重复 |
-| DUPLICATE_DIMENSION_CONTRIBUTION | 维度贡献重复 |
-| DUPLICATE_OVERALL_CONTRIBUTION | 总体评分贡献重复 |
-| DUPLICATE_PRIMARY_BINDING | 指标存在多个主要维度归属 |
+| 错误代码                         | 说明                     |
+| -------------------------------- | ------------------------ |
+| DUPLICATE_METRIC_SCORE           | 指标评分重复             |
+| DUPLICATE_METRIC_CONTRIBUTION    | 指标贡献重复             |
+| DUPLICATE_DIMENSION_SCORE        | 维度评分重复             |
+| DUPLICATE_DIMENSION_CONTRIBUTION | 维度贡献重复             |
+| DUPLICATE_OVERALL_CONTRIBUTION   | 总体评分贡献重复         |
+| DUPLICATE_PRIMARY_BINDING        | 指标存在多个主要维度归属 |
 
 ### 15.2 Hierarchy Errors
 
-| 错误代码 | 说明 |
-|---|---|
-| INVALID_DIMENSION_HIERARCHY | 维度层级非法 |
+| 错误代码                       | 说明             |
+| ------------------------------ | ---------------- |
+| INVALID_DIMENSION_HIERARCHY    | 维度层级非法     |
 | PARENT_CHILD_DUPLICATE_SCORING | 父子维度重复计分 |
-| MIXED_AGGREGATION_LEVEL | 聚合输入层级混合 |
-| INVALID_PARENT_REFERENCE | 父维度引用错误 |
-| AGGREGATION_CYCLE | 聚合循环 |
+| MIXED_AGGREGATION_LEVEL        | 聚合输入层级混合 |
+| INVALID_PARENT_REFERENCE       | 父维度引用错误   |
+| AGGREGATION_CYCLE              | 聚合循环         |
 
 ### 15.3 Aggregation Errors
 
-| 错误代码 | 说明 |
-|---|---|
-| INVALID_SOURCE_SCORE | 来源评分不存在或无效 |
-| INVALID_TARGET_AGGREGATION | 目标聚合不存在 |
-| AGGREGATION_INPUT_CONFLICT | 相同聚合身份的输入发生冲突 |
-| INPUT_FINGERPRINT_MISMATCH | 输入指纹不匹配 |
-| WEIGHT_CONSERVATION_FAILURE | 权重归一化失败 |
-| CONTRIBUTION_INTEGRITY_FAILURE | 贡献关系不完整 |
-| VERSION_MISMATCH | 策略或目录版本不兼容 |
+| 错误代码                       | 说明                       |
+| ------------------------------ | -------------------------- |
+| INVALID_SOURCE_SCORE           | 来源评分不存在或无效       |
+| INVALID_TARGET_AGGREGATION     | 目标聚合不存在             |
+| AGGREGATION_INPUT_CONFLICT     | 相同聚合身份的输入发生冲突 |
+| INPUT_FINGERPRINT_MISMATCH     | 输入指纹不匹配             |
+| WEIGHT_CONSERVATION_FAILURE    | 权重归一化失败             |
+| CONTRIBUTION_INTEGRITY_FAILURE | 贡献关系不完整             |
+| VERSION_MISMATCH               | 策略或目录版本不兼容       |
 
 ### 15.4 错误处理原则
 
@@ -1314,14 +1301,14 @@ Overall Score
 
 必须覆盖：
 
-| 场景 | 预期 |
-|---|---|
-| 同一个 MetricScore 加入两次 | 拒绝 |
-| 两个不同 MetricScore | 按合法性判断 |
-| 同一 Contribution ID 重复 | 拒绝 |
-| 同一 MetricScore 经两条路径进入同一维度 | 拒绝 |
-| 不同 Evidence 支持相同 Metric | 允许符合定义的情况 |
-| 同一 Evidence 支持不同 Metric | 不自动视为重复计分 |
+| 场景                                    | 预期               |
+| --------------------------------------- | ------------------ |
+| 同一个 MetricScore 加入两次             | 拒绝               |
+| 两个不同 MetricScore                    | 按合法性判断       |
+| 同一 Contribution ID 重复               | 拒绝               |
+| 同一 MetricScore 经两条路径进入同一维度 | 拒绝               |
+| 不同 Evidence 支持相同 Metric           | 允许符合定义的情况 |
+| 同一 Evidence 支持不同 Metric           | 不自动视为重复计分 |
 
 ### 18.3 Multi-dimensional Metric Tests
 

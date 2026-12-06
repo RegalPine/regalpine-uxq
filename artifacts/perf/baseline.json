@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-12-06T13:38:05.732Z",
+  "node": "v24.9.0",
+  "platform": "win32",
+  "measured": {
+    "resourceGuard.evaluate": {
+      "p95Ms": 0,
+      "meanMs": 0.0006,
+      "count": 20000,
+      "failureRatio": 0
+    },
+    "concurrency.isolated": {
+      "durationMs": 2,
+      "tasks": 5000,
+      "concurrency": 8,
+      "fulfilled": 5000
+    }
+  }
+}

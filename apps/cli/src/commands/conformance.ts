@@ -14,7 +14,12 @@ export async function run(ctx: CommandContext): Promise<CommandResult> {
 
   const store = await openLocalStore(ctx.options.root);
   const stored = await store.loadRun(runId);
-  const report = runConformanceCheck(runBundle(stored), latestSnapshot(stored), undefined, systemClock.now());
+  const report = runConformanceCheck(
+    runBundle(stored),
+    latestSnapshot(stored),
+    undefined,
+    systemClock.now(),
+  );
 
   return {
     code: report.overallStatus === 'FAIL' ? EXIT_CODES.CONTRACT_ERROR : EXIT_CODES.SUCCESS,

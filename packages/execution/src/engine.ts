@@ -68,8 +68,14 @@ interface SchedulerState {
   deadline: number;
 }
 
-const defaultExecutor: StepExecutor = async () => ({ status: 'ERROR',
-  error: { code: 'EXECUTOR_REQUIRED', message: '未提供步骤执行器，不能宣称执行成功', category: 'EXECUTION' } });
+const defaultExecutor: StepExecutor = async () => ({
+  status: 'ERROR',
+  error: {
+    code: 'EXECUTOR_REQUIRED',
+    message: '未提供步骤执行器，不能宣称执行成功',
+    category: 'EXECUTION',
+  },
+});
 
 export async function createRun(
   definition: EvaluationDefinition,
@@ -208,7 +214,9 @@ export async function executeRun(runId: string, ports: ExecutionPorts): Promise<
   await recordEvent(store, runId, clock, { type: eventType, runId });
 
   const events = (await store.loadRun(runId)).events;
-  const eventBytes = new TextEncoder().encode(events.map((event) => JSON.stringify(event) + '\n').join(''));
+  const eventBytes = new TextEncoder().encode(
+    events.map((event) => JSON.stringify(event) + '\n').join(''),
+  );
   await store.updateManifest(runId, (m) => {
     const committed = ['COMPLETED', 'PARTIAL', 'FAILED', 'CANCELLED'].includes(finalStatus);
     const files =
@@ -329,9 +337,13 @@ async function scheduleDAG(
         };
         stored.attempts.push(currentAttempt);
 
-        const taskTimeout = stored.definition.tasks.find((task) => task.id === planned.taskId)?.timeoutMs;
-        const timeoutMs = Math.min(planned.timeoutMs ?? taskTimeout ?? profile.stepTimeoutMs,
-          Math.max(1, state.deadline - Date.now()));
+        const taskTimeout = stored.definition.tasks.find(
+          (task) => task.id === planned.taskId,
+        )?.timeoutMs;
+        const timeoutMs = Math.min(
+          planned.timeoutMs ?? taskTimeout ?? profile.stepTimeoutMs,
+          Math.max(1, state.deadline - Date.now()),
+        );
         const context: ExecutionContext = {
           runId,
           stepId: planned.stepId,
@@ -341,12 +353,12 @@ async function scheduleDAG(
           evidence: stored.evidence,
           metrics: stored.metrics,
           rules: stored.rules,
-          signal: AbortSignal.any([state.cancelSignal.signal,
-            AbortSignal.timeout(timeoutMs)]),
+          signal: AbortSignal.any([state.cancelSignal.signal, AbortSignal.timeout(timeoutMs)]),
         };
 
         try {
-          if (Date.now() >= state.deadline) throw new UxqError('RUN_TIMEOUT', '运行总时限已到', 'EXECUTION');
+          if (Date.now() >= state.deadline)
+            throw new UxqError('RUN_TIMEOUT', '运行总时限已到', 'EXECUTION');
           context.signal.throwIfAborted();
           result = await withTimeout(executor(planned, context), timeoutMs);
           context.signal.throwIfAborted();
@@ -354,7 +366,12 @@ async function scheduleDAG(
           result = {
             status: 'ERROR',
             error: {
-              code: error instanceof UxqError ? error.code : context.signal.aborted ? 'STEP_TIMEOUT' : 'STEP_EXECUTION',
+              code:
+                error instanceof UxqError
+                  ? error.code
+                  : context.signal.aborted
+                    ? 'STEP_TIMEOUT'
+                    : 'STEP_EXECUTION',
               message: error instanceof Error ? error.message : '步骤执行失败',
               category: error instanceof UxqError ? error.category : 'EXECUTION',
             },
@@ -364,7 +381,8 @@ async function scheduleDAG(
         // Complete attempt
         currentAttempt.status = result.status === 'PASSED' ? 'PASSED' : 'FAILED';
         currentAttempt.endedAt = clock.now();
-        currentAttempt.durationMs = Date.parse(currentAttempt.endedAt) - Date.parse(currentAttempt.startedAt);
+        currentAttempt.durationMs =
+          Date.parse(currentAttempt.endedAt) - Date.parse(currentAttempt.startedAt);
         if (result.error) {
           currentAttempt.error = {
             code: result.error.code,
@@ -375,15 +393,17 @@ async function scheduleDAG(
 
         // Determine if retry is warranted
         const errorCode = result.error?.code ?? '';
-        const isRetryable = result.status !== 'PASSED'
-          && attemptCount < maxAttempts
-          && (profile.retryableErrorCodes.includes(errorCode) || result.status === 'ERROR');
+        const isRetryable =
+          result.status !== 'PASSED' &&
+          attemptCount < maxAttempts &&
+          (profile.retryableErrorCodes.includes(errorCode) || result.status === 'ERROR');
 
         if (isRetryable) {
           const baseDelay = profile.initialDelayMs;
-          const delay = profile.backoff === 'EXPONENTIAL'
-            ? Math.min(baseDelay * Math.pow(2, attemptCount - 1), profile.maxDelayMs)
-            : baseDelay;
+          const delay =
+            profile.backoff === 'EXPONENTIAL'
+              ? Math.min(baseDelay * Math.pow(2, attemptCount - 1), profile.maxDelayMs)
+              : baseDelay;
           currentAttempt.retryReason = `第 ${attemptCount} 次尝试失败，${delay}ms 后重试（错误码: ${errorCode || 'N/A'}）`;
           await store.saveRun(stored);
           await recordEvent(store, runId, clock, {
@@ -393,11 +413,16 @@ async function scheduleDAG(
             attemptId,
             reason: currentAttempt.retryReason,
           } as Partial<ExecutionEvent> & { type: ExecutionEvent['type']; runId: string });
-          await new Promise((resolve) => setTimeout(resolve, Math.min(delay, Math.max(1, state.deadline - Date.now()))));
+          await new Promise((resolve) =>
+            setTimeout(resolve, Math.min(delay, Math.max(1, state.deadline - Date.now()))),
+          );
         }
-      } while (result.status !== 'PASSED'
-        && attemptCount < maxAttempts
-        && (profile.retryableErrorCodes.includes(result.error?.code ?? '') || result.status === 'ERROR'));
+      } while (
+        result.status !== 'PASSED' &&
+        attemptCount < maxAttempts &&
+        (profile.retryableErrorCodes.includes(result.error?.code ?? '') ||
+          result.status === 'ERROR')
+      );
 
       // Collect results from the final attempt
       if (result.observations) stored.observations.push(...result.observations);
@@ -407,9 +432,14 @@ async function scheduleDAG(
       if (result.taskExecution) stored.tasks.push(result.taskExecution);
       if (result.scores) (stored.scores ??= []).push(...result.scores);
       if (result.browserVersion) stored.context.browserVersion = result.browserVersion;
-      const outputs = [...(result.observations ?? []), ...(result.evidence ?? []),
-        ...(result.metrics ?? []), ...(result.rules ?? []), ...(result.scores ?? []),
-        ...(result.taskExecution ? [result.taskExecution] : [])];
+      const outputs = [
+        ...(result.observations ?? []),
+        ...(result.evidence ?? []),
+        ...(result.metrics ?? []),
+        ...(result.rules ?? []),
+        ...(result.scores ?? []),
+        ...(result.taskExecution ? [result.taskExecution] : []),
+      ];
       step.outputIds = outputs.map((item) => item.id);
       currentAttempt.outputIds = step.outputIds;
       currentAttempt.evidenceIds = (result.evidence ?? []).map((item) => item.id);

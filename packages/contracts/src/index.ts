@@ -69,3 +69,36 @@ export type {
   SupportedAggregation,
   CapabilityCatalog,
 } from './capabilities.js';
+// --- 评价能力扩展机制 (UXQ-IMP-03-02 / 3.2) ---
+export {
+  ExtensionRegistry,
+  validateExtensionDescriptor,
+  isExtensionCompatible,
+  registerProvider,
+} from './extensions.js';
+export type {
+  ExtensionKind,
+  ExtensionLifecycle,
+  ExtensionDescriptor,
+  RegisteredExtension,
+  ExtensionContext,
+  MetricProvider,
+  RuleProvider,
+  EvidenceCollector,
+} from './extensions.js';
+// --- 版本发布与兼容性治理 (UXQ-IMP-03-05 / 3.5) ---
+export {
+  validateVersionManifest,
+  compareVersions,
+  diffContractShape,
+  classifyRelease,
+  compareVersionManifests,
+} from './versioning.js';
+export type {
+  VersionManifest,
+  ChangeLevel,
+  FieldShape,
+  ContractShape,
+  ShapeChange,
+  ReleaseKind,
+} from './versioning.js';

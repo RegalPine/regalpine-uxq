@@ -16,12 +16,19 @@ export type ExitCode = (typeof EXIT_CODES)[keyof typeof EXIT_CODES];
 /** 将 UxqError 的 category 映射为退出码。 */
 export function categoryToExitCode(category: string): ExitCode {
   switch (category) {
-    case 'INPUT': return EXIT_CODES.INPUT_ERROR;
-    case 'ENVIRONMENT': return EXIT_CODES.ENVIRONMENT_ERROR;
-    case 'EXECUTION': return EXIT_CODES.EXECUTION_ERROR;
-    case 'CONTRACT': return EXIT_CODES.CONTRACT_ERROR;
-    case 'ARTIFACT': return EXIT_CODES.ARTIFACT_ERROR;
-    case 'CANCELLED': return EXIT_CODES.CANCELLED;
-    default: return 1;
+    case 'INPUT':
+      return EXIT_CODES.INPUT_ERROR;
+    case 'ENVIRONMENT':
+      return EXIT_CODES.ENVIRONMENT_ERROR;
+    case 'EXECUTION':
+      return EXIT_CODES.EXECUTION_ERROR;
+    case 'CONTRACT':
+      return EXIT_CODES.CONTRACT_ERROR;
+    case 'ARTIFACT':
+      return EXIT_CODES.ARTIFACT_ERROR;
+    case 'CANCELLED':
+      return EXIT_CODES.CANCELLED;
+    default:
+      return 1;
   }
 }

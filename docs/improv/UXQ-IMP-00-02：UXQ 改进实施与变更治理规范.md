@@ -208,19 +208,19 @@ UXQ-IMP 改进任务与新功能需求需要分别管理。
 
 改进任务分为以下类型：
 
-| 类型 | 说明 |
-|---|---|
-| ARCHITECTURE | 架构设计改进 |
-| DOMAIN | 领域模型改进 |
-| CONTRACT | Schema 和契约改进 |
-| CORRECTNESS | 实现正确性修复 |
-| SECURITY | 安全问题修复 |
-| RELIABILITY | 可靠性改进 |
-| TESTING | 测试体系改进 |
-| GOVERNANCE | 工程治理改进 |
-| PERFORMANCE | 性能优化 |
-| COMPATIBILITY | 兼容性改进 |
-| DOCUMENTATION | 文档完善 |
+| 类型          | 说明              |
+| ------------- | ----------------- |
+| ARCHITECTURE  | 架构设计改进      |
+| DOMAIN        | 领域模型改进      |
+| CONTRACT      | Schema 和契约改进 |
+| CORRECTNESS   | 实现正确性修复    |
+| SECURITY      | 安全问题修复      |
+| RELIABILITY   | 可靠性改进        |
+| TESTING       | 测试体系改进      |
+| GOVERNANCE    | 工程治理改进      |
+| PERFORMANCE   | 性能优化          |
+| COMPATIBILITY | 兼容性改进        |
+| DOCUMENTATION | 文档完善          |
 
 一个任务可以设置一个主要类型和多个辅助标签。
 
@@ -228,12 +228,12 @@ UXQ-IMP 改进任务与新功能需求需要分别管理。
 
 采用四级优先级：
 
-| 优先级 | 定义 | 处理原则 |
-|---|---|---|
-| P0 | 严重安全问题、核心数据损坏或结果不可用 | 立即处置 |
-| P1 | 影响核心正确性、安全性或关键质量门禁 | 优先安排 |
-| P2 | 影响可解释性、可靠性或架构演进 | 计划实施 |
-| P3 | 优化体验、维护性和非关键能力 | 按需安排 |
+| 优先级 | 定义                                   | 处理原则 |
+| ------ | -------------------------------------- | -------- |
+| P0     | 严重安全问题、核心数据损坏或结果不可用 | 立即处置 |
+| P1     | 影响核心正确性、安全性或关键质量门禁   | 优先安排 |
+| P2     | 影响可解释性、可靠性或架构演进         | 计划实施 |
+| P3     | 优化体验、维护性和非关键能力           | 按需安排 |
 
 优先级必须根据实际影响重新评估。
 
@@ -297,15 +297,15 @@ CLOSED
 
 每次重要改进必须记录：
 
-| 项目 | 内容 |
-|---|---|
-| Repository | 仓库地址 |
-| Branch | 当前分支 |
-| Commit | 当前提交 SHA |
-| Version | 当前产品版本 |
-| Environment | 构建及运行环境 |
-| Toolchain | Node.js、pnpm、浏览器等版本 |
-| Review Date | 审查时间 |
+| 项目        | 内容                        |
+| ----------- | --------------------------- |
+| Repository  | 仓库地址                    |
+| Branch      | 当前分支                    |
+| Commit      | 当前提交 SHA                |
+| Version     | 当前产品版本                |
+| Environment | 构建及运行环境              |
+| Toolchain   | Node.js、pnpm、浏览器等版本 |
+| Review Date | 审查时间                    |
 
 对于可能影响行为的变更，应当以实际执行结果补充静态检查结论。
 
@@ -328,14 +328,14 @@ CLOSED
 
 改进前必须将问题判定为以下状态之一：
 
-| 状态 | 定义 |
-|---|---|
-| CONFIRMED | 通过有效证据确认问题存在 |
-| PARTIALLY_RESOLVED | 已部分修复，但仍有缺陷 |
-| ALREADY_RESOLVED | 当前实现已经解决问题 |
-| NOT_REPRODUCIBLE | 无法复现原问题 |
-| INVALID_FINDING | 原有判断不成立 |
-| NEEDS_MORE_EVIDENCE | 现有证据不足以判断 |
+| 状态                | 定义                     |
+| ------------------- | ------------------------ |
+| CONFIRMED           | 通过有效证据确认问题存在 |
+| PARTIALLY_RESOLVED  | 已部分修复，但仍有缺陷   |
+| ALREADY_RESOLVED    | 当前实现已经解决问题     |
+| NOT_REPRODUCIBLE    | 无法复现原问题           |
+| INVALID_FINDING     | 原有判断不成立           |
+| NEEDS_MORE_EVIDENCE | 现有证据不足以判断       |
 
 只有 CONFIRMED 和 PARTIALLY_RESOLVED 状态可以直接进入对应的实施流程。
 
@@ -690,16 +690,16 @@ Improvement: UXQ-IMP-NNN
 
 改进任务必须按照影响范围选择测试层级。
 
-| 测试层级 | 主要目标 |
-|---|---|
-| Unit Test | 验证局部逻辑 |
-| Contract Test | 验证数据契约 |
-| Integration Test | 验证模块协作 |
-| Architecture Test | 验证依赖边界 |
-| Browser E2E | 验证真实浏览器执行 |
+| 测试层级          | 主要目标           |
+| ----------------- | ------------------ |
+| Unit Test         | 验证局部逻辑       |
+| Contract Test     | 验证数据契约       |
+| Integration Test  | 验证模块协作       |
+| Architecture Test | 验证依赖边界       |
+| Browser E2E       | 验证真实浏览器执行 |
 | Golden Regression | 验证评价结果稳定性 |
-| Security Test | 验证安全边界 |
-| Performance Test | 验证性能表现 |
+| Security Test     | 验证安全边界       |
+| Performance Test  | 验证性能表现       |
 
 ### 9.2 缺陷修复必须增加回归测试
 
@@ -754,16 +754,16 @@ Improvement: UXQ-IMP-NNN
 
 变更风险至少包括：
 
-| 风险类别 | 典型影响 |
-|---|---|
-| Architecture Risk | 领域边界失效 |
-| Contract Risk | 契约不兼容 |
-| Data Risk | 历史数据无法读取 |
-| Scoring Risk | 评价结果错误或不可比较 |
-| Security Risk | 未授权资源访问 |
-| Runtime Risk | 执行异常或崩溃 |
-| Regression Risk | 既有能力退化 |
-| Operational Risk | 发布失败或无法回滚 |
+| 风险类别          | 典型影响               |
+| ----------------- | ---------------------- |
+| Architecture Risk | 领域边界失效           |
+| Contract Risk     | 契约不兼容             |
+| Data Risk         | 历史数据无法读取       |
+| Scoring Risk      | 评价结果错误或不可比较 |
+| Security Risk     | 未授权资源访问         |
+| Runtime Risk      | 执行异常或崩溃         |
+| Regression Risk   | 既有能力退化           |
+| Operational Risk  | 发布失败或无法回滚     |
 
 ### 10.2 风险等级
 
@@ -871,17 +871,17 @@ ScoringModelVersion
 
 ### 12.2 验收维度
 
-| 验收维度 | 验收要求 |
-|---|---|
-| Problem Resolution | 原始问题已解决 |
-| Functional Correctness | 行为符合设计 |
-| Contract Consistency | 契约和实现一致 |
-| Architecture Compliance | 符合架构约束 |
-| Security | 安全边界有效 |
-| Test Coverage | 测试充分 |
-| Compatibility | 兼容性明确 |
-| Documentation | 文档完整 |
-| Traceability | 全过程可追溯 |
+| 验收维度                | 验收要求       |
+| ----------------------- | -------------- |
+| Problem Resolution      | 原始问题已解决 |
+| Functional Correctness  | 行为符合设计   |
+| Contract Consistency    | 契约和实现一致 |
+| Architecture Compliance | 符合架构约束   |
+| Security                | 安全边界有效   |
+| Test Coverage           | 测试充分       |
+| Compatibility           | 兼容性明确     |
+| Documentation           | 文档完整       |
+| Traceability            | 全过程可追溯   |
 
 ### 12.3 不予验收的情况
 
@@ -1051,20 +1051,20 @@ UXQ-IMP 的文档规划按照以下系列实施：
 
 初始候选任务如下：
 
-| 任务编号 | 改进主题 | 初始优先级 |
-|---|---|---|
-| UXQ-IMP-001 | Dimension Catalog 统一 | P1 |
-| UXQ-IMP-002 | 评分覆盖率修复 | P1 |
-| UXQ-IMP-003 | 缺失数据策略修复 | P1 |
-| UXQ-IMP-004 | 重复计分检查修复 | P1 |
-| UXQ-IMP-005 | 浏览器重定向安全 | P1 |
-| UXQ-IMP-006 | CI/CD 核心质量门禁 | P1 |
-| UXQ-IMP-007 | Diagnostic Finding 生命周期 | P2 |
-| UXQ-IMP-008 | FindingTemplate 与置信度 | P2 |
-| UXQ-IMP-009 | Evidence Provenance | P2 |
-| UXQ-IMP-010 | UX Metric 测量有效性 | P2 |
-| UXQ-IMP-011 | 评分校准 | P2 |
-| UXQ-IMP-012 | 回归结果可比性 | P2 |
+| 任务编号    | 改进主题                    | 初始优先级 |
+| ----------- | --------------------------- | ---------- |
+| UXQ-IMP-001 | Dimension Catalog 统一      | P1         |
+| UXQ-IMP-002 | 评分覆盖率修复              | P1         |
+| UXQ-IMP-003 | 缺失数据策略修复            | P1         |
+| UXQ-IMP-004 | 重复计分检查修复            | P1         |
+| UXQ-IMP-005 | 浏览器重定向安全            | P1         |
+| UXQ-IMP-006 | CI/CD 核心质量门禁          | P1         |
+| UXQ-IMP-007 | Diagnostic Finding 生命周期 | P2         |
+| UXQ-IMP-008 | FindingTemplate 与置信度    | P2         |
+| UXQ-IMP-009 | Evidence Provenance         | P2         |
+| UXQ-IMP-010 | UX Metric 测量有效性        | P2         |
+| UXQ-IMP-011 | 评分校准                    | P2         |
+| UXQ-IMP-012 | 回归结果可比性              | P2         |
 
 上述任务是改进候选清单，不代表当前代码已经再次确认全部问题存在。
 

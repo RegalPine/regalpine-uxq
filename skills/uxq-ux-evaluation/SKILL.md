@@ -6,6 +6,7 @@ description: 使用 UXQ 的定义文件驱动 CLI，采集已授权页面的 DOM
 # UXQ 评价工作流
 
 ## 先确认范围和能力
+
 1. 确认目标 URL、允许的 origin、任务、环境、测试账号授权和是否允许写操作。
 2. 确认用户需要的是结构检查、自动化任务核验，还是实际用户研究。自动化操作耗时不等于用户任务耗时，DOM 数量不等于认知负荷。
 3. 检查 `uxq version`、`uxq capabilities --json`、`uxq --help`。在本仓库验证时先 `pnpm build`，将下文的 `uxq` 替换为 `node apps/cli/dist/index.js`，避免使用陈旧的全局安装。
@@ -16,13 +17,13 @@ description: 使用 UXQ 的定义文件驱动 CLI，采集已授权页面的 DOM
 
 执行评估前**必须先核对版本**：`uxq capabilities --json` 输出当前构建支持的全部动作、步骤类型和提取器。下表反映 v0.1.0 源码能力；若 `capabilities` 输出缺少某项，**以实际输出为准，不要强行使用**。
 
-| 类别 | 已实现 | 说明 |
-|---|---|---|
-| **动作 (action)** | NAVIGATE, CLICK, FILL, FILL_SECRET, PRESS, WAIT_FOR, CAPTURE, SCREENSHOT | 全部通过 Playwright 真实浏览器执行 |
+| 类别                     | 已实现                                                                                                                                                                         | 说明                                                          |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| **动作 (action)**        | NAVIGATE, CLICK, FILL, FILL_SECRET, PRESS, WAIT_FOR, CAPTURE, SCREENSHOT                                                                                                       | 全部通过 Playwright 真实浏览器执行                            |
 | **步骤类型 (step kind)** | ENVIRONMENT_CHECK, BROWSER_SETUP, PAGE_NAVIGATION, TASK_EXECUTION, OBSERVATION_CAPTURE, METRIC_CALCULATION, RULE_EVALUATION, SCORING, EVIDENCE_VALIDATION, RESULT_FINALIZATION | 全部 10 种均已实现（见 packages/execution/src/evaluation.ts） |
-| **CAPTURE 提取器** | COUNT, VISIBLE, TEXT, VALUE, ACCESSIBLE_NAME | COUNT 仅做 DOM 计数，不验证语义或可见性 |
-| **条件核验** | TEXT, VISIBLE, URL, ATTRIBUTE | BUSINESS_JSON 未实现 |
-| **聚合** | LATEST, MEAN, MEDIAN, P95, SUM, COUNT, RATIO, SUCCESS_RATE | RATIO 需配对采样（同 sampleId） |
+| **CAPTURE 提取器**       | COUNT, VISIBLE, TEXT, VALUE, ACCESSIBLE_NAME                                                                                                                                   | COUNT 仅做 DOM 计数，不验证语义或可见性                       |
+| **条件核验**             | TEXT, VISIBLE, URL, ATTRIBUTE                                                                                                                                                  | BUSINESS_JSON 未实现                                          |
+| **聚合**                 | LATEST, MEAN, MEDIAN, P95, SUM, COUNT, RATIO, SUCCESS_RATE                                                                                                                     | RATIO 需配对采样（同 sampleId）                               |
 
 ### 已知局限（必须告知用户）
 
@@ -40,6 +41,7 @@ description: 使用 UXQ 的定义文件驱动 CLI，采集已授权页面的 DOM
 **顺带**：HTTP 重定向（300-399）默认拒绝（`maxRedirects: 0`）；多页面弹窗默认关闭。需启用时在 profile 中显式配置并提供最终 URL。
 
 ## 最小真实页面闭环
+
 ```bash
 uxq init evaluation/page.yaml --url https://example.com --profile content --json
 uxq validate evaluation/page.yaml --json
@@ -51,29 +53,29 @@ uxq evaluate evaluation/page.yaml --root .uxq --json
 
 ### 完整 CLI 命令集
 
-| 类别 | 命令 |
-|---|---|
-| 基础 | `version`, `doctor`, `capabilities` |
-| 定义管理 | `init`, `validate`, `plan` |
-| 执行查询 | `evaluate`, `list`, `inspect`, `cancel`, `report` |
-| 基线比较 | `baseline create/update/list/delete`, `compare` |
-| 质量门禁 | `quality-gate`, `settle` |
+| 类别       | 命令                                                          |
+| ---------- | ------------------------------------------------------------- |
+| 基础       | `version`, `doctor`, `capabilities`                           |
+| 定义管理   | `init`, `validate`, `plan`                                    |
+| 执行查询   | `evaluate`, `list`, `inspect`, `cancel`, `report`             |
+| 基线比较   | `baseline create/update/list/delete`, `compare`               |
+| 质量门禁   | `quality-gate`, `settle`                                      |
 | 验证符合性 | `verify plan`, `verify result`, `conformance`, `finding list` |
-| Skill 管理 | `install-skill`, `uninstall-skill` |
-| 认证状态 | `auth-save`, `auth-clean` |
+| Skill 管理 | `install-skill`, `uninstall-skill`                            |
+| 认证状态   | `auth-save`, `auth-clean`                                     |
 
 详细用法见 [CLI 命令参考](references/cli.md)。
 
 ### 支持的页面类型（--profile）
 
-| profile | 页面类型 | 典型指标 | h1 |
-|---|---|---|---|
-| `content` | 文档、博客、文章 | h1 数量、标题层级、图片 alt、地标区域 | 有 |
-| `tool` | 编辑器、IDE、画布 | 带标签交互元素、ARIA 角色、面板区域、DOM 总量 | **无** |
-| `dashboard` | 仪表盘、数据大屏、BI | 数据区块数、带标签区域、图表/表格、动态更新区域 | **无** |
-| `form` | 注册、结账、多步骤表单 | 表单元素、带标签输入框、必填标识、错误提示、步骤指示器 | 无 |
-| `landing` | 产品页、营销着陆页、首页 | h1 数量、CTA 按钮、图片 alt、导航链接 | 有 |
-| `settings` | 设置、偏好、账户管理 | 设置控件数、分组区域、带标签控件、状态反馈区域 | **无** |
+| profile     | 页面类型                 | 典型指标                                               | h1     |
+| ----------- | ------------------------ | ------------------------------------------------------ | ------ |
+| `content`   | 文档、博客、文章         | h1 数量、标题层级、图片 alt、地标区域                  | 有     |
+| `tool`      | 编辑器、IDE、画布        | 带标签交互元素、ARIA 角色、面板区域、DOM 总量          | **无** |
+| `dashboard` | 仪表盘、数据大屏、BI     | 数据区块数、带标签区域、图表/表格、动态更新区域        | **无** |
+| `form`      | 注册、结账、多步骤表单   | 表单元素、带标签输入框、必填标识、错误提示、步骤指示器 | 无     |
+| `landing`   | 产品页、营销着陆页、首页 | h1 数量、CTA 按钮、图片 alt、导航链接                  | 有     |
+| `settings`  | 设置、偏好、账户管理     | 设置控件数、分组区域、带标签控件、状态反馈区域         | **无** |
 
 所有 profile 自动生成时均包含通用可访问性指标：跳过导航链接（D04）、HTML lang 属性（D04）、focus-visible 元素（D05）。
 
@@ -82,6 +84,7 @@ uxq evaluate evaluation/page.yaml --root .uxq --json
 不提供 `--url` 的 `init` 生成离线合成示例，仅供测试。
 
 取得 evaluate 输出中的真实 `runId` 后：
+
 ```bash
 uxq inspect <run-id> metrics --root .uxq --json
 uxq inspect <run-id> rules --root .uxq --json
@@ -95,6 +98,7 @@ uxq quality-gate <run-id> --root .uxq --json
 所有后续命令使用同一 `--root`。`report` 无 `--json` 时将 Markdown 写到 stdout；JSON 输出是 `{ report, markdown }`。评价时报告和快照已写入运行的 artifacts，具体路径见 manifest。日志和错误写到 stderr，不能把 stderr 拼入 JSON。
 
 ## 定义与证据
+
 - 定义接受 JSON 或真正的 YAML；公共结构以 `schemas/uxq.schema.json` 和 `uxq validate` 为准。
 - 步骤通过 `dependsOn` 和 `inputRefs` 显式连接；观测键对应 `sourceKey`。指标按声明单位、类型和聚合计算；规则只消费声明输入。
 - 同一浏览器会话的步骤设置相同 `sessionId` 并**串行依赖**（链式 dependsOn），否则触发 SHARED_SESSION_RACE。不同 sessionId 的步骤才允许并行。
@@ -106,7 +110,9 @@ uxq quality-gate <run-id> --root .uxq --json
 - **validate 报错排障**：SCHEMA_VALIDATION 笼统报错时，先用 `uxq capabilities --json` 核对当前版本支持的动作/步骤类型，再逐字段二分定位。CLI 会输出 JSON Path（如 `steps[3].action`）和原因码帮助定位。
 
 ## 验收与解释
+
 运行 `COMPLETED` 只证明步骤执行结束，还需核对：
+
 - metrics 非空且相应项为 MEASURED；数值、单位和观测/证据 ID 合理。
 - scores、维度覆盖率和 evaluation 来自实际结果；无样本、缺证据或非法值不能补零或给固定分数。
 - 关键规则失败、任务失败、证据不足均不能宣称门禁通过。门禁退出 1 是确定不通过，4 是没有可用的确定评价；其他非零按错误处理。
@@ -127,6 +133,7 @@ uxq quality-gate <run-id> --root .uxq --json
 - 发明 CLI 不支持的指标、动作或命令
 
 ## 按需深入
+
 - [环境编排](workflows/site-setup.md)：静态服务器、登录态、WebSocket/dev server、前置检查清单。
 - [认证状态管理](workflows/auth.md)：保存、加载、清理浏览器认证状态（cookies + localStorage）。
 - [任务核验](workflows/task-evaluation.md)：动作、条件、自动化边界与链式依赖模板。
@@ -141,6 +148,7 @@ uxq quality-gate <run-id> --root .uxq --json
 ## 参考文档
 
 概念查阅（Agent 按需引用）：
+
 - [维度](references/dimensions.md)：D01-D06 定义与 OOS 说明
 - [指标](references/metrics.md)：类型、聚合方式、方向
 - [步骤类型](references/step-kinds.md)：10 种 StepKind 与依赖规则

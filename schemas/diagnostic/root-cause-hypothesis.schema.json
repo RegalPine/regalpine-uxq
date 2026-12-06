@@ -17,13 +17,7 @@
       "$ref": "#/$defs/Text"
     },
     "status": {
-      "enum": [
-        "PROPOSED",
-        "UNDER_INVESTIGATION",
-        "SUPPORTED",
-        "REJECTED",
-        "UNRESOLVED"
-      ]
+      "enum": ["PROPOSED", "UNDER_INVESTIGATION", "SUPPORTED", "REJECTED", "UNRESOLVED"]
     },
     "confidence": {
       "$ref": "#/$defs/Confidence"
@@ -38,13 +32,6 @@
       "$ref": "#/$defs/TextList"
     }
   },
-  "required": [
-    "findingIds",
-    "description",
-    "status",
-    "confidence",
-    "evidenceLinks",
-    "limitations"
-  ],
+  "required": ["findingIds", "description", "status", "confidence", "evidenceLinks", "limitations"],
   "$defs": {}
 }

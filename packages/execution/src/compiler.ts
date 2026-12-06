@@ -27,7 +27,10 @@ export function compilePlan(input: PlanInput, clock: Clock = systemClock): Evalu
   const { definition } = input;
   assertDefinition(definition);
 
-  const profile = parseContract('ExecutionProfile', mergeProfile(defaultProfile(), definition.profile, input.profileOverrides));
+  const profile = parseContract(
+    'ExecutionProfile',
+    mergeProfile(defaultProfile(), definition.profile, input.profileOverrides),
+  );
 
   const steps = definition.steps.map((step) => ({ ...step }));
 

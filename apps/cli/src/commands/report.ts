@@ -14,7 +14,12 @@ export async function run(ctx: CommandContext): Promise<CommandResult> {
 
   const store = await openLocalStore(ctx.options.root);
   const stored = await store.loadRun(runId);
-  const report = projectReport(runBundle(stored), latestSnapshot(stored), VERSION, systemClock.now());
+  const report = projectReport(
+    runBundle(stored),
+    latestSnapshot(stored),
+    VERSION,
+    systemClock.now(),
+  );
   const markdown = renderMarkdown(report);
 
   // report 命令特殊处理：非 --json 模式直接输出 markdown 到 stdout

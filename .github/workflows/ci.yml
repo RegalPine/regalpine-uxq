@@ -2,6 +2,9 @@ name: UXQ Quality Gates
 on:
   push:
   pull_request:
+  schedule:
+    # 性能基准为扩展门禁（UXQ-IMP-03-06 / 3.6-E）：每周定期执行，不阻断合并。
+    - cron: '0 3 * * 1'
 permissions:
   contents: read
 jobs:
@@ -101,6 +104,26 @@ jobs:
           name: golden-test-evidence
           path: tests/golden/__snapshots__/
           if-no-files-found: error
+
+  # ─── 性能基准（扩展门禁 EG-01）：周期性运行，采集基线，不阻断合并 ───
+  performance:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.13.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:perf
+      - run: pnpm build
+      - run: pnpm perf:baseline
 
   # ─── 合并门禁：聚合全部阻断 job，任一非 success 则拒绝合并 ───
   merge-gate:

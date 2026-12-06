@@ -182,14 +182,14 @@ Extension 是运行时可识别、可注册和可治理的能力单元。
 
 两者可能具有不同关系：
 
-| 类型 | 说明 |
-|---|---|
-| Package | npm / Workspace 工程单元 |
-| Extension | UXQ 运行时扩展单元 |
-| Capability | 一个明确的能力类型 |
-| Provider | 某个 Capability 的实现者 |
-| Integration | 与外部技术或系统连接的适配器 |
-| Plugin | 一个或多个 Provider 的可分发组合 |
+| 类型        | 说明                             |
+| ----------- | -------------------------------- |
+| Package     | npm / Workspace 工程单元         |
+| Extension   | UXQ 运行时扩展单元               |
+| Capability  | 一个明确的能力类型               |
+| Provider    | 某个 Capability 的实现者         |
+| Integration | 与外部技术或系统连接的适配器     |
+| Plugin      | 一个或多个 Provider 的可分发组合 |
 
 一个 Package 可以提供多个 Extension。
 
@@ -301,19 +301,19 @@ Extension Registry、Loader、Resolver 和 Runtime 必须由独立的组合层�
 
 ### 3.2 组件职责
 
-| 组件 | 职责 |
-|---|---|
-| Extension Manifest | 声明扩展身份和能力 |
-| Extension Discovery | 发现可用扩展 |
-| Extension Loader | 载入符合策略的扩展 |
+| 组件                | 职责                 |
+| ------------------- | -------------------- |
+| Extension Manifest  | 声明扩展身份和能力   |
+| Extension Discovery | 发现可用扩展         |
+| Extension Loader    | 载入符合策略的扩展   |
 | Extension Validator | 校验 Manifest 和契约 |
-| Capability Registry | 注册和查询能力 |
-| Capability Resolver | 解析能力提供者 |
-| Extension Runtime | 管理扩展执行生命周期 |
-| Permission Manager | 管理扩展权限 |
-| Extension Sandbox | 隔离不可信执行 |
-| Extension Store | 管理扩展元数据和版本 |
-| Extension Audit | 记录扩展活动 |
+| Capability Registry | 注册和查询能力       |
+| Capability Resolver | 解析能力提供者       |
+| Extension Runtime   | 管理扩展执行生命周期 |
+| Permission Manager  | 管理扩展权限         |
+| Extension Sandbox   | 隔离不可信执行       |
+| Extension Store     | 管理扩展元数据和版本 |
+| Extension Audit     | 记录扩展活动         |
 
 ### 3.3 Extension Management 与 Runtime 分离
 
@@ -391,20 +391,20 @@ Capability 是 UXQ 可以识别、注册、查询和执行的标准能力。
 
 UXQ 至少支持以下 Capability Types：
 
-| 编号 | 类型 | 说明 |
-|---|---|---|
-| CAP-01 | METRIC_PROVIDER | 提供 Metric 定义或注册能力 |
-| CAP-02 | MEASUREMENT_PROVIDER | 执行测量 |
-| CAP-03 | RULE_PROVIDER | 提供或执行评价规则 |
-| CAP-04 | DIAGNOSTIC_PROVIDER | 提供诊断分析能力 |
-| CAP-05 | EVIDENCE_PROVIDER | 提供证据采集或转换能力 |
-| CAP-06 | REPORT_PROVIDER | 提供报告内容或渲染能力 |
-| CAP-07 | TASK_PROVIDER | 提供任务执行能力 |
-| CAP-08 | RESEARCH_PROVIDER | 提供用户研究能力 |
-| CAP-09 | CONFORMANCE_PROVIDER | 提供符合性检查能力 |
-| CAP-10 | ANALYSIS_PROVIDER | 提供领域分析能力 |
-| CAP-11 | INTEGRATION_PROVIDER | 提供外部系统集成能力 |
-| CAP-12 | EVALUATION_EXTENSION | 组合多个评价能力 |
+| 编号   | 类型                 | 说明                       |
+| ------ | -------------------- | -------------------------- |
+| CAP-01 | METRIC_PROVIDER      | 提供 Metric 定义或注册能力 |
+| CAP-02 | MEASUREMENT_PROVIDER | 执行测量                   |
+| CAP-03 | RULE_PROVIDER        | 提供或执行评价规则         |
+| CAP-04 | DIAGNOSTIC_PROVIDER  | 提供诊断分析能力           |
+| CAP-05 | EVIDENCE_PROVIDER    | 提供证据采集或转换能力     |
+| CAP-06 | REPORT_PROVIDER      | 提供报告内容或渲染能力     |
+| CAP-07 | TASK_PROVIDER        | 提供任务执行能力           |
+| CAP-08 | RESEARCH_PROVIDER    | 提供用户研究能力           |
+| CAP-09 | CONFORMANCE_PROVIDER | 提供符合性检查能力         |
+| CAP-10 | ANALYSIS_PROVIDER    | 提供领域分析能力           |
+| CAP-11 | INTEGRATION_PROVIDER | 提供外部系统集成能力       |
+| CAP-12 | EVALUATION_EXTENSION | 组合多个评价能力           |
 
 该目录是第一版能力类型体系。
 
@@ -1044,11 +1044,7 @@ interface CapabilityRegistration {
 
   priority?: number;
 
-  status:
-    | "REGISTERED"
-    | "ACTIVE"
-    | "SUSPENDED"
-    | "DISABLED";
+  status: 'REGISTERED' | 'ACTIVE' | 'SUSPENDED' | 'DISABLED';
 
   applicabilityReferences: string[];
 
@@ -1182,13 +1178,9 @@ Fallback 只能用于已经批准的替代 Provider。
 interface Extension {
   readonly manifest: ExtensionManifest;
 
-  initialize(
-    context: ExtensionContext
-  ): Promise<void>;
+  initialize(context: ExtensionContext): Promise<void>;
 
-  register(
-    registry: CapabilityRegistry
-  ): Promise<void>;
+  register(registry: CapabilityRegistry): Promise<void>;
 
   activate(): Promise<void>;
 
@@ -1212,14 +1204,9 @@ interface CapabilityProvider<TInput, TOutput> {
 
   readonly contractVersion: string;
 
-  validateInput(
-    input: TInput
-  ): ValidationResult;
+  validateInput(input: TInput): ValidationResult;
 
-  execute(
-    input: TInput,
-    context: CapabilityExecutionContext
-  ): Promise<TOutput>;
+  execute(input: TInput, context: CapabilityExecutionContext): Promise<TOutput>;
 }
 ```
 
@@ -1276,12 +1263,7 @@ interface CapabilityExecutionResult<T> {
 
   contractVersion: string;
 
-  status:
-    | "SUCCEEDED"
-    | "PARTIAL"
-    | "FAILED"
-    | "CANCELLED"
-    | "TIMED_OUT";
+  status: 'SUCCEEDED' | 'PARTIAL' | 'FAILED' | 'CANCELLED' | 'TIMED_OUT';
 
   output?: T;
 
@@ -1511,22 +1493,22 @@ Provider 不得在相同 Contract Version 下静默改变输出含义。
 
 建议定义以下权限类别：
 
-| 权限 | 说明 |
-|---|---|
-| `evaluation.read` | 读取授权范围内的评价数据 |
-| `measurement.execute` | 执行测量 |
-| `browser.observe` | 观察浏览器页面状态 |
-| `browser.interact` | 执行浏览器交互 |
-| `browser.network` | 执行经过授权的网络操作 |
-| `evidence.create` | 创建证据 |
-| `evidence.read` | 读取证据 |
-| `evidence.transform` | 生成派生证据 |
-| `report.create` | 创建报告 |
-| `filesystem.read` | 读取授权范围内的文件 |
-| `filesystem.write` | 写入授权范围内的文件 |
-| `network.outbound` | 访问被批准的网络目标 |
-| `secret.access` | 访问被明确授权的密钥引用 |
-| `configuration.read` | 读取授权的扩展配置 |
+| 权限                  | 说明                     |
+| --------------------- | ------------------------ |
+| `evaluation.read`     | 读取授权范围内的评价数据 |
+| `measurement.execute` | 执行测量                 |
+| `browser.observe`     | 观察浏览器页面状态       |
+| `browser.interact`    | 执行浏览器交互           |
+| `browser.network`     | 执行经过授权的网络操作   |
+| `evidence.create`     | 创建证据                 |
+| `evidence.read`       | 读取证据                 |
+| `evidence.transform`  | 生成派生证据             |
+| `report.create`       | 创建报告                 |
+| `filesystem.read`     | 读取授权范围内的文件     |
+| `filesystem.write`    | 写入授权范围内的文件     |
+| `network.outbound`    | 访问被批准的网络目标     |
+| `secret.access`       | 访问被明确授权的密钥引用 |
+| `configuration.read`  | 读取授权的扩展配置       |
 
 该权限表是初始权限目录。
 
@@ -1665,14 +1647,14 @@ Worker Isolation 不等同于完整安全沙箱。
 
 ### 16.8 隔离策略选择
 
-| 扩展类型 | 建议执行方式 |
-|---|---|
-| 内置纯计算 Provider | 进程内 |
-| 内置浏览器 Adapter | 通过受控 Adapter |
-| 受信任企业 Extension | 进程内或独立进程 |
-| 第三方可信 Extension | 优先独立进程 |
-| 未验证本地 Extension | 禁止默认自动执行 |
-| 不可信外部代码 | 受控沙箱或拒绝执行 |
+| 扩展类型             | 建议执行方式       |
+| -------------------- | ------------------ |
+| 内置纯计算 Provider  | 进程内             |
+| 内置浏览器 Adapter   | 通过受控 Adapter   |
+| 受信任企业 Extension | 进程内或独立进程   |
+| 第三方可信 Extension | 优先独立进程       |
+| 未验证本地 Extension | 禁止默认自动执行   |
+| 不可信外部代码       | 受控沙箱或拒绝执行 |
 
 ### 16.9 故障隔离
 
@@ -2427,14 +2409,14 @@ Extension Framework 必须建立在这些边界上。
 
 可以考虑引入以下独立模块：
 
-| 候选包 | 职责 |
-|---|---|
+| 候选包                     | 职责                                 |
+| -------------------------- | ------------------------------------ |
 | `@uxq/extension-contracts` | Extension API 和 Capability Contract |
-| `@uxq/extension-sdk` | 扩展开发 SDK |
-| `@uxq/extension-runtime` | 生命周期和执行 |
-| `@uxq/extension-registry` | Capability Registry |
-| `@uxq/extension-security` | 权限与安全策略 |
-| `@uxq/extension-testing` | 扩展测试工具 |
+| `@uxq/extension-sdk`       | 扩展开发 SDK                         |
+| `@uxq/extension-runtime`   | 生命周期和执行                       |
+| `@uxq/extension-registry`  | Capability Registry                  |
+| `@uxq/extension-security`  | 权限与安全策略                       |
+| `@uxq/extension-testing`   | 扩展测试工具                         |
 
 上述为目标架构候选，不表示现有仓库已存在这些 Package。
 
@@ -2630,33 +2612,33 @@ UXQ 能够对扩展全生命周期进行可视化管理。
 
 ## 29. 最终验收标准
 
-| 编号 | 验收项 | 验收要求 |
-|---|---|---|
-| EXT-01 | Capability Model | 能力定义具有稳定身份 |
-| EXT-02 | Capability Catalog | 能力类型统一管理 |
-| EXT-03 | Provider Contract | Provider 具有正式输入输出契约 |
-| EXT-04 | Extension Manifest | Manifest Schema 完整 |
-| EXT-05 | Extension Discovery | 扩展发现过程受控 |
-| EXT-06 | Lifecycle | 生命周期状态明确且可审计 |
-| EXT-07 | Capability Registry | Provider 注册和查询确定性 |
-| EXT-08 | Capability Resolution | 多 Provider 解析具有明确规则 |
-| EXT-09 | Execution Contract | 扩展执行遵循统一契约 |
-| EXT-10 | Extension Context | 扩展只能访问受控上下文 |
-| EXT-11 | Input Validation | 输入经过运行时校验 |
-| EXT-12 | Output Validation | 输出符合对应领域契约 |
-| EXT-13 | Permissions | 权限声明、审批和执行检查完整 |
-| EXT-14 | Isolation | 扩展故障和资源消耗受到控制 |
-| EXT-15 | Security | 文件、网络、密钥和依赖风险得到治理 |
-| EXT-16 | Compatibility | API 和 Capability Contract 版本兼容 |
-| EXT-17 | Conflict Resolution | 重复能力和冲突能够识别 |
-| EXT-18 | Configuration | 扩展配置有 Schema 和版本 |
-| EXT-19 | Dependency Governance | 扩展依赖关系可审查 |
-| EXT-20 | Evidence Provenance | 扩展输出可以追溯来源 |
-| EXT-21 | Evaluation Snapshot | 评价记录扩展版本和实际 Provider |
-| EXT-22 | Third-party Approval | 第三方扩展具有准入机制 |
-| EXT-23 | SDK | 扩展开发具有稳定 SDK |
-| EXT-24 | Testing | 扩展具有完整的契约、安全和兼容性测试 |
-| EXT-25 | Audit | 扩展关键活动可以审计 |
+| 编号   | 验收项                | 验收要求                             |
+| ------ | --------------------- | ------------------------------------ |
+| EXT-01 | Capability Model      | 能力定义具有稳定身份                 |
+| EXT-02 | Capability Catalog    | 能力类型统一管理                     |
+| EXT-03 | Provider Contract     | Provider 具有正式输入输出契约        |
+| EXT-04 | Extension Manifest    | Manifest Schema 完整                 |
+| EXT-05 | Extension Discovery   | 扩展发现过程受控                     |
+| EXT-06 | Lifecycle             | 生命周期状态明确且可审计             |
+| EXT-07 | Capability Registry   | Provider 注册和查询确定性            |
+| EXT-08 | Capability Resolution | 多 Provider 解析具有明确规则         |
+| EXT-09 | Execution Contract    | 扩展执行遵循统一契约                 |
+| EXT-10 | Extension Context     | 扩展只能访问受控上下文               |
+| EXT-11 | Input Validation      | 输入经过运行时校验                   |
+| EXT-12 | Output Validation     | 输出符合对应领域契约                 |
+| EXT-13 | Permissions           | 权限声明、审批和执行检查完整         |
+| EXT-14 | Isolation             | 扩展故障和资源消耗受到控制           |
+| EXT-15 | Security              | 文件、网络、密钥和依赖风险得到治理   |
+| EXT-16 | Compatibility         | API 和 Capability Contract 版本兼容  |
+| EXT-17 | Conflict Resolution   | 重复能力和冲突能够识别               |
+| EXT-18 | Configuration         | 扩展配置有 Schema 和版本             |
+| EXT-19 | Dependency Governance | 扩展依赖关系可审查                   |
+| EXT-20 | Evidence Provenance   | 扩展输出可以追溯来源                 |
+| EXT-21 | Evaluation Snapshot   | 评价记录扩展版本和实际 Provider      |
+| EXT-22 | Third-party Approval  | 第三方扩展具有准入机制               |
+| EXT-23 | SDK                   | 扩展开发具有稳定 SDK                 |
+| EXT-24 | Testing               | 扩展具有完整的契约、安全和兼容性测试 |
+| EXT-25 | Audit                 | 扩展关键活动可以审计                 |
 
 验收必须通过实际 Provider、测试扩展、权限测试、生命周期测试和 Evaluation 集成测试完成。
 

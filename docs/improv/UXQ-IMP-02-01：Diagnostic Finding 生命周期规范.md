@@ -233,14 +233,14 @@ Reopened 不等于重新创建一个毫无关联的新问题。
 
 ### 3.1 核心关系
 
-| 对象 | 职责 | 是否代表已确认问题 |
-|---|---|---|
-| RuleResult | 规则执行结果 | 否 |
-| DiagnosticSignal | 原始诊断信号 | 否 |
-| FindingCandidate | 候选问题 | 否 |
-| ConfirmedFinding | 正式确认的问题 | 是 |
-| ImprovementProposal | 改进建议 | 不代表问题本身 |
-| VerificationResult | 改进验证结果 | 用于证明解决情况 |
+| 对象                | 职责           | 是否代表已确认问题 |
+| ------------------- | -------------- | ------------------ |
+| RuleResult          | 规则执行结果   | 否                 |
+| DiagnosticSignal    | 原始诊断信号   | 否                 |
+| FindingCandidate    | 候选问题       | 否                 |
+| ConfirmedFinding    | 正式确认的问题 | 是                 |
+| ImprovementProposal | 改进建议       | 不代表问题本身     |
+| VerificationResult  | 改进验证结果   | 用于证明解决情况   |
 
 ### 3.2 RuleResult 与 Finding
 
@@ -307,18 +307,18 @@ ImprovementProposal 是针对 Finding 提出的改进方案。
 
 本规范建立以下正式生命周期状态：
 
-| 状态 | 英文标识 | 含义 |
-|---|---|---|
-| 候选 | CANDIDATE | 待验证的问题 |
-| 待审查 | UNDER_REVIEW | 正在进行证据审查 |
-| 已确认 | CONFIRMED | 问题成立 |
-| 已驳回 | REJECTED | 问题不成立 |
-| 待处理 | OPEN | 已确认，尚未解决 |
-| 处理中 | IN_PROGRESS | 改进正在实施 |
-| 待验证 | RESOLVING | 改进完成，等待验证 |
-| 已解决 | RESOLVED | 已通过解决验证 |
-| 已重新打开 | REOPENED | 原问题再次出现 |
-| 已关闭 | CLOSED | 生命周期管理完成 |
+| 状态       | 英文标识     | 含义               |
+| ---------- | ------------ | ------------------ |
+| 候选       | CANDIDATE    | 待验证的问题       |
+| 待审查     | UNDER_REVIEW | 正在进行证据审查   |
+| 已确认     | CONFIRMED    | 问题成立           |
+| 已驳回     | REJECTED     | 问题不成立         |
+| 待处理     | OPEN         | 已确认，尚未解决   |
+| 处理中     | IN_PROGRESS  | 改进正在实施       |
+| 待验证     | RESOLVING    | 改进完成，等待验证 |
+| 已解决     | RESOLVED     | 已通过解决验证     |
+| 已重新打开 | REOPENED     | 原问题再次出现     |
+| 已关闭     | CLOSED       | 生命周期管理完成   |
 
 ### 4.2 状态关系
 
@@ -491,23 +491,23 @@ CLOSED 是流程管理状态，不代表问题事实在所有情况下都已经�
 
 ### 5.1 转换矩阵
 
-| 当前状态 | 目标状态 | 是否允许 | 必要条件 |
-|---|---|---|---|
-| CANDIDATE | UNDER_REVIEW | 是 | 完成初步结构化 |
-| UNDER_REVIEW | CONFIRMED | 是 | 达到确认标准 |
-| UNDER_REVIEW | REJECTED | 是 | 有明确驳回依据 |
-| UNDER_REVIEW | CANDIDATE | 是 | 需要补充信息 |
-| CONFIRMED | OPEN | 是 | 确认流程完成 |
-| OPEN | IN_PROGRESS | 是 | 改进工作开始 |
-| IN_PROGRESS | RESOLVING | 是 | 实施完成，准备验证 |
-| RESOLVING | RESOLVED | 是 | 验证通过 |
-| RESOLVING | IN_PROGRESS | 是 | 验证失败，需要继续改进 |
-| RESOLVED | REOPENED | 是 | 重新发现原问题 |
-| REOPENED | IN_PROGRESS | 是 | 新一轮改进开始 |
-| REOPENED | RESOLVING | 是 | 已有足够修复证据，直接进入验证 |
-| REJECTED | CLOSED | 是 | 审查流程结束 |
-| RESOLVED | CLOSED | 是 | 归档完成 |
-| CLOSED | REOPENED | 条件允许 | 有新的有效证据证明问题复现 |
+| 当前状态     | 目标状态     | 是否允许 | 必要条件                       |
+| ------------ | ------------ | -------- | ------------------------------ |
+| CANDIDATE    | UNDER_REVIEW | 是       | 完成初步结构化                 |
+| UNDER_REVIEW | CONFIRMED    | 是       | 达到确认标准                   |
+| UNDER_REVIEW | REJECTED     | 是       | 有明确驳回依据                 |
+| UNDER_REVIEW | CANDIDATE    | 是       | 需要补充信息                   |
+| CONFIRMED    | OPEN         | 是       | 确认流程完成                   |
+| OPEN         | IN_PROGRESS  | 是       | 改进工作开始                   |
+| IN_PROGRESS  | RESOLVING    | 是       | 实施完成，准备验证             |
+| RESOLVING    | RESOLVED     | 是       | 验证通过                       |
+| RESOLVING    | IN_PROGRESS  | 是       | 验证失败，需要继续改进         |
+| RESOLVED     | REOPENED     | 是       | 重新发现原问题                 |
+| REOPENED     | IN_PROGRESS  | 是       | 新一轮改进开始                 |
+| REOPENED     | RESOLVING    | 是       | 已有足够修复证据，直接进入验证 |
+| REJECTED     | CLOSED       | 是       | 审查流程结束                   |
+| RESOLVED     | CLOSED       | 是       | 归档完成                       |
+| CLOSED       | REOPENED     | 条件允许 | 有新的有效证据证明问题复现     |
 
 ### 5.2 非法转换
 
@@ -538,16 +538,16 @@ CLOSED 是流程管理状态，不代表问题事实在所有情况下都已经�
 
 例如：
 
-| 操作 | 角色建议 |
-|---|---|
-| 创建候选问题 | 检测引擎、评价人员 |
-| 进入审查 | 评价人员 |
-| 确认问题 | 授权审查人员 |
-| 驳回问题 | 授权审查人员 |
-| 开始处理 | 处理责任人 |
-| 提交验证 | 处理责任人或执行系统 |
-| 确认解决 | 授权验收人员或规则化验证机制 |
-| 重新打开 | 评价人员、回归引擎 |
+| 操作         | 角色建议                     |
+| ------------ | ---------------------------- |
+| 创建候选问题 | 检测引擎、评价人员           |
+| 进入审查     | 评价人员                     |
+| 确认问题     | 授权审查人员                 |
+| 驳回问题     | 授权审查人员                 |
+| 开始处理     | 处理责任人                   |
+| 提交验证     | 处理责任人或执行系统         |
+| 确认解决     | 授权验收人员或规则化验证机制 |
+| 重新打开     | 评价人员、回归引擎           |
 
 自动化系统可以在满足明确规则和证据要求时执行状态转换，但不能无依据地提升问题确认状态。
 
@@ -571,12 +571,7 @@ interface DiagnosticSignal {
   executionId: string;
 
   sourceType:
-    | "RULE"
-    | "METRIC"
-    | "SCORING"
-    | "USER_FEEDBACK"
-    | "EXPERT_REVIEW"
-    | "EXTERNAL_ANALYSIS";
+    'RULE' | 'METRIC' | 'SCORING' | 'USER_FEEDBACK' | 'EXPERT_REVIEW' | 'EXTERNAL_ANALYSIS';
 
   sourceId: string;
 
@@ -651,10 +646,7 @@ interface DiagnosticFinding {
 
   status: FindingStatus;
 
-  lifecycleType:
-    | "OBSERVED"
-    | "POTENTIAL"
-    | "CONFIRMED";
+  lifecycleType: 'OBSERVED' | 'POTENTIAL' | 'CONFIRMED';
 
   sourceReferences: string[];
 
@@ -875,13 +867,13 @@ Finding Candidate
 
 支持以下确认方式：
 
-| 类型 | 说明 |
-|---|---|
-| RULE_BASED_CONFIRMATION | 适用的确定性规则及证据足以确认 |
-| EXPERT_CONFIRMATION | 经专业人员审查确认 |
-| USER_RESEARCH_CONFIRMATION | 真实用户研究证据支持 |
-| MULTI_SOURCE_CONFIRMATION | 多种独立证据共同支持 |
-| POLICY_BASED_CONFIRMATION | 满足明确规定的合规或质量标准 |
+| 类型                       | 说明                           |
+| -------------------------- | ------------------------------ |
+| RULE_BASED_CONFIRMATION    | 适用的确定性规则及证据足以确认 |
+| EXPERT_CONFIRMATION        | 经专业人员审查确认             |
+| USER_RESEARCH_CONFIRMATION | 真实用户研究证据支持           |
+| MULTI_SOURCE_CONFIRMATION  | 多种独立证据共同支持           |
+| POLICY_BASED_CONFIRMATION  | 满足明确规定的合规或质量标准   |
 
 不同类型的确认方式不能随意互换。
 
@@ -1012,13 +1004,13 @@ Finding 驳回必须有明确证据或理由。
 
 ### 11.3 重复类型
 
-| 类型 | 含义 |
-|---|---|
-| EXACT_DUPLICATE | 完全相同的问题 |
-| SEMANTIC_DUPLICATE | 语义高度相似 |
-| RELATED_FINDING | 相关但不同的问题 |
-| CAUSAL_RELATIONSHIP | 存在原因与结果关系 |
-| RECURRING_FINDING | 同一个问题在不同时间再次出现 |
+| 类型                | 含义                         |
+| ------------------- | ---------------------------- |
+| EXACT_DUPLICATE     | 完全相同的问题               |
+| SEMANTIC_DUPLICATE  | 语义高度相似                 |
+| RELATED_FINDING     | 相关但不同的问题             |
+| CAUSAL_RELATIONSHIP | 存在原因与结果关系           |
+| RECURRING_FINDING   | 同一个问题在不同时间再次出现 |
 
 ### 11.4 合并原则
 
@@ -1099,13 +1091,13 @@ Navigation Problem
 
 每项证据必须明确其作用：
 
-| 关系 | 含义 |
-|---|---|
-| SUPPORTS | 支持当前问题 |
-| CONTRADICTS | 与当前问题结论冲突 |
-| CONTEXTUALIZES | 提供背景 |
-| DERIVED_FROM | 由其他证据产生 |
-| VERIFIES_RESOLUTION | 用于验证问题解决 |
+| 关系                | 含义               |
+| ------------------- | ------------------ |
+| SUPPORTS            | 支持当前问题       |
+| CONTRADICTS         | 与当前问题结论冲突 |
+| CONTEXTUALIZES      | 提供背景           |
+| DERIVED_FROM        | 由其他证据产生     |
+| VERIFIES_RESOLUTION | 用于验证问题解决   |
 
 ### 12.4 证据可信度
 
@@ -1281,10 +1273,10 @@ AI 辅助诊断的完整规范由 UXQ-IMP-03-03 负责。
 
 Finding 至少需要区分三个独立属性：
 
-| 属性 | 回答的问题 |
-|---|---|
-| Severity | 问题本身有多严重 |
-| Priority | 应当多优先处理 |
+| 属性       | 回答的问题       |
+| ---------- | ---------------- |
+| Severity   | 问题本身有多严重 |
+| Priority   | 应当多优先处理   |
 | Confidence | 当前结论有多可信 |
 
 三者不能合并为一个等级。
@@ -1360,10 +1352,7 @@ interface FindingLifecycleEvent {
 
   actor: {
     actorId: string;
-    actorType:
-      | "SYSTEM"
-      | "USER"
-      | "AGENT";
+    actorType: 'SYSTEM' | 'USER' | 'AGENT';
   };
 
   occurredAt: string;
@@ -1526,16 +1515,16 @@ Inspector 和 Reporting 至少应展示：
 
 ```typescript
 type FindingStatus =
-  | "CANDIDATE"
-  | "UNDER_REVIEW"
-  | "CONFIRMED"
-  | "REJECTED"
-  | "OPEN"
-  | "IN_PROGRESS"
-  | "RESOLVING"
-  | "RESOLVED"
-  | "REOPENED"
-  | "CLOSED";
+  | 'CANDIDATE'
+  | 'UNDER_REVIEW'
+  | 'CONFIRMED'
+  | 'REJECTED'
+  | 'OPEN'
+  | 'IN_PROGRESS'
+  | 'RESOLVING'
+  | 'RESOLVED'
+  | 'REOPENED'
+  | 'CLOSED';
 ```
 
 ### 19.2 FindingSourceReference
@@ -1543,11 +1532,7 @@ type FindingStatus =
 ```typescript
 interface FindingSourceReference {
   sourceType:
-    | "DIAGNOSTIC_SIGNAL"
-    | "RULE_RESULT"
-    | "METRIC_RESULT"
-    | "SCORE_RESULT"
-    | "EXTERNAL_FEEDBACK";
+    'DIAGNOSTIC_SIGNAL' | 'RULE_RESULT' | 'METRIC_RESULT' | 'SCORE_RESULT' | 'EXTERNAL_FEEDBACK';
 
   sourceId: string;
 
@@ -1561,11 +1546,7 @@ interface FindingSourceReference {
 interface FindingEvidenceReference {
   evidenceId: string;
 
-  relation:
-    | "SUPPORTS"
-    | "CONTRADICTS"
-    | "CONTEXTUALIZES"
-    | "VERIFIES_RESOLUTION";
+  relation: 'SUPPORTS' | 'CONTRADICTS' | 'CONTEXTUALIZES' | 'VERIFIES_RESOLUTION';
 
   required: boolean;
 }
@@ -1580,13 +1561,7 @@ interface FindingRelationship {
   targetFindingId: string;
 
   relationshipType:
-    | "DUPLICATE"
-    | "RELATED"
-    | "PARENT_OF"
-    | "CHILD_OF"
-    | "CAUSES"
-    | "RECURRING_OF"
-    | "SUPERSEDES";
+    'DUPLICATE' | 'RELATED' | 'PARENT_OF' | 'CHILD_OF' | 'CAUSES' | 'RECURRING_OF' | 'SUPERSEDES';
 }
 ```
 
@@ -1606,20 +1581,13 @@ interface FindingVerificationResult {
 
   findingId: string;
 
-  verificationType:
-    | "AUTOMATED"
-    | "EXPERT_REVIEW"
-    | "USER_RESEARCH"
-    | "REGRESSION";
+  verificationType: 'AUTOMATED' | 'EXPERT_REVIEW' | 'USER_RESEARCH' | 'REGRESSION';
 
   criteria: string[];
 
   evidenceReferences: string[];
 
-  outcome:
-    | "PASS"
-    | "FAIL"
-    | "INCONCLUSIVE";
+  outcome: 'PASS' | 'FAIL' | 'INCONCLUSIVE';
 
   verifiedAt: string;
 
@@ -1850,20 +1818,20 @@ Confirmed Finding   Rejected Finding
 
 ## 23. 最终验收标准
 
-| 编号 | 验收项 | 要求 |
-|---|---|---|
+| 编号  | 验收项                 | 要求                       |
+| ----- | ---------------------- | -------------------------- |
 | DF-01 | Signal 与 Finding 分离 | 规则信号不直接等同正式缺陷 |
-| DF-02 | 生命周期完整性 | 全部状态得到支持 |
-| DF-03 | 状态转换正确性 | 非法转换被拒绝 |
-| DF-04 | 证据关联 | Finding 可以追溯原始证据 |
-| DF-05 | 确认机制 | 正式问题有明确确认依据 |
-| DF-06 | 驳回机制 | 驳回有理由且保留记录 |
-| DF-07 | 重复治理 | 支持去重和关联 |
-| DF-08 | 改进关联 | Finding 与 Proposal 分离 |
-| DF-09 | 解决验证 | 解决必须具有验证证据 |
-| DF-10 | 重新打开 | 支持问题复现 |
-| DF-11 | 历史记录 | 生命周期变更不可覆盖 |
-| DF-12 | 报告展示 | 区分候选与已确认问题 |
+| DF-02 | 生命周期完整性         | 全部状态得到支持           |
+| DF-03 | 状态转换正确性         | 非法转换被拒绝             |
+| DF-04 | 证据关联               | Finding 可以追溯原始证据   |
+| DF-05 | 确认机制               | 正式问题有明确确认依据     |
+| DF-06 | 驳回机制               | 驳回有理由且保留记录       |
+| DF-07 | 重复治理               | 支持去重和关联             |
+| DF-08 | 改进关联               | Finding 与 Proposal 分离   |
+| DF-09 | 解决验证               | 解决必须具有验证证据       |
+| DF-10 | 重新打开               | 支持问题复现               |
+| DF-11 | 历史记录               | 生命周期变更不可覆盖       |
+| DF-12 | 报告展示               | 区分候选与已确认问题       |
 
 所有验收项必须通过对应测试和行为验证，不能只检查 Schema 是否定义了相应枚举。
 

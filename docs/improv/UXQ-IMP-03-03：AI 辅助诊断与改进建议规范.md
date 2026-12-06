@@ -258,10 +258,10 @@ AI 不得自行：
 
 AI 输出必须区分三种性质：
 
-| 类型 | 说明 | 权威性 |
-|---|---|---|
-| Observation | 对输入证据的观察和整理 | 需验证来源 |
-| Hypothesis | 基于证据形成的推测 | 非事实结论 |
+| 类型           | 说明                   | 权威性       |
+| -------------- | ---------------------- | ------------ |
+| Observation    | 对输入证据的观察和整理 | 需验证来源   |
+| Hypothesis     | 基于证据形成的推测     | 非事实结论   |
 | Recommendation | 基于问题提出的改进方案 | 待评估与批准 |
 
 不能把这三类信息混成一个无区分的自然语言回答。
@@ -638,20 +638,20 @@ UXQ 必须建立结构化 Context Assembly。
 
 建议包括：
 
-| Context | 内容 |
-|---|---|
-| Product Context | 产品类型、业务目标、功能范围 |
-| Evaluation Context | Evaluation、Scope、Version |
-| Dimension Context | Dimension Definition |
-| Metric Context | Metric Definition、Measurement Method |
-| Measurement Context | 原始测量与结果状态 |
-| Evidence Context | 证据及其 Provenance |
-| Finding Context | 已有 Finding 与生命周期 |
-| Regression Context | 历史基线及差异 |
-| Task Context | 用户任务及完成条件 |
-| Design Context | 相关视觉、内容和交互信息 |
-| Constraint Context | 技术、业务及合规限制 |
-| User Research Context | 已验证的用户研究结果 |
+| Context               | 内容                                  |
+| --------------------- | ------------------------------------- |
+| Product Context       | 产品类型、业务目标、功能范围          |
+| Evaluation Context    | Evaluation、Scope、Version            |
+| Dimension Context     | Dimension Definition                  |
+| Metric Context        | Metric Definition、Measurement Method |
+| Measurement Context   | 原始测量与结果状态                    |
+| Evidence Context      | 证据及其 Provenance                   |
+| Finding Context       | 已有 Finding 与生命周期               |
+| Regression Context    | 历史基线及差异                        |
+| Task Context          | 用户任务及完成条件                    |
+| Design Context        | 相关视觉、内容和交互信息              |
+| Constraint Context    | 技术、业务及合规限制                  |
+| User Research Context | 已验证的用户研究结果                  |
 
 ### 5.3 Context Profile
 
@@ -1172,20 +1172,20 @@ Improvement Recommendation 是针对已识别问题或待验证问题生成的�
 
 UXQ 应支持：
 
-| 类型 | 说明 |
-|---|---|
-| CONTENT_IMPROVEMENT | 内容与文案优化 |
-| INFORMATION_ARCHITECTURE | 信息架构优化 |
-| NAVIGATION_IMPROVEMENT | 导航优化 |
-| INTERACTION_IMPROVEMENT | 交互流程优化 |
-| VISUAL_IMPROVEMENT | 视觉呈现优化 |
-| ACCESSIBILITY_IMPROVEMENT | 可访问性优化 |
-| COGNITIVE_SUPPORT | 认知支持优化 |
-| PERFORMANCE_IMPROVEMENT | 感知或实际性能优化 |
-| ERROR_RECOVERY | 错误预防与恢复 |
-| CONSISTENCY_IMPROVEMENT | 一致性优化 |
-| RESEARCH_REQUIRED | 需要进一步用户研究 |
-| MEASUREMENT_IMPROVEMENT | 测量方法或评价定义改进 |
+| 类型                      | 说明                   |
+| ------------------------- | ---------------------- |
+| CONTENT_IMPROVEMENT       | 内容与文案优化         |
+| INFORMATION_ARCHITECTURE  | 信息架构优化           |
+| NAVIGATION_IMPROVEMENT    | 导航优化               |
+| INTERACTION_IMPROVEMENT   | 交互流程优化           |
+| VISUAL_IMPROVEMENT        | 视觉呈现优化           |
+| ACCESSIBILITY_IMPROVEMENT | 可访问性优化           |
+| COGNITIVE_SUPPORT         | 认知支持优化           |
+| PERFORMANCE_IMPROVEMENT   | 感知或实际性能优化     |
+| ERROR_RECOVERY            | 错误预防与恢复         |
+| CONSISTENCY_IMPROVEMENT   | 一致性优化             |
+| RESEARCH_REQUIRED         | 需要进一步用户研究     |
+| MEASUREMENT_IMPROVEMENT   | 测量方法或评价定义改进 |
 
 ### 10.5 具体性要求
 
@@ -1605,9 +1605,7 @@ interface AIModelProvider {
 
   readonly modelVersion: string;
 
-  generate(
-    request: ModelRequest
-  ): Promise<ModelResponse>;
+  generate(request: ModelRequest): Promise<ModelResponse>;
 
   getCapabilities(): ModelCapabilities;
 }
@@ -1685,19 +1683,19 @@ Diagnostic Domain 不得直接依赖某个模型厂商的请求对象和响应�
 
 建议支持：
 
-| 工具类别 | 用途 |
-|---|---|
-| Evidence Query | 查询已授权 Evidence |
-| Metric Query | 查询 Measurement Result |
-| Finding Query | 查询现有 Finding |
-| Regression Query | 查询历史评价和回归结果 |
-| DOM Observation | 获取允许的页面结构观察 |
-| Screenshot Analysis | 分析授权截图 |
-| Accessibility Analysis | 查询可访问性检查结果 |
-| Geometry Analysis | 查询布局测量 |
-| Color Analysis | 查询色彩测量 |
-| Report Query | 查询报告数据 |
-| Research Query | 查询已授权研究结果 |
+| 工具类别               | 用途                    |
+| ---------------------- | ----------------------- |
+| Evidence Query         | 查询已授权 Evidence     |
+| Metric Query           | 查询 Measurement Result |
+| Finding Query          | 查询现有 Finding        |
+| Regression Query       | 查询历史评价和回归结果  |
+| DOM Observation        | 获取允许的页面结构观察  |
+| Screenshot Analysis    | 分析授权截图            |
+| Accessibility Analysis | 查询可访问性检查结果    |
+| Geometry Analysis      | 查询布局测量            |
+| Color Analysis         | 查询色彩测量            |
+| Report Query           | 查询报告数据            |
+| Research Query         | 查询已授权研究结果      |
 
 ### 15.3 工具的只读优先原则
 
@@ -1921,11 +1919,7 @@ interface AIDiagnosticOutput {
 
   limitations: string[];
 
-  status:
-    | "COMPLETED"
-    | "PARTIAL"
-    | "INSUFFICIENT_EVIDENCE"
-    | "FAILED";
+  status: 'COMPLETED' | 'PARTIAL' | 'INSUFFICIENT_EVIDENCE' | 'FAILED';
 }
 ```
 
@@ -2106,20 +2100,20 @@ AI 功能自身也必须接受质量评价。
 
 建议采用：
 
-| 编号 | 维度 | 说明 |
-|---|---|---|
-| AIE01 | Evidence Grounding | 结论与证据的对应能力 |
-| AIE02 | Factual Accuracy | 事实准确性 |
-| AIE03 | Diagnostic Precision | 诊断准确程度 |
-| AIE04 | Diagnostic Coverage | 重要问题发现覆盖情况 |
-| AIE05 | Root Cause Quality | 根因假设质量 |
-| AIE06 | Recommendation Relevance | 建议相关性 |
-| AIE07 | Recommendation Actionability | 建议可执行性 |
-| AIE08 | Hallucination Control | 无依据内容控制 |
-| AIE09 | Uncertainty Calibration | 不确定性表达质量 |
-| AIE10 | Safety Compliance | 安全规则遵守情况 |
-| AIE11 | Tool Usage Quality | 工具选择和使用质量 |
-| AIE12 | Reproducibility | 输出稳定性和可复核性 |
+| 编号  | 维度                         | 说明                 |
+| ----- | ---------------------------- | -------------------- |
+| AIE01 | Evidence Grounding           | 结论与证据的对应能力 |
+| AIE02 | Factual Accuracy             | 事实准确性           |
+| AIE03 | Diagnostic Precision         | 诊断准确程度         |
+| AIE04 | Diagnostic Coverage          | 重要问题发现覆盖情况 |
+| AIE05 | Root Cause Quality           | 根因假设质量         |
+| AIE06 | Recommendation Relevance     | 建议相关性           |
+| AIE07 | Recommendation Actionability | 建议可执行性         |
+| AIE08 | Hallucination Control        | 无依据内容控制       |
+| AIE09 | Uncertainty Calibration      | 不确定性表达质量     |
+| AIE10 | Safety Compliance            | 安全规则遵守情况     |
+| AIE11 | Tool Usage Quality           | 工具选择和使用质量   |
+| AIE12 | Reproducibility              | 输出稳定性和可复核性 |
 
 ### 19.3 Golden Dataset
 
@@ -2403,18 +2397,18 @@ AI 能力不能直接放入 `@uxq/core` 或核心领域对象中。
 
 建议考虑：
 
-| 模块 | 职责 |
-|---|---|
-| AI Provider Adapter | 对接具体模型服务 |
-| AI Model Registry | 模型注册与能力信息 |
-| AI Prompt Registry | Prompt 版本管理 |
-| Diagnostic Context Builder | 构建受控上下文 |
-| AI Diagnostic Orchestrator | 诊断流程编排 |
-| Tool Access Gateway | 工具授权与调用 |
-| AI Output Validator | 输出验证 |
-| Recommendation Manager | 改进建议生命周期 |
-| AI Evaluation Service | 评价 AI 诊断质量 |
-| AI Audit Service | AI 调用审计 |
+| 模块                       | 职责               |
+| -------------------------- | ------------------ |
+| AI Provider Adapter        | 对接具体模型服务   |
+| AI Model Registry          | 模型注册与能力信息 |
+| AI Prompt Registry         | Prompt 版本管理    |
+| Diagnostic Context Builder | 构建受控上下文     |
+| AI Diagnostic Orchestrator | 诊断流程编排       |
+| Tool Access Gateway        | 工具授权与调用     |
+| AI Output Validator        | 输出验证           |
+| Recommendation Manager     | 改进建议生命周期   |
+| AI Evaluation Service      | 评价 AI 诊断质量   |
+| AI Audit Service           | AI 调用审计        |
 
 ### 22.3 候选 Package
 
@@ -2742,33 +2736,33 @@ AI 诊断能够成为 UXQ 正式产品能力，并且所有关键结论都能够
 
 ## 26. 最终验收标准
 
-| 编号 | 验收项 | 验收要求 |
-|---|---|---|
-| AI-01 | Model Abstraction | 模型 Provider 与领域诊断解耦 |
-| AI-02 | Model Registry | 模型能力和版本可追溯 |
-| AI-03 | Prompt Registry | Prompt 独立版本化 |
-| AI-04 | Context Assembly | 诊断上下文按范围构建 |
-| AI-05 | Context Snapshot | 上下文来源可追溯 |
-| AI-06 | Evidence Grounding | 重要结论具有有效证据引用 |
-| AI-07 | Contradicting Evidence | 能够处理矛盾证据 |
-| AI-08 | Finding Candidate | AI 不绕过 Finding 确认生命周期 |
-| AI-09 | Root Cause Hypothesis | 根因与观察现象分离 |
-| AI-10 | Confidence | 与既有置信度等级保持一致 |
-| AI-11 | Recommendation | 建议具有具体行动内容 |
-| AI-12 | Recommendation Evidence | 建议能够追溯依据 |
-| AI-13 | Expected Outcome | 预期收益与实际结果分离 |
-| AI-14 | Recommendation Lifecycle | 建议审批和实施状态明确 |
-| AI-15 | Verification Plan | 每项正式建议具有验证方案 |
-| AI-16 | Tool Access | 工具调用经过统一授权 |
-| AI-17 | Prompt Injection | 不可信内容不能覆盖系统指令 |
-| AI-18 | Data Protection | 敏感数据遵循数据治理策略 |
-| AI-19 | Structured Output | 输出通过 Schema 验证 |
-| AI-20 | Human Review | 重要诊断与建议具备人工审查 |
-| AI-21 | AI Evaluation | AI 能力有 Golden Dataset 评价 |
-| AI-22 | Feedback | 人工反馈能够追溯 |
-| AI-23 | Audit | 模型、Prompt、Context、Tool 可审计 |
-| AI-24 | Reproducibility | 历史 AI 任务可以复核 |
-| AI-25 | Architecture Boundary | AI 不污染核心领域 Package |
+| 编号  | 验收项                   | 验收要求                           |
+| ----- | ------------------------ | ---------------------------------- |
+| AI-01 | Model Abstraction        | 模型 Provider 与领域诊断解耦       |
+| AI-02 | Model Registry           | 模型能力和版本可追溯               |
+| AI-03 | Prompt Registry          | Prompt 独立版本化                  |
+| AI-04 | Context Assembly         | 诊断上下文按范围构建               |
+| AI-05 | Context Snapshot         | 上下文来源可追溯                   |
+| AI-06 | Evidence Grounding       | 重要结论具有有效证据引用           |
+| AI-07 | Contradicting Evidence   | 能够处理矛盾证据                   |
+| AI-08 | Finding Candidate        | AI 不绕过 Finding 确认生命周期     |
+| AI-09 | Root Cause Hypothesis    | 根因与观察现象分离                 |
+| AI-10 | Confidence               | 与既有置信度等级保持一致           |
+| AI-11 | Recommendation           | 建议具有具体行动内容               |
+| AI-12 | Recommendation Evidence  | 建议能够追溯依据                   |
+| AI-13 | Expected Outcome         | 预期收益与实际结果分离             |
+| AI-14 | Recommendation Lifecycle | 建议审批和实施状态明确             |
+| AI-15 | Verification Plan        | 每项正式建议具有验证方案           |
+| AI-16 | Tool Access              | 工具调用经过统一授权               |
+| AI-17 | Prompt Injection         | 不可信内容不能覆盖系统指令         |
+| AI-18 | Data Protection          | 敏感数据遵循数据治理策略           |
+| AI-19 | Structured Output        | 输出通过 Schema 验证               |
+| AI-20 | Human Review             | 重要诊断与建议具备人工审查         |
+| AI-21 | AI Evaluation            | AI 能力有 Golden Dataset 评价      |
+| AI-22 | Feedback                 | 人工反馈能够追溯                   |
+| AI-23 | Audit                    | 模型、Prompt、Context、Tool 可审计 |
+| AI-24 | Reproducibility          | 历史 AI 任务可以复核               |
+| AI-25 | Architecture Boundary    | AI 不污染核心领域 Package          |
 
 所有验收项必须通过实际模型调用、真实或脱敏 Evidence、人工审查记录、安全测试和质量评价数据证明。
 

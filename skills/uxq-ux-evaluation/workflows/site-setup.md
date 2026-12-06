@@ -28,12 +28,14 @@
 ### 判定方法
 
 目标 URL 满足以下任一条件即为 dev server：
+
 - 端口 5173（Vite）、3000（常见 dev server）、8080（webpack-dev-server）
 - URL 路径含 `/__vite`、`/webpack-hmr`、`/.well-known/mercure`
 
 ### 解决方案
 
 **方案 A（推荐）**：先构建静态产物再用静态服务器评估。
+
 ```bash
 cd <project>
 npm run build
@@ -53,6 +55,7 @@ Python `http.server`（单线程）与 `ThreadingHTTPServer`（backlog 不足）
 ### 必须使用 Node.js http 模块
 
 技能目录提供 `scripts/serve-static.mjs` 参考实现（见下方），特性：
+
 - SPA fallback（所有未匹配路径返回 index.html）
 - 可选 `/api` 反代到后端
 - 仅监听 `127.0.0.1`（本地回环，不暴露到网络）
@@ -86,13 +89,17 @@ node <path-to>/serve-static.mjs --dir dist --port 8090
 适用场景：前端使用 `localStorage` 判定登录态的 SPA。
 
 **方法**：在评估前，通过服务端向目标 HTML 注入 token：
+
 ```html
-<script>localStorage.setItem('access_token', '<JWT>');</script>
+<script>
+  localStorage.setItem('access_token', '<JWT>');
+</script>
 ```
 
 或在定义中使用 TASK_EXECUTION 步骤执行注入脚本（如果 CLI 支持）。
 
 **约束**：
+
 - 仅限本地回环监听、仅测试账号的短时 token
 - 产物目录加入 `.gitignore`，token 明文文件用后删除
 - 报告 `scope.limitations` 必须声明："预注入 token 非真实登录流程，登录交互不在评估范围"

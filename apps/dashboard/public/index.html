@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UXQ Quality Dashboard</title>
+    <style>
+      :root {
+        --bg: #0f1720;
+        --panel: #18242f;
+        --panel-2: #1f2f3d;
+        --text: #e6edf3;
+        --muted: #8ba1b4;
+        --line: #2b3b49;
+        --pass: #2ea043;
+        --fail: #e5534b;
+        --warn: #d29922;
+        --accent: #4493f8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      header {
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      header h1 {
+        font-size: 18px;
+        margin: 0;
+      }
+      header .src {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      main {
+        padding: 20px 24px;
+        display: grid;
+        gap: 20px;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+      .cards {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .panel h2 {
+        font-size: 14px;
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .metric {
+        font-size: 30px;
+        font-weight: 700;
+      }
+      .metric small {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+      }
+      .badge.pass {
+        color: var(--pass);
+        border-color: var(--pass);
+      }
+      .badge.fail {
+        color: var(--fail);
+        border-color: var(--fail);
+      }
+      .badge.warn {
+        color: var(--warn);
+        border-color: var(--warn);
+      }
+      .bar {
+        height: 8px;
+        background: var(--panel-2);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .bar > span {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      select,
+      button,
+      input {
+        background: var(--panel-2);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 13px;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: var(--accent);
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .trend {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        height: 90px;
+      }
+      .trend .col {
+        flex: 1;
+        background: var(--accent);
+        border-radius: 4px 4px 0 0;
+        min-height: 2px;
+        position: relative;
+      }
+      .trend .col span {
+        position: absolute;
+        bottom: -18px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .actions {
+        display: flex;
+        gap: 6px;
+      }
+      .note {
+        margin-top: 8px;
+      }
+      footer {
+        padding: 16px 24px;
+        color: var(--muted);
+        font-size: 12px;
+        border-top: 1px solid var(--line);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>UXQ Quality Dashboard</h1>
+      <label>选择运行：<select id="runSelect"></select></label>
+      <span class="src" id="srcInfo"></span>
+    </header>
+    <main>
+      <section class="panel">
+        <h2>质量总览（3.4-B）</h2>
+        <div class="row" id="overview"></div>
+        <div class="note muted" id="coverage"></div>
+      </section>
+
+      <section class="grid cards" id="dimensions"></section>
+
+      <section class="panel">
+        <h2>跨运行得分趋势</h2>
+        <div class="trend" id="trend"></div>
+        <div class="note muted" id="trendNote"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Finding 治理流程（3.4-C）</h2>
+        <div class="actions" style="margin-bottom: 10px">
+          <select id="filterSeverity">
+            <option value="">全部严重度</option>
+            <option value="S1">S1</option>
+            <option value="S2">S2</option>
+            <option value="S3">S3</option>
+            <option value="S4">S4</option>
+          </select>
+          <input id="filterText" placeholder="按标题 / problemKey 过滤" />
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Finding</th>
+              <th>类型</th>
+              <th>严重/优先</th>
+              <th>置信</th>
+              <th>生命周期</th>
+              <th>治理动作</th>
+            </tr>
+          </thead>
+          <tbody id="findingsBody"></tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>改进跟踪闭环（3.4-D）</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Finding</th>
+              <th>根因假设</th>
+              <th>改进建议</th>
+              <th>验证结果</th>
+              <th>闭环状态</th>
+            </tr>
+          </thead>
+          <tbody id="improveBody"></tbody>
+        </table>
+      </section>
+    </main>
+    <footer>
+      数据与 CLI / Reporting 共享同一份评价快照（3.4-E）。治理决定持久化到
+      <code>.uxq/dashboard/governance/&lt;runId&gt;.json</code>。
+    </footer>
+    <script>
+      const state = { runs: [], current: null, governance: {} };
+      const $ = (id) => document.getElementById(id);
+
+      function outcomeClass(o) {
+        if (o === 'PASS') return 'pass';
+        if (o === 'FAIL') return 'fail';
+        return 'warn';
+      }
+      function fmt(v) {
+        return v === null || v === undefined ? '—' : v;
+      }
+      function pct(c) {
+        if (!c || !c.planned) return 0;
+        return Math.round(((c.scored || 0) / c.planned) * 100);
+      }
+
+      async function api(pathname, opts) {
+        const res = await fetch(pathname, opts);
+        return res.json();
+      }
+
+      async function loadRuns() {
+        const data = await api('/api/runs');
+        state.runs = data.runs || [];
+        $('srcInfo').textContent =
+          '数据源：' + (data.storeRoot || '(仅 demo)') + ' · ' + state.runs.length + ' 个运行';
+        const sel = $('runSelect');
+        sel.innerHTML = '';
+        for (const r of state.runs) {
+          const o = document.createElement('option');
+          o.value = r.runId;
+          o.textContent = r.runId.slice(0, 18) + ' · ' + (r.evaluationStatus || '?');
+          sel.appendChild(o);
+        }
+        if (state.runs.length) selectRun(state.runs[0].runId);
+        renderTrend();
+      }
+
+      function renderTrend() {
+        const scored = state.runs.filter((r) => typeof r.overallScore === 'number');
+        const trend = $('trend');
+        trend.innerHTML = '';
+        if (!scored.length) {
+          $('trendNote').textContent = '暂无含总体得分的历史运行。';
+          return;
+        }
+        const max = Math.max(...scored.map((r) => r.overallScore), 100);
+        for (const r of scored.slice().reverse()) {
+          const col = document.createElement('div');
+          col.className = 'col';
+          col.style.height = Math.max(4, (r.overallScore / max) * 100) + '%';
+          col.title = r.runId + ' · ' + r.overallScore;
+          const s = document.createElement('span');
+          s.textContent = Math.round(r.overallScore);
+          col.appendChild(s);
+          trend.appendChild(col);
+        }
+        $('trendNote').textContent = '按创建时间排序的总体得分（0-100）。';
+      }
+
+      async function selectRun(runId) {
+        const data = await api('/api/runs/' + encodeURIComponent(runId));
+        if (data.error) return;
+        state.current = data.view;
+        state.governance = data.governance || {};
+        renderOverview();
+        renderDimensions();
+        renderFindings();
+        renderImprovements();
+      }
+
+      function renderOverview() {
+        const v = state.current;
+        const govDone = Object.keys(state.governance).length;
+        $('overview').innerHTML = `
+          <div class="metric">${fmt(v.overallScore)}<small> / 100 总体得分</small></div>
+          <span class="badge ${outcomeClass(v.overallOutcome)}">结论 ${fmt(v.overallOutcome)}</span>
+          <span class="badge">评价状态 ${fmt(v.evaluationStatus)}</span>
+          <span class="badge pass">${v.scoredMetricCount} 已评分指标</span>
+          <span class="badge ${v.findings.length ? 'fail' : 'pass'}">${v.findings.length} Finding</span>
+          <span class="badge warn">${govDone} 已治理</span>`;
+        const c = v.coverage || {};
+        $('coverage').textContent =
+          `覆盖率：计划 ${fmt(c.planned)} · 适用 ${fmt(c.applicable)} · 已测量 ${fmt(c.measured)} · 已评分 ${fmt(c.scored)}` +
+          (c.ratio !== undefined && c.ratio !== null ? ` · ${Math.round(c.ratio * 100)}%` : '');
+      }
+
+      function renderDimensions() {
+        const wrap = $('dimensions');
+        wrap.innerHTML = '';
+        for (const d of state.current.dimensions) {
+          const p = pct(d.coverage);
+          const el = document.createElement('div');
+          el.className = 'panel';
+          el.innerHTML = `
+            <h2>维度 ${d.dimensionId}</h2>
+            <div class="row">
+              <span class="badge ${d.status === 'SCORED' ? 'pass' : 'warn'}">${d.status}</span>
+              <span class="muted">权重 ${fmt(d.weight)}</span>
+            </div>
+            <div class="note"><div class="bar"><span style="width:${p}%"></span></div>
+            <div class="muted note">评分覆盖 ${p}%${(d.excludedMetricIds || []).length ? ' · 排除 ' + d.excludedMetricIds.length + ' 指标' : ''}</div></div>`;
+          wrap.appendChild(el);
+        }
+      }
+
+      function govBadge(fid) {
+        const g = state.governance[fid];
+        if (!g) return '';
+        return ` <span class="badge pass">${g.decision}→${g.lifecycle}</span>`;
+      }
+
+      function renderFindings() {
+        const body = $('findingsBody');
+        body.innerHTML = '';
+        const sev = $('filterSeverity').value;
+        const text = $('filterText').value.toLowerCase();
+        for (const f of state.current.findings) {
+          if (sev && f.severity !== sev) continue;
+          if (text && !(String(f.title) + String(f.problemKey)).toLowerCase().includes(text))
+            continue;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${f.title}</strong><div class="muted">${f.problemKey || ''}</div>${govBadge(f.id)}</td>
+            <td>${f.type}</td>
+            <td>${fmt(f.severity)} / ${fmt(f.priority)}</td>
+            <td>${fmt(f.confidence)}</td>
+            <td>${fmt(f.lifecycle)}</td>
+            <td><div class="actions">
+              <button data-a="CONFIRM" data-f="${f.id}">确认</button>
+              <button data-a="REJECT" data-f="${f.id}">驳回</button>
+              <button data-a="CLOSE" data-f="${f.id}">关闭</button>
+            </div></td>`;
+          body.appendChild(tr);
+        }
+        body.querySelectorAll('button').forEach((b) => {
+          b.addEventListener('click', async () => {
+            const res = await api(
+              '/api/runs/' + encodeURIComponent(state.current.runId) + '/findings/' + b.dataset.f,
+              {
+                method: 'POST',
+                headers: { 'content-type': 'application/json' },
+                body: JSON.stringify({ decision: b.dataset.a, note: '' }),
+              },
+            );
+            if (res.error) {
+              alert(res.error);
+              return;
+            }
+            state.governance[b.dataset.f] = res.record;
+            renderOverview();
+            renderFindings();
+            renderImprovements();
+          });
+        });
+      }
+
+      function renderImprovements() {
+        const body = $('improveBody');
+        body.innerHTML = '';
+        for (const f of state.current.findings) {
+          const hasRc = (f.rootCauseHypothesisIds || []).length;
+          const hasRec = (f.recommendationIds || []).length;
+          const hasVer = (f.verificationResultIds || []).length;
+          const gov = state.governance[f.id];
+          const closed = hasRc && hasRec && hasVer;
+          let status = '待补充';
+          if (closed) status = '已闭环';
+          else if (gov) status = '治理中';
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${f.title}</td>
+            <td>${hasRc ? f.rootCauseHypothesisIds.length + ' 项' : '—'}</td>
+            <td>${hasRec ? f.recommendationIds.length + ' 项' : '—'}</td>
+            <td>${hasVer ? f.verificationResultIds.length + ' 项' : '—'}</td>
+            <td><span class="badge ${closed ? 'pass' : gov ? 'warn' : ''}">${status}</span>${gov ? ' <span class="muted">' + gov.decision + '</span>' : ''}</td>`;
+          body.appendChild(tr);
+        }
+      }
+
+      $('runSelect').addEventListener('change', (e) => selectRun(e.target.value));
+      $('filterSeverity').addEventListener('change', renderFindings);
+      $('filterText').addEventListener('input', renderFindings);
+      loadRuns();
+    </script>
+  </body>
+</html>

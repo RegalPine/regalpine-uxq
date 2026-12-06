@@ -75,7 +75,10 @@ program
       max: Number(opts.max),
       targetMin: Number(opts.targetMin),
       targetMax: Number(opts.targetMax),
-      controlPoints: [{ x: Number(opts.min), y: 0 }, { x: Number(opts.max), y: 100 }],
+      controlPoints: [
+        { x: Number(opts.min), y: 0 },
+        { x: Number(opts.max), y: 100 },
+      ],
       thresholds: [0, 50, 100],
       scores: [0, 50, 100],
       benchmarkValue: 50,

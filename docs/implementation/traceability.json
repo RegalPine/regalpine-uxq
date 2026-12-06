@@ -1,6 +1,8 @@
 {
   "sourcePlan": "docs/implementation/plan.md",
   "decisionFile": "docs/implementation/decisions.md",
+  "improvementSpecs": "docs/improv/",
+  "governanceSpec": "UXQ-IMP-00-02",
   "items": [
     {
       "requirementId": "M0.1",
@@ -12,6 +14,347 @@
       "schemaTargets": ["schemas/uxq.schema.json"],
       "testTargets": ["tests/architecture/dependencies.test.ts"],
       "evidenceRefs": ["docs/implementation/plan.md"]
+    },
+    {
+      "requirementId": "UXQ-IMP-001",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-01-01",
+      "implementationTargets": [
+        "packages/contracts/src/dimension-catalog.ts",
+        "packages/contracts/src/index.ts"
+      ],
+      "acceptanceCriteria": [
+        "六维定义有且仅有一个权威来源",
+        "DIMENSION_NAMES 由 catalog 派生",
+        "每个 MetricDefinition 关联 dimensionId"
+      ],
+      "schemaTargets": [],
+      "testTargets": ["tests/governance/qualityGates.test.ts"],
+      "evidenceRefs": ["packages/contracts/src/dimension-catalog.ts"]
+    },
+    {
+      "requirementId": "UXQ-IMP-002",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-01-02",
+      "implementationTargets": ["packages/scoring/src/index.ts"],
+      "acceptanceCriteria": [
+        "effectiveMinimumCoverage = max(global, dimension)",
+        "覆盖率不足时维度返回 INSUFFICIENT_INPUTS",
+        "EvaluationStatus 区分 COMPLETE/PARTIAL/INSUFFICIENT_EVIDENCE"
+      ],
+      "schemaTargets": [],
+      "testTargets": ["tests/golden/golden-baseline.test.ts"],
+      "evidenceRefs": ["packages/scoring/src/index.ts"]
+    },
+    {
+      "requirementId": "UXQ-IMP-003",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-01-03",
+      "implementationTargets": ["packages/scoring/src/missing.ts", "packages/scoring/src/index.ts"],
+      "acceptanceCriteria": [
+        "缺失语义分类完整",
+        "IMPUTE_WITH_METHOD 运行时拒绝",
+        "EXCLUDE_WITH_DISCLOSURE 策略生效",
+        "非实测数据不当作零分或满分"
+      ],
+      "schemaTargets": [],
+      "testTargets": ["packages/scoring/src/missing.ts"],
+      "evidenceRefs": ["packages/scoring/src/missing.ts"]
+    },
+    {
+      "requirementId": "UXQ-IMP-004",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-01-04",
+      "implementationTargets": ["packages/scoring/src/index.ts"],
+      "acceptanceCriteria": ["四层重复计分检测有效", "检测结果写入 constraints", "聚合幂等性保证"],
+      "schemaTargets": [],
+      "testTargets": ["tests/golden/golden-baseline.test.ts"],
+      "evidenceRefs": ["packages/scoring/src/index.ts"]
+    },
+    {
+      "requirementId": "UXQ-IMP-005",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-01-05",
+      "implementationTargets": ["packages/browser/src/playwright.ts"],
+      "acceptanceCriteria": [
+        "所有请求经过 route 拦截验证",
+        "Origin 白名单全链路生效",
+        "私网默认拒绝",
+        "重定向一律拒绝"
+      ],
+      "schemaTargets": [],
+      "testTargets": ["packages/browser/tests/networkPolicy.test.ts"],
+      "evidenceRefs": ["packages/browser/src/playwright.ts"]
+    },
+    {
+      "requirementId": "UXQ-IMP-006",
+      "status": "IN_PROGRESS",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-01-06",
+      "implementationTargets": [
+        "scripts/quality-gates.mjs",
+        "scripts/verify.mjs",
+        ".github/workflows/ci.yml"
+      ],
+      "acceptanceCriteria": [
+        "12 项 Required Gates 定义完整",
+        "CI workflow 存在且执行阻断门禁",
+        "Browser E2E 降级有明确记录"
+      ],
+      "schemaTargets": [],
+      "testTargets": ["tests/governance/qualityGates.test.ts"],
+      "evidenceRefs": ["scripts/quality-gates.mjs", ".github/workflows/ci.yml"]
+    },
+    {
+      "requirementId": "UXQ-IMP-007",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-02-01",
+      "implementationTargets": ["packages/diagnostic/src/index.ts"],
+      "acceptanceCriteria": [
+        "Finding 状态机完整",
+        "规则失败初始为 NEW（非直接确认），无可用证据时降级为 POTENTIAL_DEFECT",
+        "非法转换拒绝"
+      ],
+      "schemaTargets": [],
+      "testTargets": [
+        "packages/diagnostic/tests/diagnostic.test.ts",
+        "tests/e2e/m3-regression.test.ts"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "requirementId": "UXQ-IMP-008",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-02-02",
+      "implementationTargets": [
+        "packages/diagnostic/src/index.ts",
+        "packages/execution/src/evaluation.ts"
+      ],
+      "acceptanceCriteria": [
+        "FindingTemplate 映射替代硬编码",
+        "severity/priority/confidence 独立于规则类型",
+        "无模板时按 critical/required 推导分级"
+      ],
+      "schemaTargets": ["schemas/uxq.schema.json"],
+      "testTargets": ["packages/diagnostic/tests/diagnostic.test.ts"],
+      "evidenceRefs": []
+    },
+    {
+      "requirementId": "UXQ-IMP-009",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-02-03",
+      "implementationTargets": [
+        "packages/evidence/src/index.ts",
+        "packages/evidence/src/provenance.ts"
+      ],
+      "acceptanceCriteria": [
+        "证据完整性验证（哈希/字节数，篡改可检测）已实现",
+        "Provenance 数据模型 source→collection→transformation→artifact",
+        "Evidence↔Metric↔Finding 关联链双向解析",
+        "评分可追溯到证据：Overall→Dimension→Metric→Measurement→Evidence"
+      ],
+      "schemaTargets": [],
+      "testTargets": [
+        "packages/evidence/tests/evidence.test.ts",
+        "packages/evidence/tests/provenance.test.ts"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "requirementId": "UXQ-IMP-010",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-02-04",
+      "implementationTargets": [
+        "packages/metrics/src/validity.ts",
+        "packages/metrics/src/index.ts"
+      ],
+      "acceptanceCriteria": [
+        "MetricDefinition 扩展操作性定义/测量方法/有效性元数据",
+        "测量类型分类 AUTOMATED/EXPERT_REVIEW/USER_RESEARCH/BEHAVIORAL",
+        "代理指标标记与构念效度披露",
+        "扩展字段可选，旧定义向后兼容"
+      ],
+      "schemaTargets": ["schemas/uxq.schema.json"],
+      "testTargets": ["packages/metrics/tests/validity.test.ts"],
+      "evidenceRefs": []
+    },
+    {
+      "requirementId": "UXQ-IMP-011",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-02-05",
+      "implementationTargets": ["packages/scoring/src/calibration.ts"],
+      "acceptanceCriteria": [
+        "Score Scale 分段定义（0-100）",
+        "Calibration Profile 可配置可版本化",
+        "基准分布支持百分位排名",
+        "PASS/WARN/FAIL 阈值有业务依据",
+        "评分版本独立标识，跨版本不可直接比较"
+      ],
+      "schemaTargets": [],
+      "testTargets": ["packages/scoring/tests/calibration.test.ts"],
+      "evidenceRefs": []
+    },
+    {
+      "requirementId": "UXQ-IMP-012",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-02-06",
+      "implementationTargets": ["packages/regression/src/index.ts"],
+      "acceptanceCriteria": [
+        "可比性判定模型（维度/指标/权重/环境/版本一致性）",
+        "不可比时标注 COMPARABLE_WITH_CAVEATS/NOT_COMPARABLE",
+        "历史基线元数据关联 catalog/score/metric 版本"
+      ],
+      "schemaTargets": [],
+      "testTargets": ["packages/regression/tests/regression.test.ts"],
+      "evidenceRefs": []
+    },
+    {
+      "requirementId": "UXQ-IMP-03-01",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-03-01",
+      "implementationTargets": [
+        "tests/architecture/dependencies.test.ts",
+        "docs/architecture/packages.md"
+      ],
+      "acceptanceCriteria": [
+        "包分层清单（Tier0 基础/Tier1 领域/Tier2 应用集成）显式定位",
+        "依赖方向矩阵：仅允许高 tier 指向低 tier 或同 tier",
+        "循环依赖检测与公开根入口约束纳入架构测试",
+        "每包职责文档（定位/API/约束）"
+      ],
+      "schemaTargets": [],
+      "testTargets": ["tests/architecture/dependencies.test.ts"],
+      "evidenceRefs": []
+    },
+    {
+      "requirementId": "UXQ-IMP-03-02",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-03-02",
+      "implementationTargets": [
+        "packages/contracts/src/extensions.ts",
+        "packages/contracts/src/index.ts"
+      ],
+      "acceptanceCriteria": [
+        "Metric/Rule/EvidenceCollector Provider 扩展接口",
+        "Capability Registry 运行时发现可用能力",
+        "扩展生命周期状态机（注册/验证/版本/退役）",
+        "semver 兼容性声明与校验"
+      ],
+      "schemaTargets": [],
+      "testTargets": ["packages/contracts/tests/extensions.test.ts"],
+      "evidenceRefs": []
+    },
+    {
+      "requirementId": "UXQ-IMP-03-03",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-03-03",
+      "implementationTargets": [
+        "packages/diagnostic/src/ai.ts",
+        "packages/diagnostic/src/index.ts"
+      ],
+      "acceptanceCriteria": [
+        "AI 不得修改确定性测量结果（边界守卫）",
+        "AI Finding 标注推理依据/关联证据/置信度/人工确认状态",
+        "AI_ASSISTED 与确定性 Finding 来源区分",
+        "改进建议关联目标 Finding + Evidence + 根因 + 验证",
+        "Prompt 版本管理与采纳率效果评估"
+      ],
+      "schemaTargets": [],
+      "testTargets": ["packages/diagnostic/tests/ai.test.ts"],
+      "evidenceRefs": []
+    },
+    {
+      "requirementId": "UXQ-IMP-03-04",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-03-04",
+      "implementationTargets": [
+        "apps/dashboard/src/server.mjs",
+        "apps/dashboard/public/index.html",
+        "apps/dashboard/README.md"
+      ],
+      "acceptanceCriteria": [
+        "质量总览：总体得分/覆盖率/维度得分/趋势/关键 Finding",
+        "Finding 治理流程：确认/驳回/关闭并持久化",
+        "改进跟踪：Finding→根因/建议/验证闭环状态",
+        "与 CLI/Reporting 共享同一 EvaluationSnapshot"
+      ],
+      "schemaTargets": [],
+      "testTargets": ["tests/dashboard/dashboard.test.ts"],
+      "evidenceRefs": []
+    },
+    {
+      "requirementId": "UXQ-IMP-03-05",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-03-05",
+      "implementationTargets": [
+        "packages/contracts/src/versioning.ts",
+        "packages/contracts/src/index.ts",
+        "docs/architecture/versioning.md",
+        ".github/workflows/release.yml",
+        "CHANGELOG.md"
+      ],
+      "acceptanceCriteria": [
+        "多层版本策略（product/schema/contract/scoring/metric 独立）",
+        "契约 Shape diff 自动识别 BREAKING/BEHAVIORAL/BACKWARD",
+        "发布类型分类（MAJOR/MINOR/PATCH）",
+        "跨清单版本兼容性比较",
+        "CHANGELOG 遵循 Keep a Changelog 结构化版本记录（3.5-B）",
+        "发布自动化制品关联 Git SHA 并前置阻断门禁（3.5-D）",
+        "兼容性矩阵文档记录已知兼容范围（3.5-E）"
+      ],
+      "schemaTargets": [],
+      "testTargets": [
+        "packages/contracts/tests/versioning.test.ts",
+        "tests/governance/releaseGovernance.test.ts"
+      ],
+      "evidenceRefs": [
+        "docs/architecture/versioning.md",
+        ".github/workflows/release.yml",
+        "CHANGELOG.md"
+      ]
+    },
+    {
+      "requirementId": "UXQ-IMP-03-06",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "ownerRole": "maintainer",
+      "sourceSection": "UXQ-IMP-03-06",
+      "implementationTargets": [
+        "packages/execution/src/performance.ts",
+        "scripts/quality-gates.mjs",
+        "scripts/perf-baseline.mjs",
+        ".github/workflows/ci.yml",
+        "docs/implementation/performance-baseline.json"
+      ],
+      "acceptanceCriteria": [
+        "关键路径性能基线（采样/百分位/吞吐）",
+        "资源限制策略与优雅降级（内存/磁盘/超时）",
+        "Evidence 大体积外置存储优化",
+        "并发执行隔离：单任务失败不导致整批失败",
+        "性能测试纳入 Extended Gates（周期性、非阻断）",
+        "单次评价与并发关键路径已提交基线目标数据（3.6-A）"
+      ],
+      "schemaTargets": [],
+      "testTargets": [
+        "packages/execution/tests/performance.test.ts",
+        "tests/governance/releaseGovernance.test.ts"
+      ],
+      "evidenceRefs": ["docs/implementation/performance-baseline.json"]
     }
   ]
 }

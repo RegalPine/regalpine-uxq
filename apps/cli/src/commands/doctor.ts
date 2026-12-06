@@ -16,10 +16,10 @@ export async function run(ctx: CommandContext): Promise<CommandResult> {
   let error: string | undefined;
 
   try {
-    const profile = parseContract(
-      'ExecutionProfile',
-      { ...defaultProfile(), ...await loadConfig(ctx.options.config) },
-    );
+    const profile = parseContract('ExecutionProfile', {
+      ...defaultProfile(),
+      ...(await loadConfig(ctx.options.config)),
+    });
     const session = await new PlaywrightBrowserAdapter().launch(profile);
     try {
       available = true;

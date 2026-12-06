@@ -18,15 +18,20 @@ const here = dirname(fileURLToPath(import.meta.url));
 const ci = await readFile(resolve(here, '../../.github/workflows/ci.yml'), 'utf8');
 const gateSrc = await readFile(resolve(here, '../../scripts/quality-gates.mjs'), 'utf8');
 
-interface GateRow { command: string; blocking: boolean; ciJob: string }
-const gateRows: GateRow[] = gateSrc
-  .split('\n')
-  .filter((line) => line.includes("id: 'RG-"))
-  .map((line) => ({
-    command: /command:\s*'([^']+)'/.exec(line)?.[1] ?? '',
-    blocking: line.includes('blocking: true'),
-    ciJob: /ciJob:\s*'([^']+)'/.exec(line)?.[1] ?? '',
-  }));
+interface GateRow {
+  command: string;
+  blocking: boolean;
+  ciJob: string;
+}
+// 逐个 gate 对象块解析，兼容 Prettier 将对象展开为多行后的排版。
+const gateRows: GateRow[] = [...gateSrc.matchAll(/\{\s*id:\s*'(RG-\d+)'[\s\S]*?\}/g)].map((m) => {
+  const block = m[0];
+  return {
+    command: /command:\s*'([^']+)'/.exec(block)?.[1] ?? '',
+    blocking: /blocking:\s*true/.test(block),
+    ciJob: /ciJob:\s*'([^']+)'/.exec(block)?.[1] ?? '',
+  };
+});
 
 /** 按 2 空格缩进的 job 头部切出单个 job 块文本。 */
 function jobBlock(name: string): string {
@@ -35,7 +40,10 @@ function jobBlock(name: string): string {
   if (start < 0) return '';
   let end = lines.length;
   for (let i = start + 1; i < lines.length; i++) {
-    if (/^\s\s[\w-]+:\s*$/.test(lines[i]!)) { end = i; break; }
+    if (/^\s\s[\w-]+:\s*$/.test(lines[i]!)) {
+      end = i;
+      break;
+    }
   }
   return lines.slice(start, end).join('\n');
 }

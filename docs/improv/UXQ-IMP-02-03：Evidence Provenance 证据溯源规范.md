@@ -243,19 +243,19 @@ Evidence 必须受到数据访问控制和保留策略约束。
 
 ### 3.1 核心领域对象
 
-| 对象 | 职责 |
-|---|---|
-| Evidence | 证据领域对象 |
-| EvidenceSource | 证据原始来源 |
-| EvidenceCollection | 证据采集活动 |
-| EvidenceArtifact | 证据实际载体 |
-| EvidenceProvenance | 来源和处理追溯信息 |
-| EvidenceTransformation | 证据转换过程 |
-| EvidenceValidation | 证据有效性验证 |
-| EvidenceIntegrity | 数据完整性状态 |
-| EvidenceRelationship | 证据之间的关系 |
-| EvidenceBundle | 一组关联证据 |
-| EvidencePolicy | 证据采集和治理策略 |
+| 对象                   | 职责               |
+| ---------------------- | ------------------ |
+| Evidence               | 证据领域对象       |
+| EvidenceSource         | 证据原始来源       |
+| EvidenceCollection     | 证据采集活动       |
+| EvidenceArtifact       | 证据实际载体       |
+| EvidenceProvenance     | 来源和处理追溯信息 |
+| EvidenceTransformation | 证据转换过程       |
+| EvidenceValidation     | 证据有效性验证     |
+| EvidenceIntegrity      | 数据完整性状态     |
+| EvidenceRelationship   | 证据之间的关系     |
+| EvidenceBundle         | 一组关联证据       |
+| EvidencePolicy         | 证据采集和治理策略 |
 
 ### 3.2 对象关系
 
@@ -376,19 +376,19 @@ UXQ 必须建立统一的 Evidence Type Catalog。
 
 建议建立以下分类：
 
-| ID | 分类 | 英文名称 |
-|---|---|---|
-| EV01 | 视觉证据 | Visual Evidence |
-| EV02 | 结构证据 | Structural Evidence |
-| EV03 | 交互证据 | Interaction Evidence |
-| EV04 | 网络证据 | Network Evidence |
-| EV05 | 测量证据 | Measurement Evidence |
-| EV06 | 规则证据 | Rule Evidence |
-| EV07 | 用户研究证据 | User Research Evidence |
-| EV08 | 专家评价证据 | Expert Review Evidence |
-| EV09 | 系统执行证据 | Execution Evidence |
-| EV10 | 统计分析证据 | Statistical Evidence |
-| EV11 | 诊断与推理证据 | Diagnostic Evidence |
+| ID   | 分类           | 英文名称               |
+| ---- | -------------- | ---------------------- |
+| EV01 | 视觉证据       | Visual Evidence        |
+| EV02 | 结构证据       | Structural Evidence    |
+| EV03 | 交互证据       | Interaction Evidence   |
+| EV04 | 网络证据       | Network Evidence       |
+| EV05 | 测量证据       | Measurement Evidence   |
+| EV06 | 规则证据       | Rule Evidence          |
+| EV07 | 用户研究证据   | User Research Evidence |
+| EV08 | 专家评价证据   | Expert Review Evidence |
+| EV09 | 系统执行证据   | Execution Evidence     |
+| EV10 | 统计分析证据   | Statistical Evidence   |
+| EV11 | 诊断与推理证据 | Diagnostic Evidence    |
 
 ### 4.3 证据子类型
 
@@ -536,17 +536,17 @@ EvidenceSource 表示一份证据最初来自何种信息源。
 
 建议支持：
 
-| Source Type | 说明 |
-|---|---|
-| TARGET_APPLICATION | 被评价目标应用 |
-| BROWSER_RUNTIME | 浏览器运行环境 |
-| USER_RESEARCH | 用户研究活动 |
-| HUMAN_REVIEW | 专家审查 |
-| TEST_EXECUTION | 自动化测试执行 |
-| EXTERNAL_DATASET | 外部数据集 |
-| SYSTEM_GENERATED | 系统生成的数据 |
-| AI_GENERATED | AI 产生的分析结果 |
-| IMPORTED_SOURCE | 外部导入的证据 |
+| Source Type        | 说明              |
+| ------------------ | ----------------- |
+| TARGET_APPLICATION | 被评价目标应用    |
+| BROWSER_RUNTIME    | 浏览器运行环境    |
+| USER_RESEARCH      | 用户研究活动      |
+| HUMAN_REVIEW       | 专家审查          |
+| TEST_EXECUTION     | 自动化测试执行    |
+| EXTERNAL_DATASET   | 外部数据集        |
+| SYSTEM_GENERATED   | 系统生成的数据    |
+| AI_GENERATED       | AI 产生的分析结果 |
+| IMPORTED_SOURCE    | 外部导入的证据    |
 
 ### 5.3 来源元数据
 
@@ -635,13 +635,7 @@ interface EvidenceCollection {
 
   completedAt?: string;
 
-  status:
-    | "PLANNED"
-    | "RUNNING"
-    | "COMPLETED"
-    | "PARTIAL"
-    | "FAILED"
-    | "CANCELLED";
+  status: 'PLANNED' | 'RUNNING' | 'COMPLETED' | 'PARTIAL' | 'FAILED' | 'CANCELLED';
 }
 ```
 
@@ -742,10 +736,7 @@ interface EvidenceArtifact {
 
   hashAlgorithm: string;
 
-  encryptionStatus:
-    | "ENCRYPTED"
-    | "NOT_ENCRYPTED"
-    | "NOT_APPLICABLE";
+  encryptionStatus: 'ENCRYPTED' | 'NOT_ENCRYPTED' | 'NOT_APPLICABLE';
 
   createdAt: string;
 }
@@ -852,14 +843,7 @@ interface EvidenceProvenance {
 
   parentEvidenceIds: string[];
 
-  operation:
-    | "CAPTURE"
-    | "IMPORT"
-    | "TRANSFORM"
-    | "REDACT"
-    | "EXTRACT"
-    | "AGGREGATE"
-    | "VALIDATE";
+  operation: 'CAPTURE' | 'IMPORT' | 'TRANSFORM' | 'REDACT' | 'EXTRACT' | 'AGGREGATE' | 'VALIDATE';
 
   agent: {
     agentId: string;
@@ -1003,11 +987,7 @@ interface EvidenceTransformation {
 
   completedAt?: string;
 
-  status:
-    | "PENDING"
-    | "COMPLETED"
-    | "FAILED"
-    | "REJECTED";
+  status: 'PENDING' | 'COMPLETED' | 'FAILED' | 'REJECTED';
 }
 ```
 
@@ -1015,17 +995,17 @@ interface EvidenceTransformation {
 
 建议支持：
 
-| 类型 | 说明 |
-|---|---|
-| FORMAT_CONVERSION | 格式转换 |
-| EXTRACTION | 内容提取 |
-| NORMALIZATION | 数据规范化 |
-| AGGREGATION | 数据聚合 |
-| REDACTION | 敏感信息脱敏 |
-| ANONYMIZATION | 匿名化处理 |
-| FILTERING | 内容过滤 |
-| ANNOTATION | 证据标注 |
-| DERIVATION | 派生数据生成 |
+| 类型              | 说明         |
+| ----------------- | ------------ |
+| FORMAT_CONVERSION | 格式转换     |
+| EXTRACTION        | 内容提取     |
+| NORMALIZATION     | 数据规范化   |
+| AGGREGATION       | 数据聚合     |
+| REDACTION         | 敏感信息脱敏 |
+| ANONYMIZATION     | 匿名化处理   |
+| FILTERING         | 内容过滤     |
+| ANNOTATION        | 证据标注     |
+| DERIVATION        | 派生数据生成 |
 
 ### 9.4 转换记录
 
@@ -1165,12 +1145,12 @@ SHA-256 只能证明内容是否与某个已记录摘要一致。
 
 采用：
 
-| 状态 | 含义 |
-|---|---|
-| UNKNOWN | 尚未检查 |
-| VERIFIED | 校验通过 |
-| FAILED | 校验失败 |
-| UNAVAILABLE | 当前无法访问 |
+| 状态           | 含义                     |
+| -------------- | ------------------------ |
+| UNKNOWN        | 尚未检查                 |
+| VERIFIED       | 校验通过                 |
+| FAILED         | 校验失败                 |
+| UNAVAILABLE    | 当前无法访问             |
 | NOT_APPLICABLE | 不需要执行该类完整性检查 |
 
 UNKNOWN 不得自动视为 VERIFIED。
@@ -1272,12 +1252,7 @@ interface EvidenceValidation {
 
   validatorVersion?: string;
 
-  status:
-    | "PENDING"
-    | "VALID"
-    | "INVALID"
-    | "PARTIAL"
-    | "INCONCLUSIVE";
+  status: 'PENDING' | 'VALID' | 'INVALID' | 'PARTIAL' | 'INCONCLUSIVE';
 
   validationCriteria: string[];
 
@@ -1335,17 +1310,17 @@ Evidence 可以与其他 Evidence 建立明确关系。
 
 建议支持：
 
-| 关系 | 含义 |
-|---|---|
-| DERIVED_FROM | 派生自 |
-| SUPPORTS | 支持 |
-| CONTRADICTS | 反驳 |
-| CONTEXTUALIZES | 提供背景 |
-| DUPLICATES | 重复内容 |
-| CORRELATES_WITH | 相关联 |
-| SUPERSEDES | 替代旧版本 |
-| VERIFIES | 验证 |
-| AGGREGATES | 聚合多个证据 |
+| 关系            | 含义         |
+| --------------- | ------------ |
+| DERIVED_FROM    | 派生自       |
+| SUPPORTS        | 支持         |
+| CONTRADICTS     | 反驳         |
+| CONTEXTUALIZES  | 提供背景     |
+| DUPLICATES      | 重复内容     |
+| CORRELATES_WITH | 相关联       |
+| SUPERSEDES      | 替代旧版本   |
+| VERIFIES        | 验证         |
+| AGGREGATES      | 聚合多个证据 |
 
 ### 13.2 关系方向
 
@@ -1403,10 +1378,7 @@ interface MeasurementEvidenceBinding {
 
   evidenceIds: string[];
 
-  bindingType:
-    | "DIRECT_INPUT"
-    | "SUPPORTING"
-    | "CONTEXTUAL";
+  bindingType: 'DIRECT_INPUT' | 'SUPPORTING' | 'CONTEXTUAL';
 
   requiredEvidenceSatisfied: boolean;
 }
@@ -1569,10 +1541,7 @@ interface EvidenceBundle {
 
   bundleVersion: string;
 
-  status:
-    | "DRAFT"
-    | "ACTIVE"
-    | "ARCHIVED";
+  status: 'DRAFT' | 'ACTIVE' | 'ARCHIVED';
 }
 ```
 
@@ -1708,25 +1677,15 @@ Evidence Storage 必须负责：
 
 ```typescript
 interface EvidenceStorageAdapter {
-  put(
-    artifact: EvidenceArtifactInput
-  ): Promise<StoredArtifact>;
+  put(artifact: EvidenceArtifactInput): Promise<StoredArtifact>;
 
-  get(
-    artifactId: string
-  ): Promise<StoredArtifactContent>;
+  get(artifactId: string): Promise<StoredArtifactContent>;
 
-  exists(
-    artifactId: string
-  ): Promise<boolean>;
+  exists(artifactId: string): Promise<boolean>;
 
-  delete(
-    artifactId: string
-  ): Promise<void>;
+  delete(artifactId: string): Promise<void>;
 
-  verifyIntegrity(
-    artifactId: string
-  ): Promise<IntegrityResult>;
+  verifyIntegrity(artifactId: string): Promise<IntegrityResult>;
 }
 ```
 
@@ -1815,12 +1774,12 @@ Evidence 可能包含：
 
 建议建立：
 
-| 等级 | 标识 | 说明 |
-|---|---|---|
-| L0 | PUBLIC | 可以公开 |
-| L1 | INTERNAL | 内部业务数据 |
-| L2 | CONFIDENTIAL | 敏感评价数据 |
-| L3 | RESTRICTED | 个人信息或高度敏感数据 |
+| 等级 | 标识         | 说明                   |
+| ---- | ------------ | ---------------------- |
+| L0   | PUBLIC       | 可以公开               |
+| L1   | INTERNAL     | 内部业务数据           |
+| L2   | CONFIDENTIAL | 敏感评价数据           |
+| L3   | RESTRICTED   | 个人信息或高度敏感数据 |
 
 具体级别根据数据内容、授权和适用政策确定。
 
@@ -2046,23 +2005,23 @@ AI 分析结论必须能够关联原始 Evidence。
 建议提供：
 
 ```typescript
-getEvidence(evidenceId)
+getEvidence(evidenceId);
 
-getEvidenceArtifacts(evidenceId)
+getEvidenceArtifacts(evidenceId);
 
-getEvidenceSource(evidenceId)
+getEvidenceSource(evidenceId);
 
-getEvidenceProvenance(evidenceId)
+getEvidenceProvenance(evidenceId);
 
-getEvidenceParents(evidenceId)
+getEvidenceParents(evidenceId);
 
-getEvidenceChildren(evidenceId)
+getEvidenceChildren(evidenceId);
 
-getEvidenceBundle(bundleId)
+getEvidenceBundle(bundleId);
 
-getEvidenceValidation(evidenceId)
+getEvidenceValidation(evidenceId);
 
-verifyEvidenceIntegrity(evidenceId)
+verifyEvidenceIntegrity(evidenceId);
 ```
 
 ### 22.2 向上追溯
@@ -2159,19 +2118,9 @@ interface Evidence {
   provenanceId: string;
 
   status:
-    | "CAPTURED"
-    | "VALIDATING"
-    | "VALID"
-    | "PARTIALLY_VALID"
-    | "INVALID"
-    | "REVOKED"
-    | "ARCHIVED";
+    'CAPTURED' | 'VALIDATING' | 'VALID' | 'PARTIALLY_VALID' | 'INVALID' | 'REVOKED' | 'ARCHIVED';
 
-  sensitivityLevel:
-    | "PUBLIC"
-    | "INTERNAL"
-    | "CONFIDENTIAL"
-    | "RESTRICTED";
+  sensitivityLevel: 'PUBLIC' | 'INTERNAL' | 'CONFIDENTIAL' | 'RESTRICTED';
 
   createdAt: string;
 }
@@ -2433,23 +2382,23 @@ Evidence 从采集、存储、访问到删除具有完整安全治理能力。
 
 ## 26. 最终验收标准
 
-| 编号 | 验收项 | 要求 |
-|---|---|---|
-| EP-01 | Evidence 领域模型 | 独立且完整 |
-| EP-02 | Source 管理 | 来源清晰可追溯 |
-| EP-03 | Collection | 采集主体与环境可识别 |
-| EP-04 | Artifact | 载体与证据语义分离 |
-| EP-05 | Provenance | 来源和转换链完整 |
-| EP-06 | Transformation | 派生结果可复现或可审计 |
-| EP-07 | Integrity | 文件内容完整性有效 |
-| EP-08 | Authenticity | 来源真实性得到区分和验证 |
-| EP-09 | Validation | 证据用途适用性可验证 |
-| EP-10 | Versioning | 历史证据不可静默覆盖 |
-| EP-11 | Relationship | 证据关联关系完整 |
-| EP-12 | Data Lineage | 评分和诊断可反向追溯 |
-| EP-13 | Privacy | 敏感信息得到保护 |
-| EP-14 | Storage | 存储与生命周期受控 |
-| EP-15 | Impact Analysis | 证据失效能够识别下游影响 |
+| 编号  | 验收项            | 要求                     |
+| ----- | ----------------- | ------------------------ |
+| EP-01 | Evidence 领域模型 | 独立且完整               |
+| EP-02 | Source 管理       | 来源清晰可追溯           |
+| EP-03 | Collection        | 采集主体与环境可识别     |
+| EP-04 | Artifact          | 载体与证据语义分离       |
+| EP-05 | Provenance        | 来源和转换链完整         |
+| EP-06 | Transformation    | 派生结果可复现或可审计   |
+| EP-07 | Integrity         | 文件内容完整性有效       |
+| EP-08 | Authenticity      | 来源真实性得到区分和验证 |
+| EP-09 | Validation        | 证据用途适用性可验证     |
+| EP-10 | Versioning        | 历史证据不可静默覆盖     |
+| EP-11 | Relationship      | 证据关联关系完整         |
+| EP-12 | Data Lineage      | 评分和诊断可反向追溯     |
+| EP-13 | Privacy           | 敏感信息得到保护         |
+| EP-14 | Storage           | 存储与生命周期受控       |
+| EP-15 | Impact Analysis   | 证据失效能够识别下游影响 |
 
 所有验收项必须具有可验证的行为和相应测试证据。
 

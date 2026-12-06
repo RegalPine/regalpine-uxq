@@ -38,6 +38,8 @@
     "test:governance": "vitest run tests/governance",
     "test:golden": "vitest run tests/golden",
     "test:security": "vitest run packages/browser/tests/networkPolicy.test.ts",
+    "test:perf": "vitest run packages/execution/tests/performance.test.ts",
+    "perf:baseline": "node scripts/perf-baseline.mjs",
     "test:e2e": "playwright test",
     "verify": "node scripts/verify.mjs",
     "check": "pnpm format:check && pnpm contracts:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",

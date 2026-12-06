@@ -10,6 +10,7 @@
 **规范性质**：核心算法规范 / 评分领域规范 / 数据质量规范
 
 **上位规范：**
+
 - UXQ-IMP-00-01：UXQ 架构与实现质量改进总纲规范
 - UXQ-IMP-00-02：UXQ 改进实施与变更治理规范
 - UXQ-IMP-00-03：UXQ 架构质量与验收评价规范
@@ -188,17 +189,17 @@ Metric Weight 和 Dimension Weight 属于不同层次：
 
 ### 3.1 核心对象
 
-| 对象 | 职责 |
-|---|---|
-| MetricResult | 指标测量结果 |
-| MetricScoringDefinition | 指标评分转换规则 |
-| MetricScore | 单个指标的标准化评分 |
-| DimensionScoringConfig | 单个维度的评分配置 |
-| DimensionScore | 维度聚合评分 |
-| ScoringPolicy | 整体评分策略 |
-| ScoringExecution | 单次评分计算记录 |
-| OverallScore | 总体评分 |
-| ScoringIssue | 评分异常和阻断信息 |
+| 对象                    | 职责                 |
+| ----------------------- | -------------------- |
+| MetricResult            | 指标测量结果         |
+| MetricScoringDefinition | 指标评分转换规则     |
+| MetricScore             | 单个指标的标准化评分 |
+| DimensionScoringConfig  | 单个维度的评分配置   |
+| DimensionScore          | 维度聚合评分         |
+| ScoringPolicy           | 整体评分策略         |
+| ScoringExecution        | 单次评分计算记录     |
+| OverallScore            | 总体评分             |
+| ScoringIssue            | 评分异常和阻断信息   |
 
 ### 3.2 评分流程
 
@@ -283,13 +284,13 @@ S \in [0,100]
 
 所有正式 Metric Score、Dimension Score 和 Overall Score 必须使用这一尺度。
 
-| 分值 | 含义 |
-|---:|---|
-| 0 | 最低评价水平 |
-| 25 | 较低评价水平 |
-| 50 | 中间评价水平 |
-| 75 | 较高评价水平 |
-| 100 | 最高评价水平 |
+| 分值 | 含义         |
+| ---: | ------------ |
+|    0 | 最低评价水平 |
+|   25 | 较低评价水平 |
+|   50 | 中间评价水平 |
+|   75 | 较高评价水平 |
+|  100 | 最高评价水平 |
 
 上述分值仅表示标准化评分的位置，不直接代表用户满意度或行业优秀程度。
 
@@ -317,13 +318,13 @@ Measurement Result 可以使用不同的数据类型：
 
 每个可评分 Metric 必须声明评分方向。
 
-| 方向 | 标识 | 说明 |
-|---|---|---|
-| 越高越好 | HIGHER_IS_BETTER | 数值越大，评分越高 |
-| 越低越好 | LOWER_IS_BETTER | 数值越小，评分越高 |
-| 目标区间 | TARGET_RANGE | 处于指定区间时评分最高 |
-| 分级评价 | RUBRIC_BASED | 根据分级标准转换 |
-| 规则映射 | MAPPED | 根据确定性映射规则转换 |
+| 方向     | 标识             | 说明                   |
+| -------- | ---------------- | ---------------------- |
+| 越高越好 | HIGHER_IS_BETTER | 数值越大，评分越高     |
+| 越低越好 | LOWER_IS_BETTER  | 数值越小，评分越高     |
+| 目标区间 | TARGET_RANGE     | 处于指定区间时评分最高 |
+| 分级评价 | RUBRIC_BASED     | 根据分级标准转换       |
+| 规则映射 | MAPPED           | 根据确定性映射规则转换 |
 
 缺少明确评分方向和转换规则的 Metric 不得参与正式评分。
 
@@ -348,12 +349,7 @@ interface MetricScoringDefinition {
   scoringDefinitionId: string;
   scoringDefinitionVersion: string;
 
-  direction:
-    | "HIGHER_IS_BETTER"
-    | "LOWER_IS_BETTER"
-    | "TARGET_RANGE"
-    | "RUBRIC_BASED"
-    | "MAPPED";
+  direction: 'HIGHER_IS_BETTER' | 'LOWER_IS_BETTER' | 'TARGET_RANGE' | 'RUBRIC_BASED' | 'MAPPED';
 
   scoringMethod: string;
 
@@ -437,13 +433,13 @@ S=\operatorname{clamp}
 
 例如：
 
-| 等级 | 分值 |
-|---|---:|
-| Excellent | 100 |
-| Good | 80 |
-| Acceptable | 60 |
-| Weak | 40 |
-| Poor | 20 |
+| 等级       | 分值 |
+| ---------- | ---: |
+| Excellent  |  100 |
+| Good       |   80 |
+| Acceptable |   60 |
+| Weak       |   40 |
+| Poor       |   20 |
 
 实际等级和分值必须由正式 Metric Scoring Definition 定义。
 
@@ -580,11 +576,11 @@ D_d=
 
 例如：
 
-| Metric | 权重 | Score | 状态 |
-|---|---:|---:|---|
-| M01 | 40 | 80 | VALID |
-| M02 | 30 | 90 | VALID |
-| M03 | 30 | — | NOT_MEASURED |
+| Metric | 权重 | Score | 状态         |
+| ------ | ---: | ----: | ------------ |
+| M01    |   40 |    80 | VALID        |
+| M02    |   30 |    90 | VALID        |
+| M03    |   30 |     — | NOT_MEASURED |
 
 则：
 
@@ -663,12 +659,12 @@ C_d=
 
 ### 8.5 维度覆盖率示例
 
-| Metric | 权重 | 状态 | 是否计入分母 | 是否计入分子 |
-|---|---:|---|---|---|
-| M01 | 40 | VALID | 是 | 是 |
-| M02 | 30 | VALID | 是 | 是 |
-| M03 | 20 | NOT_MEASURED | 是 | 否 |
-| M04 | 10 | NOT_APPLICABLE | 否 | 否 |
+| Metric | 权重 | 状态           | 是否计入分母 | 是否计入分子 |
+| ------ | ---: | -------------- | ------------ | ------------ |
+| M01    |   40 | VALID          | 是           | 是           |
+| M02    |   30 | VALID          | 是           | 是           |
+| M03    |   20 | NOT_MEASURED   | 是           | 否           |
+| M04    |   10 | NOT_APPLICABLE | 否           | 否           |
 
 则：
 
@@ -780,12 +776,12 @@ C_G=
 ### 10.3 示例
 
 | 维度 | 权重 | 覆盖率 | 加权覆盖贡献 |
-|---|---:|---:|---:|
-| D01 | 30% | 100% | 30% |
-| D02 | 25% | 80% | 20% |
-| D03 | 20% | 90% | 18% |
-| D04 | 15% | 60% | 9% |
-| D05 | 10% | 100% | 10% |
+| ---- | ---: | -----: | -----------: |
+| D01  |  30% |   100% |          30% |
+| D02  |  25% |    80% |          20% |
+| D03  |  20% |    90% |          18% |
+| D04  |  15% |    60% |           9% |
+| D05  |  10% |   100% |          10% |
 
 则：
 
@@ -819,9 +815,9 @@ GlobalCoveragePass=(C_G\geq T_G)
 
 两种阈值具有独立作用范围：
 
-| 配置 | 作用范围 | 判定对象 |
-|---|---|---|
-| Policy.minimumCoverage | 全局 | Global Coverage |
+| 配置                      | 作用范围 | 判定对象           |
+| ------------------------- | -------- | ------------------ |
+| Policy.minimumCoverage    | 全局     | Global Coverage    |
 | Dimension.minimumCoverage | 单个维度 | Dimension Coverage |
 
 必须分别计算和校验。
@@ -1064,12 +1060,7 @@ interface ScoringExecution {
   startedAt: string;
   completedAt?: string;
 
-  status:
-    | "RUNNING"
-    | "COMPLETED"
-    | "PARTIAL"
-    | "BLOCKED"
-    | "FAILED";
+  status: 'RUNNING' | 'COMPLETED' | 'PARTIAL' | 'BLOCKED' | 'FAILED';
 }
 ```
 
@@ -1122,12 +1113,12 @@ interface ScoringExecution {
 
 统一采用：
 
-| 状态 | 说明 |
-|---|---|
-| COMPLETE | 完整评分 |
-| PARTIAL | 满足阈值的部分评分 |
-| BLOCKED | 评分被覆盖率或必要条件阻断 |
-| FAILED | 评分计算发生执行错误 |
+| 状态           | 说明                         |
+| -------------- | ---------------------------- |
+| COMPLETE       | 完整评分                     |
+| PARTIAL        | 满足阈值的部分评分           |
+| BLOCKED        | 评分被覆盖率或必要条件阻断   |
+| FAILED         | 评分计算发生执行错误         |
 | NOT_ASSESSABLE | 当前评价范围无法形成有效评分 |
 
 COMPLETE 表示适用范围内的全部计划指标均获得有效评分。
@@ -1475,13 +1466,13 @@ DimensionContribution_d=
 重点测试：
 
 | 全局阈值 | D01 阈值 | 全局覆盖率 | D01 覆盖率 | 预期结果 |
-|---:|---:|---:|---:|---|
-| 80% | 80% | 90% | 90% | 通过 |
-| 80% | 90% | 90% | 85% | D01 阻断 |
-| 90% | 80% | 85% | 95% | 全局阻断 |
-| 85% | 80% | 85% | 80% | 通过 |
-| 85% | 80% | 84% | 95% | 全局阻断 |
-| 80% | 90% | 95% | 90% | 通过 |
+| -------: | -------: | ---------: | ---------: | -------- |
+|      80% |      80% |        90% |        90% | 通过     |
+|      80% |      90% |        90% |        85% | D01 阻断 |
+|      90% |      80% |        85% |        95% | 全局阻断 |
+|      85% |      80% |        85% |        80% | 通过     |
+|      85% |      80% |        84% |        95% | 全局阻断 |
+|      80% |      90% |        95% |        90% | 通过     |
 
 这些用例用于确保不同作用范围的覆盖率约束不会互相替代。
 

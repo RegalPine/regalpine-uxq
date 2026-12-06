@@ -133,7 +133,8 @@ export function buildCapabilityCatalog(version: string): CapabilityCatalog {
     conditions: {
       supported: SUPPORTED_CONDITIONS,
       unsupported: [...UNSUPPORTED_CONDITIONS],
-      description: '任务条件核验类型，用于 tasks[].businessConditions/feedbackConditions[].kind 字段',
+      description:
+        '任务条件核验类型，用于 tasks[].businessConditions/feedbackConditions[].kind 字段',
     },
     aggregations: {
       supported: SUPPORTED_AGGREGATIONS,

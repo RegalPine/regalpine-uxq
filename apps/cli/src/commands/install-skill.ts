@@ -64,7 +64,11 @@ export async function runInstall(ctx: CommandContext): Promise<CommandResult> {
     }
 
     if (existsSync(dest)) {
-      try { rmSync(dest, { recursive: true, force: true }); } catch { /* 忽略清理失败 */ }
+      try {
+        rmSync(dest, { recursive: true, force: true });
+      } catch {
+        /* 忽略清理失败 */
+      }
     }
 
     try {
@@ -135,7 +139,9 @@ export async function runUninstall(ctx: CommandContext): Promise<CommandResult> 
   try {
     const stats = lstatSync(dest);
     wasSymlink = stats.isSymbolicLink();
-  } catch { /* 忽略 */ }
+  } catch {
+    /* 忽略 */
+  }
 
   try {
     rmSync(dest, { recursive: true, force: true });

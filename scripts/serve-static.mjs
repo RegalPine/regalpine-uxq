@@ -54,7 +54,9 @@ function parseArgs() {
     else if (args[i] === '--port' && i + 1 < args.length) opts.port = parseInt(args[++i], 10);
     else if (args[i] === '--api-target' && i + 1 < args.length) opts.apiTarget = args[++i];
     else if (args[i] === '--help' || args[i] === '-h') {
-      console.log('用法：node serve-static.mjs --dir <static-dir> --port <port> [--api-target <backend-url>]');
+      console.log(
+        '用法：node serve-static.mjs --dir <static-dir> --port <port> [--api-target <backend-url>]',
+      );
       process.exit(0);
     }
   }
@@ -65,7 +67,9 @@ async function tryReadFile(filePath) {
   try {
     const stats = await stat(filePath);
     if (stats.isFile()) return await readFile(filePath);
-  } catch { /* ignore */ }
+  } catch {
+    /* ignore */
+  }
   return null;
 }
 

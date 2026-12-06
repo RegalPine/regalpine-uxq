@@ -1,4 +1,4 @@
-import { invariant, newId, parseTimestamp } from '@uxq/core';
+import { invariant, newId, parseTimestamp, sha256 } from '@uxq/core';
 import type {
   Evidence,
   EvidenceSource,
@@ -8,6 +8,8 @@ import type {
   IdList,
 } from '@uxq/contracts';
 import { isRelativeArtifactPath } from '@uxq/contracts';
+
+export * from './provenance.js';
 
 /** 创建证据记录；校验来源类别、生命周期和隐私边界。 */
 export function createEvidence(params: {
@@ -192,4 +194,60 @@ export function checkSharingCompliance(evidence: Evidence, at: string): SharingC
   }
 
   return { compliant: issues.length === 0, issues };
+}
+
+// ─── UXQ-IMP-02-03 §2.3-D: 证据完整性验证（哈希/字节数，篡改可检测）─────────
+
+/** 计算工件完整性引用（内容哈希 + 字节数），用于证据防篡改基线。 */
+export function computeArtifactIntegrity(
+  path: string,
+  bytes: Uint8Array | string,
+  mediaType: string,
+): ArtifactReference {
+  invariant(isRelativeArtifactPath(path), 'ARTIFACT_PATH', '工件路径必须为相对路径');
+  const data = typeof bytes === 'string' ? new TextEncoder().encode(bytes) : bytes;
+  return { path, digest: sha256(data), bytes: data.byteLength, mediaType };
+}
+
+/** 证据完整性校验结果，包含期望与实际摘要/字节数以便定位篡改。 */
+export interface IntegrityResult {
+  valid: boolean;
+  expectedDigest?: string;
+  actualDigest?: string;
+  expectedBytes?: number;
+  actualBytes?: number;
+  issues: string[];
+}
+
+/**
+ * 校验证据工件完整性：重新计算内容哈希并与记录的摘要、字节数比对，任何不一致均判定为篡改。
+ * 仅对携带 artifact 引用的证据执行字节级校验。
+ */
+export function verifyEvidenceIntegrity(
+  evidence: Evidence,
+  actualBytes: Uint8Array | string,
+): IntegrityResult {
+  const data =
+    typeof actualBytes === 'string' ? new TextEncoder().encode(actualBytes) : actualBytes;
+  const actualDigest = sha256(data);
+  const actualByteLength = data.byteLength;
+  if (!evidence.artifact) {
+    return { valid: false, issues: ['证据缺少工件引用，无法执行字节级完整性校验'] };
+  }
+  const { digest: expectedDigest, bytes: expectedBytes } = evidence.artifact;
+  const issues: string[] = [];
+  if (actualDigest !== expectedDigest) {
+    issues.push(`内容摘要不匹配：记录 ${expectedDigest}，实际 ${actualDigest}`);
+  }
+  if (actualByteLength !== expectedBytes) {
+    issues.push(`字节数不匹配：记录 ${expectedBytes}，实际 ${actualByteLength}`);
+  }
+  return {
+    valid: issues.length === 0,
+    expectedDigest,
+    actualDigest,
+    expectedBytes,
+    actualBytes: actualByteLength,
+    issues,
+  };
 }

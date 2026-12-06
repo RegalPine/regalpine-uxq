@@ -408,16 +408,16 @@ Evaluation Throughput 用于衡量单位时间内系统能够完成多少有效�
 
 ### 4.3 核心指标
 
-| 指标 | 含义 |
-|---|---|
-| Submission Rate | 任务提交速率 |
-| Start Rate | 任务启动速率 |
-| Completion Rate | 任务完成速率 |
-| Success Rate | 成功任务比例 |
-| Effective Throughput | 有效结果完成速率 |
-| Queue Wait Time | 任务排队时间 |
-| Execution Duration | 实际执行时间 |
-| End-to-End Duration | 从提交到完成的总时间 |
+| 指标                 | 含义                 |
+| -------------------- | -------------------- |
+| Submission Rate      | 任务提交速率         |
+| Start Rate           | 任务启动速率         |
+| Completion Rate      | 任务完成速率         |
+| Success Rate         | 成功任务比例         |
+| Effective Throughput | 有效结果完成速率     |
+| Queue Wait Time      | 任务排队时间         |
+| Execution Duration   | 实际执行时间         |
+| End-to-End Duration  | 从提交到完成的总时间 |
 
 ### 4.4 End-to-End Duration
 
@@ -655,14 +655,14 @@ Task Scheduler 负责任务接收、排序、分配、执行和恢复。
 
 可以按工作类型建立独立队列：
 
-| Queue | 任务类型 |
-|---|---|
-| EVALUATION_QUEUE | 完整评价任务 |
-| BROWSER_QUEUE | 浏览器执行 |
-| MEASUREMENT_QUEUE | 测量任务 |
-| EVIDENCE_QUEUE | 证据处理 |
-| AI_QUEUE | AI 分析 |
-| REPORT_QUEUE | 报告生成 |
+| Queue             | 任务类型       |
+| ----------------- | -------------- |
+| EVALUATION_QUEUE  | 完整评价任务   |
+| BROWSER_QUEUE     | 浏览器执行     |
+| MEASUREMENT_QUEUE | 测量任务       |
+| EVIDENCE_QUEUE    | 证据处理       |
+| AI_QUEUE          | AI 分析        |
+| REPORT_QUEUE      | 报告生成       |
 | MAINTENANCE_QUEUE | 数据整理和维护 |
 
 是否使用独立物理队列，应根据部署规模决定。
@@ -2018,12 +2018,10 @@ Dashboard 查询和任务调度不能因批量 Browser Evaluation 而完全失�
 \[
 T_{evaluation}
 =
-T_{browser}
-+
-T_{measurement}
-+
-T_{analysis}
-+
+
+T_{browser} +
+T_{measurement} +
+T_{analysis} +
 T_{finalization}
 \]
 
@@ -2068,6 +2066,7 @@ L=\lambda W
 \[
 S_{daily}
 =
+
 N_{evaluation}
 \times A_{per\ evaluation}
 \]
@@ -3085,17 +3084,17 @@ CI 必须保存性能结果和比较报告，以支持长期趋势分析。
 
 建议保持：
 
-| Package / Module | 性能相关职责 |
-|---|---|
-| `@uxq/core` | 轻量基础类型，不承担调度 |
-| `@uxq/measurement` | 测量协议和结果边界 |
-| `@uxq/browser` | 浏览器生命周期与资源控制 |
-| `@uxq/evidence` | Evidence 生命周期和存储抽象 |
-| `@uxq/execution` | Evaluation 编排和并发调度 |
-| `@uxq/diagnostic` | 诊断领域逻辑 |
-| AI Runtime | 模型请求调度和 Token Budget |
-| `@uxq/reporting` | 报告数据和渲染 |
-| Dashboard Query Services | 查询优化和 Read Model |
+| Package / Module         | 性能相关职责                |
+| ------------------------ | --------------------------- |
+| `@uxq/core`              | 轻量基础类型，不承担调度    |
+| `@uxq/measurement`       | 测量协议和结果边界          |
+| `@uxq/browser`           | 浏览器生命周期与资源控制    |
+| `@uxq/evidence`          | Evidence 生命周期和存储抽象 |
+| `@uxq/execution`         | Evaluation 编排和并发调度   |
+| `@uxq/diagnostic`        | 诊断领域逻辑                |
+| AI Runtime               | 模型请求调度和 Token Budget |
+| `@uxq/reporting`         | 报告数据和渲染              |
+| Dashboard Query Services | 查询优化和 Read Model       |
 
 ### 32.3 Scheduler 边界
 
@@ -3282,43 +3281,43 @@ AI 和第三方扩展不会无约束地占用核心执行资源。
 
 ## 35. 最终验收标准
 
-| 编号 | 验收项 | 验收要求 |
-|---|---|---|
-| PERF-01 | Performance Architecture | 性能组件边界明确 |
-| PERF-02 | Stage Timing | Evaluation 各阶段耗时可观测 |
-| PERF-03 | Throughput | 有效吞吐量定义明确 |
-| PERF-04 | Concurrent Evaluation | 并发评价受到治理 |
-| PERF-05 | Task Scheduling | 任务排队和调度状态完整 |
-| PERF-06 | Backpressure | 下游压力可以向上游传播 |
-| PERF-07 | Cancellation | 取消信号能够传递 |
-| PERF-08 | Timeout | 各阶段具有明确超时 |
-| PERF-09 | Retry Budget | 重试具有上限和幂等保障 |
-| PERF-10 | Browser Pool | 浏览器生命周期受控 |
-| PERF-11 | Browser Isolation | Context 与 Evaluation 数据隔离 |
-| PERF-12 | Browser Recycling | 长期运行支持浏览器回收 |
-| PERF-13 | CPU Management | CPU 密集型任务不会无约束阻塞 Event Loop |
-| PERF-14 | Memory Management | 大型数据处理和内存释放可验证 |
-| PERF-15 | Resource Isolation | 单个任务或 Provider 故障不会无条件影响全局 |
-| PERF-16 | Network and I/O | 网络和 I/O 资源具有监控及限制 |
-| PERF-17 | Evidence Storage | Artifact 容量、大小和保留策略明确 |
-| PERF-18 | Database Capacity | 数据库容量和查询性能可监测 |
-| PERF-19 | Dashboard Performance | 高频查询具有明确性能目标 |
-| PERF-20 | AI Capacity | 模型请求和 Token 使用具有预算 |
-| PERF-21 | Extension Capacity | Provider 资源使用受到约束 |
-| PERF-22 | Observability | Metrics、Logs、Traces 能够关联 |
-| PERF-23 | Performance SLO | 目标按工作负载分级定义 |
-| PERF-24 | Capacity Planning | 能够估算计算与存储需求 |
-| PERF-25 | Load Testing | 稳态负载通过验证 |
-| PERF-26 | Stress Testing | 超限时具有受控失败能力 |
-| PERF-27 | Spike Testing | 突发负载后可以恢复 |
-| PERF-28 | Endurance Testing | 长期运行无不可接受的累积性资源增长 |
-| PERF-29 | Performance Regression | 性能变化能够检测和比较 |
-| PERF-30 | Scalability Validation | 多 Worker 和规模化场景得到验证 |
-| PERF-31 | Mixed Workload | 混合工作负载下关键服务仍可用 |
-| PERF-32 | Resource Budget | 各层资源预算明确 |
-| PERF-33 | Data Integrity | 性能优化不破坏评价和证据数据 |
-| PERF-34 | Golden Workload | 性能基准数据集具有版本管理 |
-| PERF-35 | CI/CD Gate | 关键性能回归具备自动化门禁 |
+| 编号    | 验收项                   | 验收要求                                   |
+| ------- | ------------------------ | ------------------------------------------ |
+| PERF-01 | Performance Architecture | 性能组件边界明确                           |
+| PERF-02 | Stage Timing             | Evaluation 各阶段耗时可观测                |
+| PERF-03 | Throughput               | 有效吞吐量定义明确                         |
+| PERF-04 | Concurrent Evaluation    | 并发评价受到治理                           |
+| PERF-05 | Task Scheduling          | 任务排队和调度状态完整                     |
+| PERF-06 | Backpressure             | 下游压力可以向上游传播                     |
+| PERF-07 | Cancellation             | 取消信号能够传递                           |
+| PERF-08 | Timeout                  | 各阶段具有明确超时                         |
+| PERF-09 | Retry Budget             | 重试具有上限和幂等保障                     |
+| PERF-10 | Browser Pool             | 浏览器生命周期受控                         |
+| PERF-11 | Browser Isolation        | Context 与 Evaluation 数据隔离             |
+| PERF-12 | Browser Recycling        | 长期运行支持浏览器回收                     |
+| PERF-13 | CPU Management           | CPU 密集型任务不会无约束阻塞 Event Loop    |
+| PERF-14 | Memory Management        | 大型数据处理和内存释放可验证               |
+| PERF-15 | Resource Isolation       | 单个任务或 Provider 故障不会无条件影响全局 |
+| PERF-16 | Network and I/O          | 网络和 I/O 资源具有监控及限制              |
+| PERF-17 | Evidence Storage         | Artifact 容量、大小和保留策略明确          |
+| PERF-18 | Database Capacity        | 数据库容量和查询性能可监测                 |
+| PERF-19 | Dashboard Performance    | 高频查询具有明确性能目标                   |
+| PERF-20 | AI Capacity              | 模型请求和 Token 使用具有预算              |
+| PERF-21 | Extension Capacity       | Provider 资源使用受到约束                  |
+| PERF-22 | Observability            | Metrics、Logs、Traces 能够关联             |
+| PERF-23 | Performance SLO          | 目标按工作负载分级定义                     |
+| PERF-24 | Capacity Planning        | 能够估算计算与存储需求                     |
+| PERF-25 | Load Testing             | 稳态负载通过验证                           |
+| PERF-26 | Stress Testing           | 超限时具有受控失败能力                     |
+| PERF-27 | Spike Testing            | 突发负载后可以恢复                         |
+| PERF-28 | Endurance Testing        | 长期运行无不可接受的累积性资源增长         |
+| PERF-29 | Performance Regression   | 性能变化能够检测和比较                     |
+| PERF-30 | Scalability Validation   | 多 Worker 和规模化场景得到验证             |
+| PERF-31 | Mixed Workload           | 混合工作负载下关键服务仍可用               |
+| PERF-32 | Resource Budget          | 各层资源预算明确                           |
+| PERF-33 | Data Integrity           | 性能优化不破坏评价和证据数据               |
+| PERF-34 | Golden Workload          | 性能基准数据集具有版本管理                 |
+| PERF-35 | CI/CD Gate               | 关键性能回归具备自动化门禁                 |
 
 上述验收项必须通过实际压力测试、持续运行测试、资源监控和测试报告证明。
 

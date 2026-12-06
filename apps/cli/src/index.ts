@@ -39,11 +39,28 @@ import * as authCleanCmd from './commands/auth-clean.js';
 
 /** 支持的命令列表。 */
 const SUPPORTED_COMMANDS = new Set([
-  'version', 'doctor', 'capabilities', 'init', 'validate', 'plan',
-  'evaluate', 'list', 'inspect', 'cancel', 'report', 'baseline',
-  'compare', 'finding', 'settle', 'quality-gate', 'verify',
-  'conformance', 'install-skill', 'uninstall-skill',
-  'auth-save', 'auth-clean',
+  'version',
+  'doctor',
+  'capabilities',
+  'init',
+  'validate',
+  'plan',
+  'evaluate',
+  'list',
+  'inspect',
+  'cancel',
+  'report',
+  'baseline',
+  'compare',
+  'finding',
+  'settle',
+  'quality-gate',
+  'verify',
+  'conformance',
+  'install-skill',
+  'uninstall-skill',
+  'auth-save',
+  'auth-clean',
 ]);
 
 /** 命令路由表。 */
@@ -152,7 +169,8 @@ export async function runCli(argv: string[]): Promise<number> {
 }
 
 /** Node 进程入口。 */
-const isMain = process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href;
+const isMain =
+  process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 if (isMain) {
   runCli(process.argv).then((code) => {

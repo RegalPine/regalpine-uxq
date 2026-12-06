@@ -17,6 +17,7 @@ uxq auth-save --url https://example.com/login --file .uxq/auth.json
 ```
 
 流程：
+
 1. 打开有头浏览器（非无头模式）
 2. 导航到指定 URL
 3. 等待用户手动完成登录
@@ -25,6 +26,7 @@ uxq auth-save --url https://example.com/login --file .uxq/auth.json
 6. 设置文件权限为 `0o600`
 
 输出示例：
+
 ```json
 {
   "status": "COMPLETED",
@@ -46,6 +48,7 @@ uxq evaluate evaluation.yaml --root .uxq --auth-state .uxq/auth.json --json
 `--auth-state` 优先级高于配置文件中的 `authStatePath`。
 
 也可在配置文件中指定：
+
 ```json
 {
   "profile": {
@@ -61,6 +64,7 @@ uxq auth-clean --file .uxq/auth.json
 ```
 
 输出示例：
+
 ```json
 {
   "status": "COMPLETED",
@@ -82,17 +86,17 @@ uxq auth-clean --file .uxq/auth.json
 
 ## 故障排查
 
-| 错误 | 原因 | 解决 |
-|---|---|---|
-| `认证状态文件不存在` | 路径错误或未保存 | 先运行 `auth-save` |
+| 错误                                                 | 原因                      | 解决                    |
+| ---------------------------------------------------- | ------------------------- | ----------------------- |
+| `认证状态文件不存在`                                 | 路径错误或未保存          | 先运行 `auth-save`      |
 | `认证状态文件格式错误：缺少 cookies 或 origins 数组` | 文件不是有效 storageState | 用 `auth-save` 重新生成 |
-| `认证状态文件不是有效的 JSON` | 文件损坏或格式错误 | 检查文件内容或重新生成 |
+| `认证状态文件不是有效的 JSON`                        | 文件损坏或格式错误        | 检查文件内容或重新生成  |
 
 ## 与 FILL_SECRET 的区别
 
-| 方式 | 适用场景 | 原理 |
-|---|---|---|
-| `--auth-state` | 需要预存登录态 | 加载 cookies/localStorage |
-| `FILL_SECRET` | 需要在页面中输入密码 | 动作执行时填充，不持久化 |
+| 方式           | 适用场景             | 原理                      |
+| -------------- | -------------------- | ------------------------- |
+| `--auth-state` | 需要预存登录态       | 加载 cookies/localStorage |
+| `FILL_SECRET`  | 需要在页面中输入密码 | 动作执行时填充，不持久化  |
 
 两者可组合使用：用 `--auth-state` 跳过登录步骤，用 `FILL_SECRET` 处理页面中的敏感输入。

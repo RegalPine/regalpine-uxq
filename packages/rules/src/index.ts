@@ -42,7 +42,8 @@ export function evaluateExpression(
   if (metric.status !== 'MEASURED') return 'INDETERMINATE';
   if (expression.op === 'EQ') return metric.value === expression.expected ? 'PASS' : 'FAIL';
   if (expression.op === 'NE') return metric.value !== expression.expected ? 'PASS' : 'FAIL';
-  if (expression.op === 'IN') return expression.expected.some((value) => value === metric.value) ? 'PASS' : 'FAIL';
+  if (expression.op === 'IN')
+    return expression.expected.some((value) => value === metric.value) ? 'PASS' : 'FAIL';
   const value = numericValue(metric);
   if (value === undefined) return 'INDETERMINATE';
   switch (expression.op) {
@@ -98,7 +99,9 @@ export function evaluateRule(
   now: string,
 ): RuleResult {
   const outcome = evaluateExpression(rule.expression, metrics);
-  const inputs = [...ruleMetricIds(rule.expression)].flatMap((id) => metrics.has(id) ? [metrics.get(id)!] : []);
+  const inputs = [...ruleMetricIds(rule.expression)].flatMap((id) =>
+    metrics.has(id) ? [metrics.get(id)!] : [],
+  );
   const inputMetricResultIds = inputs.map((metric) => metric.id);
   return {
     id: newId('rule'),

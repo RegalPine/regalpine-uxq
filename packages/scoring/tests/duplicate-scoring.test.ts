@@ -17,7 +17,11 @@ function makeBinding(metricId: string, overrides?: Partial<ScoreBinding>): Score
   } as ScoreBinding;
 }
 
-function makeMetricResult(metricId: string, dimensionId: string, observationIds: string[] = []): MetricResult {
+function makeMetricResult(
+  metricId: string,
+  dimensionId: string,
+  observationIds: string[] = [],
+): MetricResult {
   return {
     id: `mr-${metricId}`,
     schemaVersion: '1.0.0',
@@ -38,7 +42,12 @@ function makeMetricResult(metricId: string, dimensionId: string, observationIds:
   } as unknown as MetricResult;
 }
 
-function makeDimension(id: string, dimensionId: string, scoreResultIds: string[], excludedMetricIds: string[] = []): DimensionResult {
+function makeDimension(
+  id: string,
+  dimensionId: string,
+  scoreResultIds: string[],
+  excludedMetricIds: string[] = [],
+): DimensionResult {
   return {
     id,
     schemaVersion: '1.0.0',
@@ -57,11 +66,19 @@ function makeDimension(id: string, dimensionId: string, scoreResultIds: string[]
 
 function makePolicy(bindings: ScoreBinding[], dimensions: string[]): ScoringPolicy {
   return {
-    id: 'p1', schemaVersion: '1.0.0', createdAt: '2026-01-01T00:00:00Z',
-    version: '1.0.0', status: 'ACTIVE', bindings,
+    id: 'p1',
+    schemaVersion: '1.0.0',
+    createdAt: '2026-01-01T00:00:00Z',
+    version: '1.0.0',
+    status: 'ACTIVE',
+    bindings,
     dimensions: dimensions.map((d) => ({ dimensionId: d, weight: 1, minimumCoverage: 0 })),
-    missingPolicy: 'EXCLUDE_WITH_DISCLOSURE', minimumCoverage: 0,
-    allowPartial: true, criticalRuleIds: [], riskSeverities: [], rationale: 'test',
+    missingPolicy: 'EXCLUDE_WITH_DISCLOSURE',
+    minimumCoverage: 0,
+    allowPartial: true,
+    criticalRuleIds: [],
+    riskSeverities: [],
+    rationale: 'test',
   } as unknown as ScoringPolicy;
 }
 
@@ -93,7 +110,10 @@ describe('checkDuplicateScoring', () => {
     });
     it('同 countingGroup 豁免', () => {
       const policy = makePolicy(
-        [makeBinding('m1', { countingGroup: 'g1' } as never), makeBinding('m2', { countingGroup: 'g1' } as never)],
+        [
+          makeBinding('m1', { countingGroup: 'g1' } as never),
+          makeBinding('m2', { countingGroup: 'g1' } as never),
+        ],
         ['D01'],
       );
       const metrics = [

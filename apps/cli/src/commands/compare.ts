@@ -51,10 +51,15 @@ export async function run(ctx: CommandContext): Promise<CommandResult> {
 
   if (comparison.comparability === 'NOT_COMPARABLE') {
     comparison.scoreDelta = null;
-    comparison.metricDeltas = comparison.metricDeltas.map((m) => ({ ...m, delta: null, deltaPercent: null }));
+    comparison.metricDeltas = comparison.metricDeltas.map((m) => ({
+      ...m,
+      delta: null,
+      deltaPercent: null,
+    }));
   }
 
-  const code = comparison.comparability === 'NOT_COMPARABLE' ? EXIT_CODES.CONTRACT_ERROR : EXIT_CODES.SUCCESS;
+  const code =
+    comparison.comparability === 'NOT_COMPARABLE' ? EXIT_CODES.CONTRACT_ERROR : EXIT_CODES.SUCCESS;
 
   return {
     code,

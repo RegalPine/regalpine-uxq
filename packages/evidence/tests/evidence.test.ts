@@ -5,6 +5,8 @@ import {
   redactJsonValue,
   redactEvidence,
   checkSharingCompliance,
+  computeArtifactIntegrity,
+  verifyEvidenceIntegrity,
 } from '@uxq/evidence';
 
 const NOW = '2026-01-15T10:00:00Z';
@@ -253,5 +255,54 @@ describe('checkSharingCompliance', () => {
     const result = checkSharingCompliance(evMulti, NOW);
     expect(result.compliant).toBe(false);
     expect(result.issues.length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+// ─── UXQ-IMP-02-03 §2.3-D: 证据完整性验证 ──────────────────
+
+describe('证据完整性验证', () => {
+  it('computeArtifactIntegrity 生成内容哈希与字节数', () => {
+    const ref = computeArtifactIntegrity('artifacts/page.png', 'hello', 'image/png');
+    expect(ref.path).toBe('artifacts/page.png');
+    expect(ref.bytes).toBe(5);
+    expect(ref.digest).toHaveLength(64);
+    // sha256('hello')
+    expect(ref.digest).toBe('2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824');
+  });
+
+  it('拒绝绝对工件路径', () => {
+    expect(() => computeArtifactIntegrity('/etc/passwd', 'x', 'text/plain')).toThrow();
+  });
+
+  it('内容与记录一致时完整性校验通过', () => {
+    const payload = '<html>ok</html>';
+    const ref = computeArtifactIntegrity('artifacts/dom.html', payload, 'text/html');
+    const ev = evidence({ artifact: ref });
+    const result = verifyEvidenceIntegrity(ev, payload);
+    expect(result.valid).toBe(true);
+    expect(result.issues).toHaveLength(0);
+  });
+
+  it('内容被篡改（字节相同但内容不同）时检测摘要不匹配', () => {
+    const ref = computeArtifactIntegrity('artifacts/dom.html', 'aaaa', 'text/html');
+    const ev = evidence({ artifact: ref });
+    const result = verifyEvidenceIntegrity(ev, 'bbbb');
+    expect(result.valid).toBe(false);
+    expect(result.issues.join(' ')).toContain('摘要不匹配');
+  });
+
+  it('字节数变化时检测长度不匹配', () => {
+    const ref = computeArtifactIntegrity('artifacts/dom.html', 'short', 'text/html');
+    const ev = evidence({ artifact: ref });
+    const result = verifyEvidenceIntegrity(ev, 'much longer content');
+    expect(result.valid).toBe(false);
+    expect(result.issues.join(' ')).toContain('字节数不匹配');
+  });
+
+  it('无工件引用的证据无法执行字节级校验', () => {
+    const ev = evidence();
+    const result = verifyEvidenceIntegrity(ev, 'whatever');
+    expect(result.valid).toBe(false);
+    expect(result.issues[0]).toContain('缺少工件引用');
   });
 });

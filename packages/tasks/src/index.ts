@@ -47,8 +47,16 @@ export class BrowserTaskRunner implements TaskRunner {
       const durationMs = Date.parse(endedAt) - Date.parse(startedAt);
 
       if (!session.checkCondition) throw new Error('浏览器适配器不支持任务条件核验');
-      const businessSuccess = (await Promise.all(task.businessConditions.map((condition) => session.checkCondition!(condition)))).every(Boolean);
-      const feedbackSuccess = (await Promise.all(task.feedbackConditions.map((condition) => session.checkCondition!(condition)))).every(Boolean);
+      const businessSuccess = (
+        await Promise.all(
+          task.businessConditions.map((condition) => session.checkCondition!(condition)),
+        )
+      ).every(Boolean);
+      const feedbackSuccess = (
+        await Promise.all(
+          task.feedbackConditions.map((condition) => session.checkCondition!(condition)),
+        )
+      ).every(Boolean);
       session.assertHealthy?.();
       const outcome: 'SUCCESS' | 'PARTIAL_SUCCESS' | 'FAILURE' | 'ABORTED' | 'TIMEOUT' | 'INVALID' =
         businessSuccess && feedbackSuccess ? 'SUCCESS' : 'FAILURE';

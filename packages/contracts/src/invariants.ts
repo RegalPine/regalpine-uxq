@@ -190,7 +190,10 @@ function assertBinding(binding: ScoreBinding): void {
     );
   if (binding.normalization === 'FIXED_THRESHOLD')
     invariant(
-      binding.thresholds && binding.scores && binding.thresholds.length === binding.scores.length && binding.thresholds.length >= 2,
+      binding.thresholds &&
+        binding.scores &&
+        binding.thresholds.length === binding.scores.length &&
+        binding.thresholds.length >= 2,
       'SCORE_THRESHOLD',
       '固定阈值需要等长的 thresholds 和 scores 数组（至少 2 个）',
     );
@@ -208,7 +211,9 @@ function assertBinding(binding: ScoreBinding): void {
     );
   if (binding.normalization === 'STATISTICAL')
     invariant(
-      binding.statisticalMean !== undefined && binding.statisticalStdDev !== undefined && binding.statisticalStdDev > 0,
+      binding.statisticalMean !== undefined &&
+        binding.statisticalStdDev !== undefined &&
+        binding.statisticalStdDev > 0,
       'SCORE_STATISTICAL',
       '统计标准化需要声明 mean 和正数 stdDev',
     );
@@ -377,11 +382,7 @@ export function assertDefinition(definition: EvaluationDefinition): void {
       'MISSING_DIMENSION_WEIGHT',
       '评分指标必须有显式维度权重',
     );
-    invariant(
-      metric.direction !== 'DESCRIPTIVE',
-      'DESCRIPTIVE_METRIC_SCORE',
-      '描述性指标不可评分',
-    );
+    invariant(metric.direction !== 'DESCRIPTIVE', 'DESCRIPTIVE_METRIC_SCORE', '描述性指标不可评分');
     invariant(
       binding.normalization === 'NONE'
         ? true // NONE 标准化可用于任何值类型

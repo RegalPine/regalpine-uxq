@@ -9,8 +9,8 @@ import type { EvaluationDefinition, ExecutionProfile } from '@uxq/contracts';
 export async function loadDefinition(file: string): Promise<EvaluationDefinition> {
   const content = await readFile(file, 'utf8');
   const parsed = /\.ya?ml$/i.test(file)
-    ? parseYaml(content, { maxAliasCount: 50 }) as unknown
-    : JSON.parse(content) as unknown;
+    ? (parseYaml(content, { maxAliasCount: 50 }) as unknown)
+    : (JSON.parse(content) as unknown);
   return parseContract('EvaluationDefinition', parsed);
 }
 

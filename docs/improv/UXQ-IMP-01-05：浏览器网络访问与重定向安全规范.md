@@ -182,18 +182,18 @@ UXQ 必须保护：
 
 ### 2.3 核心威胁分类
 
-| 威胁 | 风险 |
-|---|---|
-| URL Parsing Attack | 绕过 URL 验证 |
-| Origin Bypass | 绕过访问白名单 |
-| SSRF | 访问内部网络 |
-| DNS Rebinding | DNS 检查与实际连接不一致 |
-| Redirect Bypass | 重定向绕过安全策略 |
-| Protocol Bypass | 通过其他网络协议绕过控制 |
-| Side Effect Abuse | 未授权提交、删除或修改数据 |
-| Credential Leakage | Cookie 或凭据泄露 |
-| File System Access | 未授权读取或写入本地文件 |
-| Resource Exhaustion | 网络请求导致资源耗尽 |
+| 威胁                | 风险                       |
+| ------------------- | -------------------------- |
+| URL Parsing Attack  | 绕过 URL 验证              |
+| Origin Bypass       | 绕过访问白名单             |
+| SSRF                | 访问内部网络               |
+| DNS Rebinding       | DNS 检查与实际连接不一致   |
+| Redirect Bypass     | 重定向绕过安全策略         |
+| Protocol Bypass     | 通过其他网络协议绕过控制   |
+| Side Effect Abuse   | 未授权提交、删除或修改数据 |
+| Credential Leakage  | Cookie 或凭据泄露          |
+| File System Access  | 未授权读取或写入本地文件   |
+| Resource Exhaustion | 网络请求导致资源耗尽       |
 
 ### 2.4 安全边界
 
@@ -475,10 +475,7 @@ IP Literal 必须直接进入 IP 地址分类和网络访问策略验证。
 
 ```json
 {
-  "allowedOrigins": [
-    "https://example.com",
-    "https://api.example.com:8443"
-  ]
+  "allowedOrigins": ["https://example.com", "https://api.example.com:8443"]
 }
 ```
 
@@ -732,9 +729,7 @@ Unexpected Internal Access
     "grants": [
       {
         "origin": "http://192.168.10.20:8080",
-        "allowedCidrs": [
-          "192.168.10.20/32"
-        ],
+        "allowedCidrs": ["192.168.10.20/32"],
         "purpose": "AUTHORIZED_LOCAL_TEST"
       }
     ]
@@ -1013,7 +1008,7 @@ http://example.com
 
 ```typescript
 route.fetch({
-  maxRedirects: profile.maxRedirects
+  maxRedirects: profile.maxRedirects,
 });
 ```
 
@@ -1071,10 +1066,7 @@ route.fetch({
 {
   "requestPolicy": {
     "mode": "EXPLICIT_ALLOWLIST",
-    "allowedMethods": [
-      "GET",
-      "POST"
-    ],
+    "allowedMethods": ["GET", "POST"],
     "allowSideEffects": true
   }
 }
@@ -1093,13 +1085,13 @@ route.fetch({
 
 建议划分：
 
-| 类别 | 行为 |
-|---|---|
-| READ_ONLY | 读取资源 |
-| SESSION_MUTATION | 修改会话或登录状态 |
-| BUSINESS_MUTATION | 修改业务数据 |
-| DESTRUCTIVE | 删除或破坏性操作 |
-| ADMINISTRATIVE | 管理员操作 |
+| 类别              | 行为               |
+| ----------------- | ------------------ |
+| READ_ONLY         | 读取资源           |
+| SESSION_MUTATION  | 修改会话或登录状态 |
+| BUSINESS_MUTATION | 修改业务数据       |
+| DESTRUCTIVE       | 删除或破坏性操作   |
+| ADMINISTRATIVE    | 管理员操作         |
 
 DESTRUCTIVE 和 ADMINISTRATIVE 默认禁止。
 
@@ -1180,17 +1172,17 @@ WebSocket 是独立的网络访问通道，不能仅依赖普通 HTTP Route 规�
 
 ### 11.6 默认网络协议策略
 
-| 网络能力 | 默认状态 |
-|---|---|
-| HTTP | 允许，但须经过授权 |
-| HTTPS | 允许，但须经过授权 |
-| WebSocket | 禁止 |
-| Secure WebSocket | 禁止，需单独授权 |
-| WebRTC UDP | 禁止 |
-| WebTransport | 禁止 |
-| FTP | 禁止 |
-| File Protocol | 禁止 |
-| 未知协议 | 禁止 |
+| 网络能力         | 默认状态           |
+| ---------------- | ------------------ |
+| HTTP             | 允许，但须经过授权 |
+| HTTPS            | 允许，但须经过授权 |
+| WebSocket        | 禁止               |
+| Secure WebSocket | 禁止，需单独授权   |
+| WebRTC UDP       | 禁止               |
+| WebTransport     | 禁止               |
+| FTP              | 禁止               |
+| File Protocol    | 禁止               |
+| 未知协议         | 禁止               |
 
 ---
 
@@ -1485,21 +1477,19 @@ Content-Type 不能作为唯一的文件安全判断依据。
 
 ```typescript
 interface NetworkAccessPolicy {
-  mode: "DENY_BY_DEFAULT";
+  mode: 'DENY_BY_DEFAULT';
 
   allowedOrigins: string[];
 
   allowedPorts: number[];
 
   privateNetworkAccess: {
-    mode: "DENY" | "SCOPED";
+    mode: 'DENY' | 'SCOPED';
     grants: PrivateNetworkGrant[];
   };
 
   redirectPolicy: {
-    mode:
-      | "DENY"
-      | "VALIDATE_EACH_HOP";
+    mode: 'DENY' | 'VALIDATE_EACH_HOP';
 
     maxHops: number;
   };
@@ -1674,9 +1664,7 @@ interface NetworkAccessEvent {
 
   validatedDestination?: string;
 
-  decision:
-    | "ALLOW"
-    | "DENY";
+  decision: 'ALLOW' | 'DENY';
 
   policyId: string;
   policyVersion: string;
@@ -1784,20 +1772,20 @@ URL 中的敏感查询参数必须进行脱敏。
 
 当前源码中已经实现：
 
-| 能力 | 当前状态 |
-|---|---|
-| HTTP/HTTPS 限制 | 已实现 |
-| URL 凭据拒绝 | 已实现 |
-| 精确 Origin 白名单 | 已实现 |
-| DNS A/AAAA 解析 | 已实现 |
-| 私网访问默认拒绝 | 已实现 |
-| 副作用请求默认拒绝 | 已实现 |
-| 重定向默认禁止 | 已实现 |
-| WebSocket 默认关闭 | 已实现 |
-| Popup 默认关闭 | 已实现 |
-| Service Worker 禁止 | 已实现 |
-| 浏览器下载默认禁止 | 已实现 |
-| 认证状态文件基础检查 | 已实现 |
+| 能力                 | 当前状态 |
+| -------------------- | -------- |
+| HTTP/HTTPS 限制      | 已实现   |
+| URL 凭据拒绝         | 已实现   |
+| 精确 Origin 白名单   | 已实现   |
+| DNS A/AAAA 解析      | 已实现   |
+| 私网访问默认拒绝     | 已实现   |
+| 副作用请求默认拒绝   | 已实现   |
+| 重定向默认禁止       | 已实现   |
+| WebSocket 默认关闭   | 已实现   |
+| Popup 默认关闭       | 已实现   |
+| Service Worker 禁止  | 已实现   |
+| 浏览器下载默认禁止   | 已实现   |
+| 认证状态文件基础检查 | 已实现   |
 
 这些是现有实现的重要基础，应当保留。
 
@@ -1877,14 +1865,14 @@ Playwright 官方文档明确说明，Route Handler 对请求链的处理和浏�
 
 ### 21.3 整改优先级
 
-| 编号 | 整改内容 | 优先级 |
-|---|---|---|
-| SEC-01 | 重定向安全修复 | P1 |
-| SEC-02 | DNS 与实际连接目标绑定 | P1 |
-| SEC-03 | IP 分类完善 | P1 |
-| SEC-04 | 私网授权粒度改进 | P1 |
-| SEC-05 | WebSocket 独立授权 | P2 |
-| SEC-06 | 文件及认证状态保护 | P2 |
+| 编号   | 整改内容               | 优先级 |
+| ------ | ---------------------- | ------ |
+| SEC-01 | 重定向安全修复         | P1     |
+| SEC-02 | DNS 与实际连接目标绑定 | P1     |
+| SEC-03 | IP 分类完善            | P1     |
+| SEC-04 | 私网授权粒度改进       | P1     |
+| SEC-05 | WebSocket 独立授权     | P2     |
+| SEC-06 | 文件及认证状态保护     | P2     |
 
 以上为本规范形成时对仓库当前公开源码的静态审查结论。进入实施阶段仍须依照 UXQ-IMP-00-02 重新确认当前分支和实际代码状态。
 
@@ -1969,18 +1957,18 @@ sub.example.com
 
 必须覆盖：
 
-| 测试场景 | 预期行为 |
-|---|---|
-| 默认重定向 | 拒绝 |
-| 授权 Origin 到授权 Origin | 逐跳校验后允许 |
-| 授权 Origin 到非授权 Origin | 拒绝 |
-| 公网到回环地址 | 拒绝 |
-| 公网到私有网络 | 拒绝 |
-| 多级重定向 | 按授权跳数执行 |
-| 重定向循环 | 拒绝 |
-| HTTPS 到 HTTP | 默认拒绝 |
-| 重定向带敏感凭据 | 阻止未授权传递 |
-| 重定向到特殊 IP | 拒绝 |
+| 测试场景                    | 预期行为       |
+| --------------------------- | -------------- |
+| 默认重定向                  | 拒绝           |
+| 授权 Origin 到授权 Origin   | 逐跳校验后允许 |
+| 授权 Origin 到非授权 Origin | 拒绝           |
+| 公网到回环地址              | 拒绝           |
+| 公网到私有网络              | 拒绝           |
+| 多级重定向                  | 按授权跳数执行 |
+| 重定向循环                  | 拒绝           |
+| HTTPS 到 HTTP               | 默认拒绝       |
+| 重定向带敏感凭据            | 阻止未授权传递 |
+| 重定向到特殊 IP             | 拒绝           |
 
 ### 22.6 HTTP Method Tests
 

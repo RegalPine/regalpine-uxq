@@ -191,16 +191,16 @@ Score Interpretation
 
 ### 2.3 不得混淆的对象
 
-| 对象 | 职责 |
-|---|---|
-| Measurement Result | 原始测量结果 |
-| Metric Score | 指标评分 |
-| Dimension Score | 维度聚合评分 |
-| Overall Score | 总体评价分数 |
-| Calibration Profile | 校准参数与依据 |
-| Reference Dataset | 校准参考数据 |
-| Benchmark Dataset | 比较基准数据 |
-| Score Interpretation | 分数解释规则 |
+| 对象                 | 职责           |
+| -------------------- | -------------- |
+| Measurement Result   | 原始测量结果   |
+| Metric Score         | 指标评分       |
+| Dimension Score      | 维度聚合评分   |
+| Overall Score        | 总体评价分数   |
+| Calibration Profile  | 校准参数与依据 |
+| Reference Dataset    | 校准参考数据   |
+| Benchmark Dataset    | 比较基准数据   |
+| Score Interpretation | 分数解释规则   |
 | Threshold Definition | 等级或决策阈值 |
 
 ### 2.4 校准边界
@@ -242,13 +242,13 @@ Score\in[0,100]
 
 例如：
 
-| 锚点 | 原始结果 | 对应评分 |
-|---|---:|---:|
-| Unacceptable | 10 秒 | 0 |
-| Weak | 7 秒 | 40 |
-| Acceptable | 5 秒 | 70 |
-| Strong | 3 秒 | 90 |
-| Excellent | 2 秒 | 100 |
+| 锚点         | 原始结果 | 对应评分 |
+| ------------ | -------: | -------: |
+| Unacceptable |    10 秒 |        0 |
+| Weak         |     7 秒 |       40 |
+| Acceptable   |     5 秒 |       70 |
+| Strong       |     3 秒 |       90 |
+| Excellent    |     2 秒 |      100 |
 
 上表仅用于说明锚点结构。实际阈值必须由具体 Metric 的操作性定义和验证证据决定。
 
@@ -417,7 +417,7 @@ interface ScoreScaleDefinition {
 
   maximum: number;
 
-  direction: "HIGHER_IS_BETTER";
+  direction: 'HIGHER_IS_BETTER';
 
   semanticMeaning: string;
 
@@ -1604,11 +1604,7 @@ UXQ 应显式记录采用的校准方式：
 
 ```typescript
 type CalibrationMethod =
-  | "RULE_BASED"
-  | "EXPERT_CALIBRATED"
-  | "REFERENCE_BASED"
-  | "EMPIRICALLY_CALIBRATED"
-  | "HYBRID";
+  'RULE_BASED' | 'EXPERT_CALIBRATED' | 'REFERENCE_BASED' | 'EMPIRICALLY_CALIBRATED' | 'HYBRID';
 ```
 
 ### 16.2 RULE_BASED
@@ -1683,23 +1679,14 @@ interface CalibrationProfile {
 
   name: string;
 
-  targetType:
-    | "METRIC"
-    | "DIMENSION"
-    | "OVERALL"
-    | "EXPERT_RUBRIC"
-    | "THRESHOLD";
+  targetType: 'METRIC' | 'DIMENSION' | 'OVERALL' | 'EXPERT_RUBRIC' | 'THRESHOLD';
 
   targetId: string;
 
   targetVersion: string;
 
   method:
-    | "RULE_BASED"
-    | "EXPERT_CALIBRATED"
-    | "REFERENCE_BASED"
-    | "EMPIRICALLY_CALIBRATED"
-    | "HYBRID";
+    'RULE_BASED' | 'EXPERT_CALIBRATED' | 'REFERENCE_BASED' | 'EMPIRICALLY_CALIBRATED' | 'HYBRID';
 
   scope: {
     type: string;
@@ -1727,13 +1714,7 @@ interface CalibrationProfile {
   effectiveUntil?: string;
 
   status:
-    | "DRAFT"
-    | "UNDER_VALIDATION"
-    | "APPROVED"
-    | "ACTIVE"
-    | "SUSPENDED"
-    | "SUPERSEDED"
-    | "RETIRED";
+    'DRAFT' | 'UNDER_VALIDATION' | 'APPROVED' | 'ACTIVE' | 'SUSPENDED' | 'SUPERSEDED' | 'RETIRED';
 
   createdAt: string;
 
@@ -1797,10 +1778,7 @@ interface CalibratedScoreResult {
 
   evaluationId: string;
 
-  targetType:
-    | "METRIC"
-    | "DIMENSION"
-    | "OVERALL";
+  targetType: 'METRIC' | 'DIMENSION' | 'OVERALL';
 
   targetId: string;
 
@@ -2504,28 +2482,28 @@ Agent 不得：
 
 ## 28. 最终验收标准
 
-| 编号 | 验收项 | 验收要求 |
-|---|---|---|
-| CAL-01 | Score Scale | 评分尺度定义完整 |
-| CAL-02 | Score Anchor | 正式指标具有合理锚点 |
-| CAL-03 | Metric Calibration | 指标映射方法可解释 |
-| CAL-04 | Mapping Validation | 映射函数通过边界与单调性验证 |
-| CAL-05 | Dimension Calibration | 维度权重有明确依据 |
-| CAL-06 | Overall Calibration | 总分聚合与解释经过审查 |
-| CAL-07 | Hard Gate | 关键门禁不被平均分覆盖 |
-| CAL-08 | Expert Calibration | 专家评分具有一致性治理 |
-| CAL-09 | Reference Dataset | 参考数据集来源和范围明确 |
-| CAL-10 | Benchmark | 比较基准适用范围明确 |
-| CAL-11 | Distribution Analysis | 能够识别评分分布异常 |
-| CAL-12 | Sensitivity Analysis | 能够分析权重影响 |
-| CAL-13 | Threshold Calibration | 阈值来源和判定逻辑明确 |
-| CAL-14 | Validation | 校准具有独立验证证据 |
-| CAL-15 | Versioning | 校准参数独立版本化 |
-| CAL-16 | Drift Monitoring | 能够识别潜在漂移 |
-| CAL-17 | Historical Compatibility | 历史结果保持可追溯 |
-| CAL-18 | Evidence Integration | 校准依据可追溯到证据 |
-| CAL-19 | Reporting | 评分解释和比较限制可见 |
-| CAL-20 | Golden Tests | 评分结果具备自动化回归验证 |
+| 编号   | 验收项                   | 验收要求                     |
+| ------ | ------------------------ | ---------------------------- |
+| CAL-01 | Score Scale              | 评分尺度定义完整             |
+| CAL-02 | Score Anchor             | 正式指标具有合理锚点         |
+| CAL-03 | Metric Calibration       | 指标映射方法可解释           |
+| CAL-04 | Mapping Validation       | 映射函数通过边界与单调性验证 |
+| CAL-05 | Dimension Calibration    | 维度权重有明确依据           |
+| CAL-06 | Overall Calibration      | 总分聚合与解释经过审查       |
+| CAL-07 | Hard Gate                | 关键门禁不被平均分覆盖       |
+| CAL-08 | Expert Calibration       | 专家评分具有一致性治理       |
+| CAL-09 | Reference Dataset        | 参考数据集来源和范围明确     |
+| CAL-10 | Benchmark                | 比较基准适用范围明确         |
+| CAL-11 | Distribution Analysis    | 能够识别评分分布异常         |
+| CAL-12 | Sensitivity Analysis     | 能够分析权重影响             |
+| CAL-13 | Threshold Calibration    | 阈值来源和判定逻辑明确       |
+| CAL-14 | Validation               | 校准具有独立验证证据         |
+| CAL-15 | Versioning               | 校准参数独立版本化           |
+| CAL-16 | Drift Monitoring         | 能够识别潜在漂移             |
+| CAL-17 | Historical Compatibility | 历史结果保持可追溯           |
+| CAL-18 | Evidence Integration     | 校准依据可追溯到证据         |
+| CAL-19 | Reporting                | 评分解释和比较限制可见       |
+| CAL-20 | Golden Tests             | 评分结果具备自动化回归验证   |
 
 所有验收项必须通过实际校准数据、测试结果和治理记录证明，不能仅以代码中存在相应类或接口作为通过依据。
 

@@ -23,10 +23,7 @@
           "$ref": "#/$defs/Text"
         }
       },
-      "required": [
-        "status",
-        "value"
-      ]
+      "required": ["status", "value"]
     },
     {
       "type": "object",
@@ -47,10 +44,7 @@
           "$ref": "#/$defs/ErrorRecord"
         }
       },
-      "required": [
-        "status",
-        "reason"
-      ]
+      "required": ["status", "reason"]
     }
   ],
   "$defs": {
@@ -138,20 +132,10 @@
       ]
     },
     "MetricDirection": {
-      "enum": [
-        "HIGHER_IS_BETTER",
-        "LOWER_IS_BETTER",
-        "TARGET_RANGE",
-        "DESCRIPTIVE"
-      ]
+      "enum": ["HIGHER_IS_BETTER", "LOWER_IS_BETTER", "TARGET_RANGE", "DESCRIPTIVE"]
     },
     "ValueKind": {
-      "enum": [
-        "NUMBER",
-        "BOOLEAN",
-        "CATEGORY",
-        "STRUCTURED"
-      ]
+      "enum": ["NUMBER", "BOOLEAN", "CATEGORY", "STRUCTURED"]
     }
   }
 }

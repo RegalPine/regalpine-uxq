@@ -2,13 +2,13 @@
 
 ## 提取器类型
 
-| 提取器 | 说明 | 返回值类型 | 局限 |
-|---|---|---|---|
-| COUNT | DOM 计数（querySelectorAll.length） | number | 不验证内容、位置或可见性 |
-| VISIBLE | 检查元素是否可见 | boolean | 依赖 CSS 可见性判定 |
-| TEXT | 提取元素文本内容 | string | 包含子元素文本 |
-| VALUE | 提取表单元素值 | string | 仅适用于 input/textarea/select |
-| ACCESSIBLE_NAME | 提取元素可访问名称 | string | 按 W3C 算法计算 |
+| 提取器          | 说明                                | 返回值类型 | 局限                           |
+| --------------- | ----------------------------------- | ---------- | ------------------------------ |
+| COUNT           | DOM 计数（querySelectorAll.length） | number     | 不验证内容、位置或可见性       |
+| VISIBLE         | 检查元素是否可见                    | boolean    | 依赖 CSS 可见性判定            |
+| TEXT            | 提取元素文本内容                    | string     | 包含子元素文本                 |
+| VALUE           | 提取表单元素值                      | string     | 仅适用于 input/textarea/select |
+| ACCESSIBLE_NAME | 提取元素可访问名称                  | string     | 按 W3C 算法计算                |
 
 ## 使用场景
 

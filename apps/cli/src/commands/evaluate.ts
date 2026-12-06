@@ -18,6 +18,7 @@ import { projectReport, createReportArtifact, renderMarkdown } from '@uxq/report
 import { VERSION } from '../version.js';
 import { buildResponse } from '../response.js';
 import { EXIT_CODES } from '../errors.js';
+import type { ExitCode } from '../errors.js';
 import { loadDefinition, loadConfig } from '../loader.js';
 import { logInfo } from '../io.js';
 import type { CommandContext, CommandResult } from './types.js';
@@ -50,7 +51,7 @@ export async function run(ctx: CommandContext): Promise<CommandResult> {
       report,
     };
 
-    let code = EXIT_CODES.SUCCESS;
+    let code: ExitCode = EXIT_CODES.SUCCESS;
     if (stored.run.status !== 'COMPLETED') {
       code = stored.attempts.some((a) => a.error?.category === 'ENVIRONMENT')
         ? EXIT_CODES.ENVIRONMENT_ERROR
@@ -79,13 +80,27 @@ export async function persistReport(stored: StoredRun, store: RunStore) {
   const report = projectReport(runBundle(stored), snapshot, VERSION, systemClock.now());
   const markdown = renderMarkdown(report);
   const jsonContent = JSON.stringify(report, null, 2);
-  const artifact = createReportArtifact(stored.run.id, snapshot.evaluation.id, VERSION, jsonContent, markdown);
+  const artifact = createReportArtifact(
+    stored.run.id,
+    snapshot.evaluation.id,
+    VERSION,
+    jsonContent,
+    markdown,
+  );
   artifact.json = {
-    ...await store.appendArtifact(stored.run.id, `reports/${artifact.id}.json`, new TextEncoder().encode(jsonContent)),
+    ...(await store.appendArtifact(
+      stored.run.id,
+      `reports/${artifact.id}.json`,
+      new TextEncoder().encode(jsonContent),
+    )),
     mediaType: 'application/json',
   };
   artifact.markdown = {
-    ...await store.appendArtifact(stored.run.id, `reports/${artifact.id}.md`, new TextEncoder().encode(markdown)),
+    ...(await store.appendArtifact(
+      stored.run.id,
+      `reports/${artifact.id}.md`,
+      new TextEncoder().encode(markdown),
+    )),
     mediaType: 'text/markdown',
   };
   stored.manifest.reports.push(artifact);
@@ -98,18 +113,28 @@ export async function persistReport(stored: StoredRun, store: RunStore) {
 export async function assessGate(
   evaluation: EvaluationResult | undefined,
   file?: string,
-): Promise<{ passed: boolean; code: number; conformance: string; details: string[] }> {
+): Promise<{ passed: boolean; code: ExitCode; conformance: string; details: string[] }> {
   const gate = file
-    ? JSON.parse(await readFile(file, 'utf8')) as { minimumScore?: number; requiredOutcome?: string[] }
+    ? (JSON.parse(await readFile(file, 'utf8')) as {
+        minimumScore?: number;
+        requiredOutcome?: string[];
+      })
     : {};
 
   if (!gate || typeof gate !== 'object' || Array.isArray(gate)) {
     throw new UxqError('INVALID_GATE', '门禁配置必须是对象', 'INPUT');
   }
-  if (gate.minimumScore !== undefined && (!Number.isFinite(gate.minimumScore) || gate.minimumScore < 0 || gate.minimumScore > 100)) {
+  if (
+    gate.minimumScore !== undefined &&
+    (!Number.isFinite(gate.minimumScore) || gate.minimumScore < 0 || gate.minimumScore > 100)
+  ) {
     throw new UxqError('INVALID_GATE', 'minimumScore 必须是 0–100 的数字', 'INPUT');
   }
-  if (gate.requiredOutcome !== undefined && (!Array.isArray(gate.requiredOutcome) || gate.requiredOutcome.some((v) => !['PASS', 'FAIL', 'INCONCLUSIVE', 'NOT_RATED'].includes(v)))) {
+  if (
+    gate.requiredOutcome !== undefined &&
+    (!Array.isArray(gate.requiredOutcome) ||
+      gate.requiredOutcome.some((v) => !['PASS', 'FAIL', 'INCONCLUSIVE', 'NOT_RATED'].includes(v)))
+  ) {
     throw new UxqError('INVALID_GATE', 'requiredOutcome 必须是合法结论数组', 'INPUT');
   }
 
@@ -122,12 +147,24 @@ export async function assessGate(
     !['COMPLETE', 'PARTIAL'].includes(evaluation.evaluationStatus) ||
     ['INCONCLUSIVE', 'NOT_RATED'].includes(evaluation.overallOutcome)
   ) {
-    return { passed: false, code: EXIT_CODES.EXECUTION_ERROR, conformance, details: ['无可用于门禁的确定评价或数值评分'] };
+    return {
+      passed: false,
+      code: EXIT_CODES.EXECUTION_ERROR,
+      conformance,
+      details: ['无可用于门禁的确定评价或数值评分'],
+    };
   }
 
   if (evaluation.overallOutcome !== 'PASS') details.push('评价结论未通过');
-  if (gate.minimumScore !== undefined && evaluation.overallScore < gate.minimumScore) details.push(`总分低于 ${gate.minimumScore}`);
-  if (gate.requiredOutcome?.length && !gate.requiredOutcome.includes(evaluation.overallOutcome)) details.push('评价结论不满足门禁要求');
+  if (gate.minimumScore !== undefined && evaluation.overallScore < gate.minimumScore)
+    details.push(`总分低于 ${gate.minimumScore}`);
+  if (gate.requiredOutcome?.length && !gate.requiredOutcome.includes(evaluation.overallOutcome))
+    details.push('评价结论不满足门禁要求');
 
-  return { passed: details.length === 0, code: details.length ? EXIT_CODES.POLICY_FAIL : EXIT_CODES.SUCCESS, conformance, details };
+  return {
+    passed: details.length === 0,
+    code: details.length ? EXIT_CODES.POLICY_FAIL : EXIT_CODES.SUCCESS,
+    conformance,
+    details,
+  };
 }

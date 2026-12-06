@@ -4,6 +4,8 @@ import type {
   Finding,
   DiagnosticSignal,
   RuleResult,
+  RuleDefinition,
+  FindingTemplate,
   MetricResult,
   Evidence,
   EvidenceLink,
@@ -17,18 +19,51 @@ import type {
   Comparability,
   DeduplicationDecision,
   DeduplicationStrategy,
+  Severity,
+  Priority,
+  Confidence,
+  FindingType,
 } from '@uxq/contracts';
 
-/** 从规则失败和异常指标生成基础诊断信号；不修改原始测量事实。 */
+export * from './ai.js';
+
+/** 规则无 FindingTemplate 时的默认分级策略（UXQ-IMP-02-02 §5.3）。 */
+function defaultTemplateForRule(rule: RuleDefinition): FindingTemplate {
+  // 关键规则失败视为高严重度，必要规则中等，可选规则低。
+  const severity: Severity = rule.critical ? 'S1' : rule.required ? 'S2' : 'S3';
+  const priority: Priority = rule.critical ? 'P0' : rule.required ? 'P1' : 'P2';
+  const confidence: Confidence = rule.critical ? 'HIGH' : 'MEDIUM';
+  return {
+    problemKey: rule.id,
+    title: `规则失败：${rule.name}`,
+    description: `规则 ${rule.id} (v${rule.version}) 未通过`,
+    type: 'CONFIRMED_DEFECT' as FindingType,
+    severity,
+    priority,
+    confidence,
+    entityId: '',
+    scenarioId: rule.id,
+  };
+}
+
+/** 从规则失败和异常指标生成基础诊断信号；优先使用 FindingTemplate，不修改原始测量事实。 */
 export function generateSignals(
   ruleResults: readonly RuleResult[],
   metricResults: readonly MetricResult[],
   runId: string,
   now: string,
+  ruleDefinitions?: readonly RuleDefinition[],
 ): DiagnosticSignal[] {
+  const defMap = new Map<string, RuleDefinition>();
+  if (ruleDefinitions) {
+    for (const def of ruleDefinitions) defMap.set(def.id, def);
+  }
   const signals: DiagnosticSignal[] = [];
   for (const rule of ruleResults) {
     if (rule.executionStatus === 'COMPLETED' && rule.outcome === 'FAIL') {
+      // UXQ-IMP-02-02：优先使用规则定义中的 FindingTemplate。
+      const def = defMap.get(rule.ruleId);
+      const template = def?.finding ?? (def ? defaultTemplateForRule(def) : undefined);
       signals.push({
         id: newId('signal'),
         schemaVersion: '1.0.0',
@@ -38,15 +73,15 @@ export function generateSignals(
         sourceType: 'RULE',
         valid: true,
         reason: `规则 ${rule.ruleId} 未通过：${rule.reason}`,
-        problemKey: rule.ruleId,
-        title: `规则失败：${rule.ruleId}`,
-        description: rule.reason,
-        type: 'CONFIRMED_DEFECT',
-        severity: 'S2',
-        priority: 'P1',
-        confidence: 'HIGH',
+        problemKey: template?.problemKey ?? rule.ruleId,
+        title: template?.title ?? `规则失败：${rule.ruleId}`,
+        description: template?.description ?? rule.reason,
+        type: template?.type ?? 'CONFIRMED_DEFECT',
+        severity: template?.severity ?? 'S2',
+        priority: template?.priority ?? 'P1',
+        confidence: template?.confidence ?? 'HIGH',
         entityId: runId,
-        scenarioId: rule.ruleId,
+        scenarioId: template?.scenarioId ?? rule.ruleId,
         evidenceIds: rule.evidenceIds,
       });
     }
@@ -214,10 +249,17 @@ export function deduplicateWithStrategy(
         decision.strategy = 'MERGE_INTO_EXISTING';
         byKey.set(finding.deduplicationKey, {
           ...existing,
-          diagnosticSignalIds: [...new Set([...existing.diagnosticSignalIds, ...finding.diagnosticSignalIds])],
+          diagnosticSignalIds: [
+            ...new Set([...existing.diagnosticSignalIds, ...finding.diagnosticSignalIds]),
+          ],
           evidenceLinks: [...existing.evidenceLinks, ...finding.evidenceLinks],
-          evaluationRunIds: [...new Set([...existing.evaluationRunIds, ...finding.evaluationRunIds])],
-          lastObservedAt: finding.lastObservedAt > existing.lastObservedAt ? finding.lastObservedAt : existing.lastObservedAt,
+          evaluationRunIds: [
+            ...new Set([...existing.evaluationRunIds, ...finding.evaluationRunIds]),
+          ],
+          lastObservedAt:
+            finding.lastObservedAt > existing.lastObservedAt
+              ? finding.lastObservedAt
+              : existing.lastObservedAt,
           revision: existing.revision + 1,
         });
         break;
@@ -315,7 +357,10 @@ export function transitionHypothesis(
   reason: string,
   now: string,
 ): RootCauseHypothesis {
-  const validTransitions: Record<RootCauseHypothesis['status'], readonly RootCauseHypothesis['status'][]> = {
+  const validTransitions: Record<
+    RootCauseHypothesis['status'],
+    readonly RootCauseHypothesis['status'][]
+  > = {
     PROPOSED: ['UNDER_INVESTIGATION', 'REJECTED', 'UNRESOLVED'],
     UNDER_INVESTIGATION: ['SUPPORTED', 'REJECTED', 'UNRESOLVED'],
     SUPPORTED: ['REJECTED'],

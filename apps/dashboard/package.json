@@ -1,0 +1,10 @@
+{
+  "name": "@uxq/dashboard",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "UXQ Quality Dashboard - evaluation result overview, finding governance and improvement tracking (UXQ-IMP-03-04)",
+  "scripts": {
+    "start": "node src/server.mjs"
+  }
+}

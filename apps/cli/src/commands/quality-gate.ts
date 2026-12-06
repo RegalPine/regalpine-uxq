@@ -32,7 +32,9 @@ export async function run(ctx: CommandContext): Promise<CommandResult> {
         gate,
         limitations: evaluation?.limitations ?? ['运行没有评价结果'],
       },
-      ...(!gate.passed ? { errors: gate.details.map((d) => ({ code: 'GATE_FAIL', message: d })) } : {}),
+      ...(!gate.passed
+        ? { errors: gate.details.map((d) => ({ code: 'GATE_FAIL', message: d })) }
+        : {}),
     }),
   };
 }

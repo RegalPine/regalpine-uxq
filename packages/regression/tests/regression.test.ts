@@ -10,7 +10,12 @@ import type {
   ExecutionProfile,
 } from '@uxq/contracts';
 import { defaultProfile } from '@uxq/contracts';
-import { createInMemoryBaselineStore, checkComparability, compareRuns } from '@uxq/regression';
+import {
+  createInMemoryBaselineStore,
+  checkComparability,
+  compareRuns,
+  attributeMetricChanges,
+} from '@uxq/regression';
 
 const fixedTime = '2025-01-01T00:00:00Z' as Timestamp;
 const clock: Clock = { now: () => fixedTime, monotonic: () => 0 };
@@ -379,5 +384,85 @@ describe('运行比较', () => {
     const result = compareRuns(base, current);
     expect(result.metricDeltas.length).toBe(1);
     expect(result.metricDeltas[0]!.currentValue).toBeNull();
+  });
+});
+
+describe('变化归因 真实 vs 测量口径（2.6-B）', () => {
+  const metricDeltas = [
+    { metricId: 'm1', baselineValue: 100, currentValue: 120, delta: 20, deltaPercent: 20 },
+    { metricId: 'm2', baselineValue: 5, currentValue: 5, delta: 0, deltaPercent: 0 },
+  ];
+  it('口径完全一致下的非零差异归因为 REAL_CHANGE', () => {
+    const dims = [
+      { name: 'scoring-policy', comparable: true },
+      { name: 'definition-version', comparable: true },
+    ];
+    const attrs = attributeMetricChanges('COMPARABLE', dims, metricDeltas);
+    expect(attrs.find((a) => a.metricId === 'm1')!.attribution).toBe('REAL_CHANGE');
+    expect(attrs.find((a) => a.metricId === 'm2')!.attribution).toBe('UNCHANGED');
+  });
+  it('评分策略变化下的差异归因为 MEASUREMENT_CALIBER', () => {
+    const dims = [
+      { name: 'scoring-policy', comparable: false },
+      { name: 'definition-version', comparable: true },
+    ];
+    const attrs = attributeMetricChanges('COMPARABLE_WITH_CAVEATS', dims, metricDeltas);
+    expect(attrs.find((a) => a.metricId === 'm1')!.attribution).toBe('MEASUREMENT_CALIBER');
+  });
+  it('NOT_COMPARABLE 下的差异不可归因', () => {
+    const dims = [{ name: 'definition-id', comparable: false }];
+    const attrs = attributeMetricChanges('NOT_COMPARABLE', dims, metricDeltas);
+    expect(attrs.find((a) => a.metricId === 'm1')!.attribution).toBe('UNATTRIBUTABLE');
+  });
+  it('compareRuns 结果携带归因信息', () => {
+    const base = {
+      planDigest: 'p',
+      definitionId: 'd',
+      definitionVersion: '1',
+      policyId: 'sp',
+      policyVersion: '1',
+      metrics: [makeMetric('m1', 100)],
+      rules: [],
+      evaluation: makeEvaluation({ overallScore: 80 }),
+    };
+    const current = {
+      ...base,
+      metrics: [makeMetric('m1', 120)],
+      evaluation: makeEvaluation({ overallScore: 85, id: 'eval-2' }),
+    };
+    const result = compareRuns(base, current);
+    expect(result.metricAttributions.find((a) => a.metricId === 'm1')!.attribution).toBe(
+      'REAL_CHANGE',
+    );
+  });
+});
+
+describe('基线版本元数据（2.6-C）', () => {
+  it('创建基线捕获指标与规则版本', () => {
+    const store = createInMemoryBaselineStore(clock);
+    const baseline = store.createBaseline(
+      'v1',
+      'run-1',
+      makeRun(),
+      makePlan(),
+      makeContext(),
+      makeEvaluation(),
+    );
+    expect(baseline.metricVersions).toEqual([{ id: 'm1', version: '1.0.0' }]);
+    expect(baseline.ruleVersions).toEqual([{ id: 'r1', version: '1.0.0' }]);
+  });
+  it('更新基线刷新版本元数据', () => {
+    const store = createInMemoryBaselineStore(clock);
+    store.createBaseline('v1', 'run-1', makeRun(), makePlan(), makeContext(), makeEvaluation());
+    const updated = store.updateBaseline(
+      'v1',
+      'run-2',
+      '升级指标实现',
+      makeRun({ id: 'run-2' }),
+      makePlan({ metricVersions: [{ id: 'm1', version: '2.0.0' }] }),
+      makeContext(),
+      makeEvaluation({ id: 'eval-2' }),
+    );
+    expect(updated.metricVersions).toEqual([{ id: 'm1', version: '2.0.0' }]);
   });
 });

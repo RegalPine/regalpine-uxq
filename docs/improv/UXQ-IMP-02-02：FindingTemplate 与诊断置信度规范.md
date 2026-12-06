@@ -208,13 +208,13 @@ Root Cause Confidence 专门描述根因假设的可信程度。
 
 ### 2.7 五类对象关系
 
-| 对象 | 主要职责 | 是否直接决定问题成立 |
-|---|---|---|
-| FindingTemplate | 定义问题表达结构 | 否 |
-| Classification | 确定问题类型 | 否 |
-| Severity | 评价影响程度 | 否 |
-| Priority | 决定处理顺序 | 否 |
-| Confidence | 表达证据支持程度 | 不能单独决定 |
+| 对象            | 主要职责         | 是否直接决定问题成立 |
+| --------------- | ---------------- | -------------------- |
+| FindingTemplate | 定义问题表达结构 | 否                   |
+| Classification  | 确定问题类型     | 否                   |
+| Severity        | 评价影响程度     | 否                   |
+| Priority        | 决定处理顺序     | 否                   |
+| Confidence      | 表达证据支持程度 | 不能单独决定         |
 
 正式问题确认仍然遵循 UXQ-IMP-02-01 的生命周期和确认机制。
 
@@ -240,22 +240,22 @@ UXQ 必须建立统一的 Finding Classification Catalog。
 
 建议建立以下一级分类。
 
-| ID | 分类 | 英文名称 | 说明 |
-|---|---|---|---|
-| FC01 | 任务完成问题 | Task Completion Issue | 用户无法有效完成目标任务 |
-| FC02 | 操作效率问题 | Interaction Efficiency Issue | 操作成本过高或存在不必要步骤 |
-| FC03 | 信息理解问题 | Information Comprehension Issue | 信息表达或组织难以理解 |
-| FC04 | 信息架构问题 | Information Architecture Issue | 信息层次、分类及导航结构存在问题 |
-| FC05 | 可访问性问题 | Accessibility Issue | 用户访问和操作存在无障碍障碍 |
-| FC06 | 交互一致性问题 | Interaction Consistency Issue | 交互行为和状态存在不一致 |
-| FC07 | 交互可靠性问题 | Interaction Reliability Issue | 交互执行和状态结果不可靠 |
-| FC08 | 错误处理问题 | Error Handling Issue | 错误预防、提示或恢复能力不足 |
-| FC09 | 视觉呈现问题 | Visual Presentation Issue | 视觉结构、层次和呈现存在问题 |
-| FC10 | 内容质量问题 | Content Quality Issue | 文案、内容准确性和表达质量存在问题 |
-| FC11 | 性能感知问题 | Perceived Performance Issue | 响应表现影响用户体验 |
-| FC12 | 用户信任问题 | User Trust Issue | 信息透明度、安全感或信任存在问题 |
-| FC13 | 包容性问题 | Inclusive Design Issue | 特定用户群体存在使用障碍 |
-| FC14 | 主观体验问题 | Subjective Experience Issue | 满意度、情感或整体体验存在问题 |
+| ID   | 分类           | 英文名称                        | 说明                               |
+| ---- | -------------- | ------------------------------- | ---------------------------------- |
+| FC01 | 任务完成问题   | Task Completion Issue           | 用户无法有效完成目标任务           |
+| FC02 | 操作效率问题   | Interaction Efficiency Issue    | 操作成本过高或存在不必要步骤       |
+| FC03 | 信息理解问题   | Information Comprehension Issue | 信息表达或组织难以理解             |
+| FC04 | 信息架构问题   | Information Architecture Issue  | 信息层次、分类及导航结构存在问题   |
+| FC05 | 可访问性问题   | Accessibility Issue             | 用户访问和操作存在无障碍障碍       |
+| FC06 | 交互一致性问题 | Interaction Consistency Issue   | 交互行为和状态存在不一致           |
+| FC07 | 交互可靠性问题 | Interaction Reliability Issue   | 交互执行和状态结果不可靠           |
+| FC08 | 错误处理问题   | Error Handling Issue            | 错误预防、提示或恢复能力不足       |
+| FC09 | 视觉呈现问题   | Visual Presentation Issue       | 视觉结构、层次和呈现存在问题       |
+| FC10 | 内容质量问题   | Content Quality Issue           | 文案、内容准确性和表达质量存在问题 |
+| FC11 | 性能感知问题   | Perceived Performance Issue     | 响应表现影响用户体验               |
+| FC12 | 用户信任问题   | User Trust Issue                | 信息透明度、安全感或信任存在问题   |
+| FC13 | 包容性问题     | Inclusive Design Issue          | 特定用户群体存在使用障碍           |
+| FC14 | 主观体验问题   | Subjective Experience Issue     | 满意度、情感或整体体验存在问题     |
 
 ### 3.3 分类与评价维度的关系
 
@@ -420,13 +420,7 @@ interface FindingTemplate {
 
   description: string;
 
-  status:
-    | "DRAFT"
-    | "VALIDATING"
-    | "APPROVED"
-    | "ACTIVE"
-    | "DEPRECATED"
-    | "RETIRED";
+  status: 'DRAFT' | 'VALIDATING' | 'APPROVED' | 'ACTIVE' | 'DEPRECATED' | 'RETIRED';
 
   classification: {
     primaryCategoryId: string;
@@ -675,9 +669,7 @@ interface RuleFindingBinding {
 
   parameterMapping: Record<string, string>;
 
-  bindingStatus:
-    | "ACTIVE"
-    | "DEPRECATED";
+  bindingStatus: 'ACTIVE' | 'DEPRECATED';
 }
 ```
 
@@ -725,13 +717,13 @@ Severity 表示某一问题如果成立，对用户体验、任务目标和系�
 
 ### 8.2 五级模型
 
-| 等级 | 标识 | 名称 | 定义 |
-|---|---|---|---|
-| S0 | CRITICAL | 严重 | 可能导致关键任务无法完成或重大用户权益受损 |
-| S1 | HIGH | 高 | 对关键任务或重要用户群体造成明显障碍 |
-| S2 | MODERATE | 中 | 造成可感知的不便，存在替代路径 |
-| S3 | LOW | 低 | 影响范围较小，对核心任务影响有限 |
-| S4 | COSMETIC | 轻微 | 主要影响视觉或细节体验 |
+| 等级 | 标识     | 名称 | 定义                                       |
+| ---- | -------- | ---- | ------------------------------------------ |
+| S0   | CRITICAL | 严重 | 可能导致关键任务无法完成或重大用户权益受损 |
+| S1   | HIGH     | 高   | 对关键任务或重要用户群体造成明显障碍       |
+| S2   | MODERATE | 中   | 造成可感知的不便，存在替代路径             |
+| S3   | LOW      | 低   | 影响范围较小，对核心任务影响有限           |
+| S4   | COSMETIC | 轻微 | 主要影响视觉或细节体验                     |
 
 ### 8.3 严重程度评价因素
 
@@ -803,12 +795,12 @@ Priority 是针对当前项目、发布目标和治理资源确定的问题处�
 
 ### 9.2 四级模型
 
-| 等级 | 标识 | 处理要求 |
-|---|---|---|
-| P0 | IMMEDIATE | 立即处理，必要时暂停发布 |
-| P1 | HIGH | 优先安排，纳入近期改进 |
-| P2 | NORMAL | 纳入正常迭代计划 |
-| P3 | LOW | 按资源和业务需要安排 |
+| 等级 | 标识      | 处理要求                 |
+| ---- | --------- | ------------------------ |
+| P0   | IMMEDIATE | 立即处理，必要时暂停发布 |
+| P1   | HIGH      | 优先安排，纳入近期改进   |
+| P2   | NORMAL    | 纳入正常迭代计划         |
+| P3   | LOW       | 按资源和业务需要安排     |
 
 ### 9.3 处理优先级因素
 
@@ -901,14 +893,14 @@ HIGH 不代表经过统计校准后有 90% 的概率为真。
 
 ### 10.3 五级模型
 
-| 等级 | 标识 | 含义 |
-|---|---|---|
-| C0 | UNDETERMINED | 证据不足，无法判断 |
-| C1 | VERY_LOW | 仅有微弱或不可靠线索 |
-| C2 | LOW | 存在一定依据，但仍有明显不确定性 |
-| C3 | MODERATE | 主要证据支持结论，仍有待验证因素 |
-| C4 | HIGH | 多项充分、相关且有效的证据支持结论 |
-| C5 | VERY_HIGH | 结论具有充分、可复现、独立验证的证据支持 |
+| 等级 | 标识         | 含义                                     |
+| ---- | ------------ | ---------------------------------------- |
+| C0   | UNDETERMINED | 证据不足，无法判断                       |
+| C1   | VERY_LOW     | 仅有微弱或不可靠线索                     |
+| C2   | LOW          | 存在一定依据，但仍有明显不确定性         |
+| C3   | MODERATE     | 主要证据支持结论，仍有待验证因素         |
+| C4   | HIGH         | 多项充分、相关且有效的证据支持结论       |
+| C5   | VERY_HIGH    | 结论具有充分、可复现、独立验证的证据支持 |
 
 C0 不代表问题一定不成立，而是当前无法可靠判断。
 
@@ -916,16 +908,16 @@ C0 不代表问题一定不成立，而是当前无法可靠判断。
 
 诊断置信度至少考虑：
 
-| 因素 | 英文名称 | 说明 |
-|---|---|---|
-| 证据可靠性 | Evidence Reliability | 证据来源是否可信 |
-| 证据相关性 | Evidence Relevance | 证据是否直接支持问题 |
-| 数据完整性 | Data Integrity | 数据是否完整、有效 |
-| 适用性 | Applicability | 评价条件是否符合定义 |
-| 可复现性 | Reproducibility | 是否可以重复观察 |
-| 独立性 | Independence | 证据是否来自独立来源 |
-| 反证情况 | Contradicting Evidence | 是否存在反向证据 |
-| 方法有效性 | Method Validity | 检测方法是否具有合理依据 |
+| 因素       | 英文名称               | 说明                     |
+| ---------- | ---------------------- | ------------------------ |
+| 证据可靠性 | Evidence Reliability   | 证据来源是否可信         |
+| 证据相关性 | Evidence Relevance     | 证据是否直接支持问题     |
+| 数据完整性 | Data Integrity         | 数据是否完整、有效       |
+| 适用性     | Applicability          | 评价条件是否符合定义     |
+| 可复现性   | Reproducibility        | 是否可以重复观察         |
+| 独立性     | Independence           | 证据是否来自独立来源     |
+| 反证情况   | Contradicting Evidence | 是否存在反向证据         |
+| 方法有效性 | Method Validity        | 检测方法是否具有合理依据 |
 
 ### 10.5 不得简单累计证据数量
 
@@ -971,17 +963,17 @@ Evidence C: Screenshot from the same page state
 
 建议采用以下基本约束：
 
-| Finding 状态 | 置信度要求 |
-|---|---|
-| CANDIDATE | 可以为 C0–C5 |
-| UNDER_REVIEW | 可以为 C0–C5 |
-| CONFIRMED | 必须达到适用确认方式要求 |
-| OPEN | 必须具有已批准确认记录 |
-| IN_PROGRESS | 必须保留确认依据 |
-| RESOLVING | 必须具备原始问题的有效证据 |
-| RESOLVED | 必须通过解决验证 |
-| REJECTED | 必须记录驳回依据 |
-| REOPENED | 必须具有新的复现证据或复核依据 |
+| Finding 状态 | 置信度要求                     |
+| ------------ | ------------------------------ |
+| CANDIDATE    | 可以为 C0–C5                   |
+| UNDER_REVIEW | 可以为 C0–C5                   |
+| CONFIRMED    | 必须达到适用确认方式要求       |
+| OPEN         | 必须具有已批准确认记录         |
+| IN_PROGRESS  | 必须保留确认依据               |
+| RESOLVING    | 必须具备原始问题的有效证据     |
+| RESOLVED     | 必须通过解决验证               |
+| REJECTED     | 必须记录驳回依据               |
+| REOPENED     | 必须具有新的复现证据或复核依据 |
 
 正式确认所需的最低置信度不能只通过一个全局固定等级决定。
 
@@ -1047,10 +1039,10 @@ Problem Validity         Causal Explanation
 
 ### 11.5 结果示例
 
-| 属性 | 评价 |
-|---|---|
-| Finding Confidence | HIGH |
-| Root Cause Confidence | LOW |
+| 属性                  | 评价 |
+| --------------------- | ---- |
+| Finding Confidence    | HIGH |
+| Root Cause Confidence | LOW  |
 
 说明：
 
@@ -1105,14 +1097,14 @@ Problem Validity         Causal Explanation
 
 ### 12.3 证据评价
 
-| 关系 | 解释 |
-|---|---|
-| STRONGLY_SUPPORTS | 直接、有力地支持问题 |
-| SUPPORTS | 提供有效支持 |
-| CONTEXTUALIZES | 提供背景信息 |
-| NEUTRAL | 与问题没有明确支持或反对关系 |
-| CONTRADICTS | 对问题存在反向证据 |
-| INVALIDATES | 证明当前证据或结论无效 |
+| 关系              | 解释                         |
+| ----------------- | ---------------------------- |
+| STRONGLY_SUPPORTS | 直接、有力地支持问题         |
+| SUPPORTS          | 提供有效支持                 |
+| CONTEXTUALIZES    | 提供背景信息                 |
+| NEUTRAL           | 与问题没有明确支持或反对关系 |
+| CONTRADICTS       | 对问题存在反向证据           |
+| INVALIDATES       | 证明当前证据或结论无效       |
 
 ### 12.4 证据独立性
 
@@ -1155,22 +1147,22 @@ Problem Validity         Causal Explanation
 
 三个属性必须分别计算或判断。
 
-| 属性 | 主要依据 | 是否受到其他属性直接决定 |
-|---|---|---|
-| Severity | 实际影响 | 不由 Confidence 决定 |
-| Priority | 处理紧迫性与资源 | 不由 Severity 单独决定 |
-| Confidence | 证据支持程度 | 不由 Severity 决定 |
+| 属性       | 主要依据         | 是否受到其他属性直接决定 |
+| ---------- | ---------------- | ------------------------ |
+| Severity   | 实际影响         | 不由 Confidence 决定     |
+| Priority   | 处理紧迫性与资源 | 不由 Severity 单独决定   |
+| Confidence | 证据支持程度     | 不由 Severity 决定       |
 
 ### 13.2 典型组合
 
-| Severity | Confidence | 解释 | 建议处理 |
-|---|---|---|---|
-| HIGH | HIGH | 严重问题且证据充分 | 优先治理 |
-| HIGH | LOW | 潜在严重问题但证据不足 | 尽快验证，不直接宣称已确认 |
-| LOW | HIGH | 轻微但确定的问题 | 正常安排改进 |
-| LOW | LOW | 轻微且证据薄弱 | 补充证据或暂缓 |
-| MODERATE | VERY_HIGH | 中等影响且确认充分 | 按项目优先级处理 |
-| CRITICAL | CANDIDATE | 潜在重大风险，尚未确认 | 立即开展针对性验证 |
+| Severity | Confidence | 解释                   | 建议处理                   |
+| -------- | ---------- | ---------------------- | -------------------------- |
+| HIGH     | HIGH       | 严重问题且证据充分     | 优先治理                   |
+| HIGH     | LOW        | 潜在严重问题但证据不足 | 尽快验证，不直接宣称已确认 |
+| LOW      | HIGH       | 轻微但确定的问题       | 正常安排改进               |
+| LOW      | LOW        | 轻微且证据薄弱         | 补充证据或暂缓             |
+| MODERATE | VERY_HIGH  | 中等影响且确认充分     | 按项目优先级处理           |
+| CRITICAL | CANDIDATE  | 潜在重大风险，尚未确认 | 立即开展针对性验证         |
 
 ### 13.3 高风险低置信度处理
 
@@ -1362,34 +1354,19 @@ AI 生成的每个事实性判断应当能够关联：
 ### 16.1 SeverityLevel
 
 ```typescript
-type SeverityLevel =
-  | "CRITICAL"
-  | "HIGH"
-  | "MODERATE"
-  | "LOW"
-  | "COSMETIC";
+type SeverityLevel = 'CRITICAL' | 'HIGH' | 'MODERATE' | 'LOW' | 'COSMETIC';
 ```
 
 ### 16.2 PriorityLevel
 
 ```typescript
-type PriorityLevel =
-  | "IMMEDIATE"
-  | "HIGH"
-  | "NORMAL"
-  | "LOW";
+type PriorityLevel = 'IMMEDIATE' | 'HIGH' | 'NORMAL' | 'LOW';
 ```
 
 ### 16.3 ConfidenceLevel
 
 ```typescript
-type ConfidenceLevel =
-  | "UNDETERMINED"
-  | "VERY_LOW"
-  | "LOW"
-  | "MODERATE"
-  | "HIGH"
-  | "VERY_HIGH";
+type ConfidenceLevel = 'UNDETERMINED' | 'VERY_LOW' | 'LOW' | 'MODERATE' | 'HIGH' | 'VERY_HIGH';
 ```
 
 ### 16.4 FindingDiagnosticAssessment
@@ -1739,20 +1716,20 @@ Severity 与 Priority 完全分离，不再出现所有规则失败固定为 S2 
 
 ## 21. 最终验收标准
 
-| 编号 | 验收项 | 要求 |
-|---|---|---|
-| FT-01 | 模板体系 | FindingTemplate 具有统一结构 |
-| FT-02 | 分类体系 | Classification 与 Dimension 分离 |
-| FT-03 | 模板版本 | 正式模板不可原地覆盖 |
-| FT-04 | 模板映射 | Rule 可以映射模板 |
-| FT-05 | 变量验证 | 不允许生成虚构事实 |
-| FT-06 | Severity | 严重程度具有独立评价机制 |
-| FT-07 | Priority | 优先级具有独立评价机制 |
-| FT-08 | Confidence | 置信度具有证据依据 |
-| FT-09 | 证据关系 | 支持证据和反证均可追溯 |
-| FT-10 | 根因分离 | 根因置信度独立于问题置信度 |
-| FT-11 | AI 边界 | AI 结果不能绕过确认机制 |
-| FT-12 | 历史兼容 | 旧诊断数据可以受控迁移 |
+| 编号  | 验收项     | 要求                             |
+| ----- | ---------- | -------------------------------- |
+| FT-01 | 模板体系   | FindingTemplate 具有统一结构     |
+| FT-02 | 分类体系   | Classification 与 Dimension 分离 |
+| FT-03 | 模板版本   | 正式模板不可原地覆盖             |
+| FT-04 | 模板映射   | Rule 可以映射模板                |
+| FT-05 | 变量验证   | 不允许生成虚构事实               |
+| FT-06 | Severity   | 严重程度具有独立评价机制         |
+| FT-07 | Priority   | 优先级具有独立评价机制           |
+| FT-08 | Confidence | 置信度具有证据依据               |
+| FT-09 | 证据关系   | 支持证据和反证均可追溯           |
+| FT-10 | 根因分离   | 根因置信度独立于问题置信度       |
+| FT-11 | AI 边界    | AI 结果不能绕过确认机制          |
+| FT-12 | 历史兼容   | 旧诊断数据可以受控迁移           |
 
 所有验收项必须具有真实实现和自动化测试依据。
 

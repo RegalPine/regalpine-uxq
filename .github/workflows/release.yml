@@ -1,0 +1,66 @@
+name: UXQ Release
+
+# 发布流程自动化（UXQ-IMP-03-05 / 计划 3.5-D）：
+# - 打 tag（v*）或手动触发时构建制品，制品与 Git SHA 关联，创建 GitHub Release。
+# - 发布前复用阻断门禁（contracts/typecheck/test/build），不合规不发布。
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 发布版本号（如 0.2.0，不含 v 前缀）
+        required: false
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.13.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # 发布前置门禁：契约一致性、类型、单元/架构测试。
+      - run: pnpm contracts:check
+      - run: pnpm typecheck
+      - run: pnpm exec vitest run
+      - run: pnpm exec vitest run tests/architecture
+      - run: pnpm build
+      - name: 采集发布元数据（版本与 Git SHA 关联）
+        id: meta
+        run: |
+          sha="${GITHUB_SHA}"
+          tag="${GITHUB_REF_NAME}"
+          version="${{ github.event.inputs.version }}"
+          if [ -z "$version" ]; then version="${tag#v}"; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          # 制品清单：将 Git SHA 写入，供下载方核验制品来源。
+          printf '{\n  "version": "%s",\n  "gitSha": "%s",\n  "builtAt": "%s"\n}\n' \
+            "$version" "$sha" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > release-info.json
+          tar -czf "uxq-dist-$version.tar.gz" packages/*/dist apps/*/dist release-info.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-artifacts
+          path: uxq-dist-${{ steps.meta.outputs.version }}.tar.gz
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          files: uxq-dist-${{ steps.meta.outputs.version }}.tar.gz
+          body: |
+            UXQ ${{ steps.meta.outputs.version }}
+            Git SHA: ${{ steps.meta.outputs.sha }}
+            制品已通过契约 / 类型 / 测试 / 架构门禁。
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

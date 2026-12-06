@@ -1,4 +1,5 @@
 export { calculateMetric } from './calculate.js';
+export * from './validity.js';
 import { digest, newId } from '@uxq/core';
 import type { MetricResult, ObservationInput } from '@uxq/contracts';
 import type { MetricExecutionContext, MetricImplementation } from '@uxq/measurement';
@@ -118,7 +119,10 @@ export class BooleanMetric implements MetricImplementation {
     context: MetricExecutionContext,
   ): MetricResult {
     context.signal.throwIfAborted();
-    const inputs = observations.filter((observation) => !observation.excluded && observation.key === this.definition.sourceKey)
+    const inputs = observations
+      .filter(
+        (observation) => !observation.excluded && observation.key === this.definition.sourceKey,
+      )
       .sort((a, b) => a.observedAt.localeCompare(b.observedAt));
     const now = context.clock.now();
     const base = {
@@ -140,11 +144,22 @@ export class BooleanMetric implements MetricImplementation {
       inputDigest: digest(observations),
       limitations: this.definition.limitations,
     } as const;
-    if (!this.definition.applicable) return { ...base, status: 'NOT_APPLICABLE', reason: '指标不适用' };
-    if (inputs.length < Math.max(1, this.definition.minimumSamples) || this.definition.evidenceRequired) {
-      return { ...base, status: 'INSUFFICIENT_EVIDENCE', reason: '样本或关联证据不足；需要证据时请使用 calculateMetric' };
+    if (!this.definition.applicable)
+      return { ...base, status: 'NOT_APPLICABLE', reason: '指标不适用' };
+    if (
+      inputs.length < Math.max(1, this.definition.minimumSamples) ||
+      this.definition.evidenceRequired
+    ) {
+      return {
+        ...base,
+        status: 'INSUFFICIENT_EVIDENCE',
+        reason: '样本或关联证据不足；需要证据时请使用 calculateMetric',
+      };
     }
-    if (this.definition.aggregation !== 'LATEST' || inputs.some((input) => typeof input.value !== 'boolean')) {
+    if (
+      this.definition.aggregation !== 'LATEST' ||
+      inputs.some((input) => typeof input.value !== 'boolean')
+    ) {
       return { ...base, status: 'INVALID', reason: '布尔指标需要 LATEST 聚合和布尔观测值' };
     }
     return { ...base, status: 'MEASURED', value: inputs.at(-1)!.value as boolean };

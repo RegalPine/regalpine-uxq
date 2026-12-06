@@ -142,40 +142,40 @@ regalpine-uxq/
 
 README 当前列出的核心包包括：
 
-| Package | 当前职责说明 |
-|---|---|
-| `@uxq/core` | 核心标识符和基础工具 |
-| `@uxq/contracts` | 领域契约和类型定义 |
-| `@uxq/execution` | 评价执行引擎 |
-| `@uxq/measurement` | 指标测量 |
-| `@uxq/scoring` | 评分计算 |
-| `@uxq/rules` | 规则引擎 |
-| `@uxq/evidence` | 证据管理 |
-| `@uxq/diagnostic` | 诊断和 Finding 生成 |
-| `@uxq/regression` | 回归分析 |
-| `@uxq/reporting` | 报告生成 |
-| `@uxq/tasks` | 任务定义和执行 |
-| `@uxq/cognition` | 认知负荷测量 |
-| `@uxq/accessibility` | 可访问性评估 |
-| `@uxq/research` | 用户研究集成 |
-| `@uxq/theme` | 主题评价 |
-| `@uxq/tokens` | 设计令牌检查 |
-| `@uxq/metrics` | UX 指标 |
-| `@uxq/geometry` | 几何测量 |
-| `@uxq/color` | 色彩分析 |
-| `@uxq/browser` | 浏览器自动化 |
-| `@uxq/conformance` | 符合性检查 |
+| Package              | 当前职责说明         |
+| -------------------- | -------------------- |
+| `@uxq/core`          | 核心标识符和基础工具 |
+| `@uxq/contracts`     | 领域契约和类型定义   |
+| `@uxq/execution`     | 评价执行引擎         |
+| `@uxq/measurement`   | 指标测量             |
+| `@uxq/scoring`       | 评分计算             |
+| `@uxq/rules`         | 规则引擎             |
+| `@uxq/evidence`      | 证据管理             |
+| `@uxq/diagnostic`    | 诊断和 Finding 生成  |
+| `@uxq/regression`    | 回归分析             |
+| `@uxq/reporting`     | 报告生成             |
+| `@uxq/tasks`         | 任务定义和执行       |
+| `@uxq/cognition`     | 认知负荷测量         |
+| `@uxq/accessibility` | 可访问性评估         |
+| `@uxq/research`      | 用户研究集成         |
+| `@uxq/theme`         | 主题评价             |
+| `@uxq/tokens`        | 设计令牌检查         |
+| `@uxq/metrics`       | UX 指标              |
+| `@uxq/geometry`      | 几何测量             |
+| `@uxq/color`         | 色彩分析             |
+| `@uxq/browser`       | 浏览器自动化         |
+| `@uxq/conformance`   | 符合性检查           |
 
 上述名称作为本规范的当前架构输入，不表示所有包的职责和边界已经通过最终审查。
 
 ### 2.3 当前应用体系
 
-| Application | 当前职责说明 |
-|---|---|
-| `apps/cli` | 命令行评价工具 |
-| `apps/inspector` | 交互式结果查看器 |
+| Application       | 当前职责说明     |
+| ----------------- | ---------------- |
+| `apps/cli`        | 命令行评价工具   |
+| `apps/inspector`  | 交互式结果查看器 |
 | `apps/playground` | 评价策略演示环境 |
-| `apps/reference` | 参考实现和示例 |
+| `apps/reference`  | 参考实现和示例   |
 
 当前外部集成：
 
@@ -907,21 +907,16 @@ Contracts 的职责不是把所有 TypeScript 类型集中到一个文件，而�
 
 ```typescript
 export interface BrowserObservationPort {
-  capturePage(
-    input: CapturePageInput
-  ): Promise<PageObservation>;
+  capturePage(input: CapturePageInput): Promise<PageObservation>;
 
-  captureScreenshot(
-    input: ScreenshotInput
-  ): Promise<ArtifactReference>;
+  captureScreenshot(input: ScreenshotInput): Promise<ArtifactReference>;
 }
 ```
 
 Browser Adapter 实现该接口：
 
 ```typescript
-export class PlaywrightBrowserAdapter
-  implements BrowserObservationPort {
+export class PlaywrightBrowserAdapter implements BrowserObservationPort {
   // Playwright-specific implementation
 }
 ```
@@ -929,7 +924,7 @@ export class PlaywrightBrowserAdapter
 Domain Package 不应直接引用：
 
 ```typescript
-import { Browser } from "playwright";
+import { Browser } from 'playwright';
 ```
 
 除非该 Package 本身就是基础设施适配器或明确的技术集成包。
@@ -1351,18 +1346,13 @@ packages/measurement/
 消费者应通过：
 
 ```typescript
-import {
-  MeasurementResult,
-  validateMeasurement,
-} from "@uxq/measurement";
+import { MeasurementResult, validateMeasurement } from '@uxq/measurement';
 ```
 
 不得通过：
 
 ```typescript
-import {
-  validateMeasurement,
-} from "@uxq/measurement/src/internal/validator";
+import { validateMeasurement } from '@uxq/measurement/src/internal/validator';
 ```
 
 ### 10.2 Export Boundary
@@ -1449,9 +1439,7 @@ Internal 模块允许重构，但不得被外部包直接使用。
 适当使用：
 
 ```typescript
-import type {
-  MeasurementResult,
-} from "@uxq/contracts";
+import type { MeasurementResult } from '@uxq/contracts';
 ```
 
 但不能仅通过 `import type` 隐藏真正需要的运行时依赖关系。
@@ -1481,9 +1469,7 @@ import type {
   "version": "0.1.0",
   "type": "module",
   "description": "UXQ measurement capabilities",
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -1526,12 +1512,12 @@ Workspace 内部依赖必须使用明确的 Workspace 协议：
 
 具体用途：
 
-| 类型 | 适用范围 |
-|---|---|
-| dependencies | 运行时必须存在的依赖 |
-| devDependencies | 构建、测试、开发依赖 |
-| peerDependencies | 消费者环境必须提供的共享依赖 |
-| optionalDependencies | 可选运行能力 |
+| 类型                 | 适用范围                     |
+| -------------------- | ---------------------------- |
+| dependencies         | 运行时必须存在的依赖         |
+| devDependencies      | 构建、测试、开发依赖         |
+| peerDependencies     | 消费者环境必须提供的共享依赖 |
+| optionalDependencies | 可选运行能力                 |
 
 ### 11.4 运行时依赖最小化
 
@@ -1868,15 +1854,13 @@ interface PackageDependencyRule {
 禁止：
 
 ```typescript
-import { internalFunction }
-  from "@uxq/scoring/src/internal/function";
+import { internalFunction } from '@uxq/scoring/src/internal/function';
 ```
 
 禁止相对路径跨越 Package 边界：
 
 ```typescript
-import { something }
-  from "../../scoring/src/internal/something";
+import { something } from '../../scoring/src/internal/something';
 ```
 
 ### 15.3 包内导入
@@ -2160,28 +2144,28 @@ TypeScript 类型不能替代运行时输入验证。
 
 ### 20.2 测试清单
 
-| 编号 | 测试项目 | 目标 |
-|---|---|---|
-| AT-01 | Package Registry | Package 身份唯一 |
-| AT-02 | Dependency Graph | 生成真实依赖图 |
-| AT-03 | Circular Dependency | 禁止循环依赖 |
-| AT-04 | Layer Direction | 依赖方向合法 |
-| AT-05 | Deep Import | 禁止跨包深层导入 |
-| AT-06 | Forbidden Import | 禁止指定模块导入 |
-| AT-07 | Package Export | Public API 边界有效 |
-| AT-08 | Workspace Protocol | 内部依赖声明正确 |
-| AT-09 | Runtime Dependency | 基础包无不必要依赖 |
-| AT-10 | Adapter Isolation | 基础设施依赖位于适配器边界 |
-| AT-11 | Contract Ownership | 契约来源明确 |
-| AT-12 | Generated Code | 生成代码未被手动修改 |
-| AT-13 | Package Build | 包能够独立构建 |
-| AT-14 | Package Typecheck | 包类型检查通过 |
-| AT-15 | Package Test | 包级测试通过 |
-| AT-16 | Public API Stability | API 导出满足治理约束 |
-| AT-17 | Import Boundary | 跨包源码引用合法 |
-| AT-18 | Layer Leakage | 不存在高层逻辑下沉 |
-| AT-19 | Dependency Exceptions | 例外具有记录和有效期 |
-| AT-20 | Architecture Snapshot | 架构图和清单能够生成 |
+| 编号  | 测试项目              | 目标                       |
+| ----- | --------------------- | -------------------------- |
+| AT-01 | Package Registry      | Package 身份唯一           |
+| AT-02 | Dependency Graph      | 生成真实依赖图             |
+| AT-03 | Circular Dependency   | 禁止循环依赖               |
+| AT-04 | Layer Direction       | 依赖方向合法               |
+| AT-05 | Deep Import           | 禁止跨包深层导入           |
+| AT-06 | Forbidden Import      | 禁止指定模块导入           |
+| AT-07 | Package Export        | Public API 边界有效        |
+| AT-08 | Workspace Protocol    | 内部依赖声明正确           |
+| AT-09 | Runtime Dependency    | 基础包无不必要依赖         |
+| AT-10 | Adapter Isolation     | 基础设施依赖位于适配器边界 |
+| AT-11 | Contract Ownership    | 契约来源明确               |
+| AT-12 | Generated Code        | 生成代码未被手动修改       |
+| AT-13 | Package Build         | 包能够独立构建             |
+| AT-14 | Package Typecheck     | 包类型检查通过             |
+| AT-15 | Package Test          | 包级测试通过               |
+| AT-16 | Public API Stability  | API 导出满足治理约束       |
+| AT-17 | Import Boundary       | 跨包源码引用合法           |
+| AT-18 | Layer Leakage         | 不存在高层逻辑下沉         |
+| AT-19 | Dependency Exceptions | 例外具有记录和有效期       |
+| AT-20 | Architecture Snapshot | 架构图和清单能够生成       |
 
 ### 20.3 架构规则文件
 
@@ -2192,10 +2176,7 @@ TypeScript 类型不能替代运行时输入验证。
 ```json
 {
   "layers": {
-    "foundation": [
-      "@uxq/core",
-      "@uxq/contracts"
-    ],
+    "foundation": ["@uxq/core", "@uxq/contracts"],
     "domain": [
       "@uxq/measurement",
       "@uxq/metrics",
@@ -2207,18 +2188,9 @@ TypeScript 类型不能替代运行时输入验证。
       "@uxq/reporting",
       "@uxq/tasks"
     ],
-    "adapter": [
-      "@uxq/browser"
-    ],
-    "composition": [
-      "@uxq/execution"
-    ],
-    "application": [
-      "@uxq/cli",
-      "@uxq/inspector",
-      "@uxq/playground",
-      "@uxq/reference"
-    ]
+    "adapter": ["@uxq/browser"],
+    "composition": ["@uxq/execution"],
+    "application": ["@uxq/cli", "@uxq/inspector", "@uxq/playground", "@uxq/reference"]
   }
 }
 ```
@@ -2527,30 +2499,30 @@ Package 可以依据明确规则独立演进和维护，不因新增 UX 能力�
 
 ## 25. 最终验收标准
 
-| 编号 | 验收项 | 验收要求 |
-|---|---|---|
-| ARC-01 | Package Inventory | 所有 Workspace Package 均被登记 |
-| ARC-02 | Package Responsibility | 每个 Package 均有明确职责 |
-| ARC-03 | Layer Architecture | 五层架构职责明确 |
-| ARC-04 | Dependency Direction | 所有正式依赖符合批准方向 |
-| ARC-05 | Core Isolation | Core 不依赖领域和基础设施 |
-| ARC-06 | Contracts Isolation | Contracts 不依赖应用及基础设施 |
-| ARC-07 | Browser Isolation | Playwright 限制在 Browser Adapter |
-| ARC-08 | Execution Boundary | Execution 负责组合，不被领域包反向依赖 |
-| ARC-09 | Package API | 每个 Package 具有明确公共导出 |
-| ARC-10 | Deep Import | 禁止跨包内部路径导入 |
-| ARC-11 | Circular Dependency | 不存在未经批准的循环依赖 |
-| ARC-12 | Manifest Integrity | Workspace Manifest 完整合法 |
-| ARC-13 | Schema Governance | 契约具有唯一权威来源 |
-| ARC-14 | Domain/DTO Separation | 领域模型与交换模型明确分离 |
-| ARC-15 | Adapter Ports | 可替换基础设施通过端口接入 |
-| ARC-16 | Package Build | 可构建 Package 能独立构建 |
-| ARC-17 | Package Typecheck | 包级类型检查通过 |
-| ARC-18 | Package Test | 包级测试能够独立执行 |
-| ARC-19 | Architecture Tests | 架构边界由自动化测试保护 |
-| ARC-20 | Dependency Exceptions | 依赖例外均有依据和有效期 |
-| ARC-21 | Architecture Report | 可以生成依赖与边界审计报告 |
-| ARC-22 | Change Governance | 重大架构变化有 ADR 和回滚策略 |
+| 编号   | 验收项                 | 验收要求                               |
+| ------ | ---------------------- | -------------------------------------- |
+| ARC-01 | Package Inventory      | 所有 Workspace Package 均被登记        |
+| ARC-02 | Package Responsibility | 每个 Package 均有明确职责              |
+| ARC-03 | Layer Architecture     | 五层架构职责明确                       |
+| ARC-04 | Dependency Direction   | 所有正式依赖符合批准方向               |
+| ARC-05 | Core Isolation         | Core 不依赖领域和基础设施              |
+| ARC-06 | Contracts Isolation    | Contracts 不依赖应用及基础设施         |
+| ARC-07 | Browser Isolation      | Playwright 限制在 Browser Adapter      |
+| ARC-08 | Execution Boundary     | Execution 负责组合，不被领域包反向依赖 |
+| ARC-09 | Package API            | 每个 Package 具有明确公共导出          |
+| ARC-10 | Deep Import            | 禁止跨包内部路径导入                   |
+| ARC-11 | Circular Dependency    | 不存在未经批准的循环依赖               |
+| ARC-12 | Manifest Integrity     | Workspace Manifest 完整合法            |
+| ARC-13 | Schema Governance      | 契约具有唯一权威来源                   |
+| ARC-14 | Domain/DTO Separation  | 领域模型与交换模型明确分离             |
+| ARC-15 | Adapter Ports          | 可替换基础设施通过端口接入             |
+| ARC-16 | Package Build          | 可构建 Package 能独立构建              |
+| ARC-17 | Package Typecheck      | 包级类型检查通过                       |
+| ARC-18 | Package Test           | 包级测试能够独立执行                   |
+| ARC-19 | Architecture Tests     | 架构边界由自动化测试保护               |
+| ARC-20 | Dependency Exceptions  | 依赖例外均有依据和有效期               |
+| ARC-21 | Architecture Report    | 可以生成依赖与边界审计报告             |
+| ARC-22 | Change Governance      | 重大架构变化有 ADR 和回滚策略          |
 
 验收必须基于实际源码、Package Manifest、构建测试和架构验证结果。
 

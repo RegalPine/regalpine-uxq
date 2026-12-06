@@ -1,0 +1,15 @@
+{
+  "updatedAt": "2026-12-06T13:28:15.798Z",
+  "node": "v24.9.0",
+  "platform": "win32",
+  "tolerance": 3,
+  "targets": {
+    "resourceGuard.evaluate": {
+      "maxP95Ms": 1,
+      "maxFailureRatio": 0
+    },
+    "concurrency.isolated": {
+      "maxDurationMs": 6
+    }
+  }
+}

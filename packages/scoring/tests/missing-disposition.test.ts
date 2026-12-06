@@ -9,10 +9,20 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import type { MeasurementStatus, MetricResult, ScoringPolicy, ScoreResult, ScoreBinding } from '@uxq/contracts';
+import type {
+  MeasurementStatus,
+  MetricResult,
+  ScoringPolicy,
+  ScoreResult,
+  ScoreBinding,
+} from '@uxq/contracts';
 import {
-  classifyMissing, classifyScoreMissing, scoreLimitationTag, hasImputedLimitation,
-  IMPUTED_TAG, MISSING_TAG_PREFIX,
+  classifyMissing,
+  classifyScoreMissing,
+  scoreLimitationTag,
+  hasImputedLimitation,
+  IMPUTED_TAG,
+  MISSING_TAG_PREFIX,
 } from '../src/missing.js';
 import { aggregateDimension, scoreMetric } from '../src/index.js';
 
@@ -43,7 +53,9 @@ describe('classifyScoreMissing / scoreLimitationTag', () => {
     expect(scoreLimitationTag('INSUFFICIENT_INPUTS')).toBe(`${MISSING_TAG_PREFIX}NOT_MEASURED`);
   });
   it('CALCULATION_FAILED → MISSING:MEASUREMENT_FAILED', () => {
-    expect(scoreLimitationTag('CALCULATION_FAILED')).toBe(`${MISSING_TAG_PREFIX}MEASUREMENT_FAILED`);
+    expect(scoreLimitationTag('CALCULATION_FAILED')).toBe(
+      `${MISSING_TAG_PREFIX}MEASUREMENT_FAILED`,
+    );
   });
 });
 
@@ -66,8 +78,14 @@ function binding(metricId: string): ScoreBinding {
 }
 function metric(id: string, status: MeasurementStatus, value?: unknown): MetricResult {
   return {
-    id, schemaVersion: '1.0.0', createdAt: '2026-01-01T00:00:00Z', runId: 'run-1',
-    metricId: `def-${id}`, dimensionId: 'D01', status, value,
+    id,
+    schemaVersion: '1.0.0',
+    createdAt: '2026-01-01T00:00:00Z',
+    runId: 'run-1',
+    metricId: `def-${id}`,
+    dimensionId: 'D01',
+    status,
+    value,
   } as unknown as MetricResult;
 }
 const policy = { id: 'p', version: '1.0.0' } as ScoringPolicy;
@@ -94,29 +112,49 @@ describe('scoreMetric 缺失语义', () => {
 
 function makePolicy(missingPolicy: ScoringPolicy['missingPolicy']): ScoringPolicy {
   return {
-    id: 'policy-test', schemaVersion: '1.0.0', createdAt: NOW, version: '1.0.0', status: 'ACTIVE',
+    id: 'policy-test',
+    schemaVersion: '1.0.0',
+    createdAt: NOW,
+    version: '1.0.0',
+    status: 'ACTIVE',
     bindings: [
       { metricId: 'm1', dimensionId: 'D01', normalization: { method: 'NONE' }, weight: 1 },
       { metricId: 'm2', dimensionId: 'D01', normalization: { method: 'NONE' }, weight: 1 },
     ],
     dimensions: [{ dimensionId: 'D01', weight: 1, minimumCoverage: 0 }],
-    missingPolicy, minimumCoverage: 0, allowPartial: true,
-    criticalRuleIds: [], riskSeverities: [], rationale: 'test',
+    missingPolicy,
+    minimumCoverage: 0,
+    allowPartial: true,
+    criticalRuleIds: [],
+    riskSeverities: [],
+    rationale: 'test',
   } as unknown as ScoringPolicy;
 }
 function score(id: string, status: ScoreResult['status']): ScoreResult {
   return {
-    id, schemaVersion: '1.0.0', createdAt: NOW, runId: 'run-1', metricResultId: `mr-${id}`,
-    metricId: id, policyId: 'p', policyVersion: '1.0.0', weight: 1, calculatedAt: NOW,
-    status, ...(status === 'SCORED' ? { value: 80 } : {}),
+    id,
+    schemaVersion: '1.0.0',
+    createdAt: NOW,
+    runId: 'run-1',
+    metricResultId: `mr-${id}`,
+    metricId: id,
+    policyId: 'p',
+    policyVersion: '1.0.0',
+    weight: 1,
+    calculatedAt: NOW,
+    status,
+    ...(status === 'SCORED' ? { value: 80 } : {}),
   } as ScoreResult;
 }
 
 describe('aggregateDimension 缺失披露', () => {
   it('被排除评分写入结构化 MISSING 标签', () => {
     const result = aggregateDimension(
-      makePolicy('EXCLUDE_WITH_DISCLOSURE'), 'D01',
-      [score('m1', 'SCORED'), score('m2', 'INSUFFICIENT_INPUTS')], 'run-1', NOW,
+      makePolicy('EXCLUDE_WITH_DISCLOSURE'),
+      'D01',
+      [score('m1', 'SCORED'), score('m2', 'INSUFFICIENT_INPUTS')],
+      'run-1',
+      NOW,
     );
     expect(result.limitations).toEqual([`${MISSING_TAG_PREFIX}NOT_MEASURED`]);
     expect(result.excludedMetricIds).toEqual(['m2']);
@@ -127,7 +165,8 @@ describe('aggregateDimension 缺失披露', () => {
 
   it('IMPUTE_WITH_METHOD 显式拒绝（尚未实现）', () => {
     const p = makePolicy('IMPUTE_WITH_METHOD');
-    expect(() => aggregateDimension(p, 'D01', [score('m1', 'SCORED')], 'run-1', NOW))
-      .toThrowError(/UNSUPPORTED_MISSING_POLICY|插补/);
+    expect(() => aggregateDimension(p, 'D01', [score('m1', 'SCORED')], 'run-1', NOW)).toThrowError(
+      /UNSUPPORTED_MISSING_POLICY|插补/,
+    );
   });
 });

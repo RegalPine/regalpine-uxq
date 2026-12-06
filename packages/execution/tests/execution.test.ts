@@ -4,7 +4,16 @@ import path from 'node:path';
 import { describe, expect, it, beforeEach, afterEach } from 'vitest';
 import type { Clock, Timestamp } from '@uxq/core';
 import type { EvaluationDefinition, EvaluationRun, RunContext, PlannedStep } from '@uxq/contracts';
-import { openLocalStore, compilePlan, createRun, executeRun, cancelRun, createEvaluationExecutor, persistEvaluation, runBundle } from '@uxq/execution';
+import {
+  openLocalStore,
+  compilePlan,
+  createRun,
+  executeRun,
+  cancelRun,
+  createEvaluationExecutor,
+  persistEvaluation,
+  runBundle,
+} from '@uxq/execution';
 import { validateEvaluation } from '@uxq/contracts';
 import type { RunStore } from '@uxq/execution';
 
@@ -71,7 +80,17 @@ function makeDefinition(overrides?: Partial<EvaluationDefinition>): EvaluationDe
       name: '测试策略',
       mode: 'SCORE',
       bindings: [
-        { metricId: 'metric-1', weight: 1, normalization: 'PIECEWISE_LINEAR', min: 0, max: 10000, controlPoints: [{x: 0, y: 100}, {x: 10000, y: 0}] },
+        {
+          metricId: 'metric-1',
+          weight: 1,
+          normalization: 'PIECEWISE_LINEAR',
+          min: 0,
+          max: 10000,
+          controlPoints: [
+            { x: 0, y: 100 },
+            { x: 10000, y: 0 },
+          ],
+        },
       ],
       dimensions: [{ dimensionId: 'D01', weight: 1, minimumCoverage: 0 }],
       missingPolicy: 'EXCLUDE_WITH_DISCLOSURE',
@@ -482,7 +501,9 @@ describe('执行引擎', () => {
     expect(stored.steps.length).toBe(3);
     expect(stored.metrics[0]).toMatchObject({ status: 'MEASURED', value: 1500 });
     expect(snapshot.evaluation.overallScore).toBe(85);
-    expect(stored.events.map((event) => event.sequence)).toEqual(stored.events.map((_, index) => index + 1));
+    expect(stored.events.map((event) => event.sequence)).toEqual(
+      stored.events.map((_, index) => index + 1),
+    );
     expect(() => validateEvaluation(runBundle(stored), snapshot)).not.toThrow();
     expect((await store.loadRun(run.id)).snapshots?.[0]?.evaluation.overallScore).toBe(85);
   });
@@ -494,7 +515,11 @@ describe('执行引擎', () => {
     expect(stored.run.status).toBe('FAILED');
     expect(stored.run.executionCommitted).toBe(true);
     const snapshot = await persistEvaluation(stored, store, definition.policy, clock);
-    expect(snapshot.evaluation).toMatchObject({ evaluationStatus: 'EXECUTION_FAILED', overallScore: null, overallOutcome: 'INCONCLUSIVE' });
+    expect(snapshot.evaluation).toMatchObject({
+      evaluationStatus: 'EXECUTION_FAILED',
+      overallScore: null,
+      overallOutcome: 'INCONCLUSIVE',
+    });
     const reloaded = await store.loadRun(run.id);
     expect(reloaded.manifest.evaluations).toHaveLength(1);
     expect(() => validateEvaluation(runBundle(reloaded), snapshot)).not.toThrow();
@@ -509,16 +534,25 @@ describe('执行引擎', () => {
       const stored = await executeRun(run.id, { store, clock, executeStep: pipeline.executeStep });
       const original = await persistEvaluation(stored, store, definition.policy, clock);
       const metrics = structuredClone(stored.metrics);
-      const expiredClock: Clock = { now: () => '2025-03-01T00:00:00Z' as Timestamp, monotonic: () => 0 };
+      const expiredClock: Clock = {
+        now: () => '2025-03-01T00:00:00Z' as Timestamp,
+        monotonic: () => 0,
+      };
       const expired = await persistEvaluation(stored, store, definition.policy, expiredClock);
-      expect(expired.evaluation).toMatchObject({ overallOutcome: 'INCONCLUSIVE', overallScore: null, evaluationStatus: 'INSUFFICIENT_EVIDENCE' });
+      expect(expired.evaluation).toMatchObject({
+        overallOutcome: 'INCONCLUSIVE',
+        overallScore: null,
+        evaluationStatus: 'INSUFFICIENT_EVIDENCE',
+      });
       expect(expired.scores.every((score) => score.status !== 'SCORED')).toBe(true);
       expect(stored.metrics).toEqual(metrics);
       expect(original.evaluation.overallScore).toBe(85);
       const reloaded = await store.loadRun(run.id);
       expect(reloaded.snapshots).toHaveLength(2);
       expect(() => validateEvaluation(runBundle(reloaded), expired)).not.toThrow();
-    } finally { await pipeline.close(); }
+    } finally {
+      await pipeline.close();
+    }
   });
 
   it('步骤失败导致 PARTIAL', async () => {

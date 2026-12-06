@@ -125,6 +125,15 @@ export type MetricDefinition = BaseRecord & {
   applicable: boolean;
   evidenceRequired: boolean;
   limitations: TextList;
+  operationalDefinition?: Text;
+  measurementApproach?: 'AUTOMATED' | 'EXPERT_REVIEW' | 'USER_RESEARCH' | 'BEHAVIORAL';
+  validity?: {
+    reliabilityBasis?: Text;
+    benchmarkSource?: Text;
+    constructValidity?: Text;
+    isProxy?: boolean;
+    applicabilityLimits?: TextList;
+  };
 };
 export type RuleExpression =
   | {
@@ -956,8 +965,8 @@ export interface FindingTemplate {
   severity: Severity;
   priority: Priority;
   confidence: Confidence;
-  entityId: Id;
-  scenarioId: Id;
+  entityId?: Id;
+  scenarioId?: Id;
 }
 export interface ScoreBinding {
   metricId: Id;

@@ -49,6 +49,34 @@ const allowed: Record<string, string[]> = {
   geometry: ['core'],
 };
 
+/**
+ * 3.1-A 包分类清单（UXQ-IMP-03-01）：三层架构的显式定位。
+ * tier 数值越小越基础；依赖方向只允许从高 tier 指向低 tier 或同 tier。
+ */
+const tiers: Record<string, number> = {
+  core: 0,
+  contracts: 0,
+  measurement: 1,
+  metrics: 1,
+  rules: 1,
+  tasks: 1,
+  evidence: 1,
+  scoring: 1,
+  diagnostic: 1,
+  browser: 1,
+  regression: 1,
+  reporting: 1,
+  cognition: 1,
+  research: 1,
+  accessibility: 1,
+  conformance: 1,
+  tokens: 1,
+  theme: 1,
+  color: 1,
+  geometry: 1,
+  execution: 2,
+};
+
 async function directories(directory: string): Promise<string[]> {
   try {
     return (await readdir(directory, { withFileTypes: true }))
@@ -160,9 +188,10 @@ describe('公开导出与依赖边界', () => {
           expect(declared[dep], `${file} 未声明依赖 ${dep}`).toBeDefined();
           if (dep.startsWith('@uxq/')) expect(specifier, '跨包仅使用公开根入口').toBe(dep);
           if (dep.includes('playwright'))
-            expect(['browser', 'reference', 'cli'].includes(shortName), `${name} 泄漏浏览器依赖`).toBe(
-              true,
-            );
+            expect(
+              ['browser', 'reference', 'cli'].includes(shortName),
+              `${name} 泄漏浏览器依赖`,
+            ).toBe(true);
         }
         if (shortName !== 'contracts') {
           expect(source, `${file} 不得另定义公共状态`).not.toMatch(
@@ -181,5 +210,26 @@ describe('公开导出与依赖边界', () => {
     };
     const done = new Set<string>();
     for (const name of graph.keys()) visit(name, new Set(), done);
+  });
+
+  it('每个包均有分层定位，且依赖方向不违反三层架构（3.1-A/B）', async () => {
+    for (const root of await directories('packages')) {
+      const manifest = JSON.parse(
+        await readFile(path.join(root, 'package.json'), 'utf8'),
+      ) as PackageManifest;
+      const shortName = manifest.name.replace('@uxq/', '');
+      expect(tiers[shortName], `${manifest.name} 必须登记分层定位`).toBeDefined();
+      const ownTier = tiers[shortName]!;
+      const declared = { ...manifest.dependencies, ...manifest.devDependencies };
+      for (const dep of Object.keys(declared).filter((d) => d.startsWith('@uxq/'))) {
+        const depTier = tiers[dep.replace('@uxq/', '')];
+        expect(depTier, `依赖 ${dep} 未分层`).toBeDefined();
+        // 禁止基础层依赖更高层（低 tier → 高 tier）。
+        expect(
+          depTier! <= ownTier,
+          `${manifest.name}（tier ${ownTier}）不得依赖更高层 ${dep}（tier ${depTier}）`,
+        ).toBe(true);
+      }
+    }
   });
 });

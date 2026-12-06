@@ -215,7 +215,10 @@
         "normalization": "PIECEWISE_LINEAR",
         "min": 0,
         "max": 100,
-        "controlPoints": [{"x": 0, "y": 0}, {"x": 100, "y": 100}]
+        "controlPoints": [
+          { "x": 0, "y": 0 },
+          { "x": 100, "y": 100 }
+        ]
       },
       {
         "metricId": "metric-task-time",
@@ -223,7 +226,10 @@
         "normalization": "PIECEWISE_LINEAR",
         "min": 0,
         "max": 30000,
-        "controlPoints": [{"x": 0, "y": 100}, {"x": 30000, "y": 0}]
+        "controlPoints": [
+          { "x": 0, "y": 100 },
+          { "x": 30000, "y": 0 }
+        ]
       },
       {
         "metricId": "metric-error-rate",
@@ -231,7 +237,10 @@
         "normalization": "PIECEWISE_LINEAR",
         "min": 0,
         "max": 10,
-        "controlPoints": [{"x": 0, "y": 100}, {"x": 10, "y": 0}]
+        "controlPoints": [
+          { "x": 0, "y": 100 },
+          { "x": 10, "y": 0 }
+        ]
       },
       {
         "metricId": "metric-img-alt-missing",
@@ -239,7 +248,10 @@
         "normalization": "PIECEWISE_LINEAR",
         "min": 0,
         "max": 5,
-        "controlPoints": [{"x": 0, "y": 100}, {"x": 5, "y": 0}]
+        "controlPoints": [
+          { "x": 0, "y": 100 },
+          { "x": 5, "y": 0 }
+        ]
       },
       {
         "metricId": "metric-color-contrast-ratio",
@@ -256,7 +268,10 @@
         "normalization": "PIECEWISE_LINEAR",
         "min": 0,
         "max": 100,
-        "controlPoints": [{"x": 0, "y": 0}, {"x": 100, "y": 100}]
+        "controlPoints": [
+          { "x": 0, "y": 0 },
+          { "x": 100, "y": 100 }
+        ]
       }
     ],
     "dimensions": [

@@ -24,14 +24,14 @@ UXQ 采用多维度评价模型，对目标产品的用户体验质量进行系�
 
 当前实现已经建立六个正式评价维度：
 
-| ID | 维度名称 |
-|---|---|
-| D01 | 任务有效性 |
-| D02 | 操作效率 |
-| D03 | 可理解性与认知支持 |
-| D04 | 可访问性与包容性 |
+| ID  | 维度名称             |
+| --- | -------------------- |
+| D01 | 任务有效性           |
+| D02 | 操作效率             |
+| D03 | 可理解性与认知支持   |
+| D04 | 可访问性与包容性     |
 | D05 | 交互可靠性与错误恢复 |
-| D06 | 主观体验 |
+| D06 | 主观体验             |
 
 与此同时，产品说明中存在覆盖 16 个 UX 评价维度的描述，但当前正式契约尚未建立对应的十六维机器可读定义。
 
@@ -96,14 +96,14 @@ UXQ 当前正式一级评价维度确定为六个。
 
 现有 `D01–D06` 标识和名称作为兼容性基线保留。
 
-| ID | 正式名称 | 英文名称 |
-|---|---|---|
-| D01 | 任务有效性 | Task Effectiveness |
-| D02 | 操作效率 | Operational Efficiency |
-| D03 | 可理解性与认知支持 | Understandability and Cognitive Support |
-| D04 | 可访问性与包容性 | Accessibility and Inclusion |
+| ID  | 正式名称             | 英文名称                                   |
+| --- | -------------------- | ------------------------------------------ |
+| D01 | 任务有效性           | Task Effectiveness                         |
+| D02 | 操作效率             | Operational Efficiency                     |
+| D03 | 可理解性与认知支持   | Understandability and Cognitive Support    |
+| D04 | 可访问性与包容性     | Accessibility and Inclusion                |
 | D05 | 交互可靠性与错误恢复 | Interaction Reliability and Error Recovery |
-| D06 | 主观体验 | Subjective Experience |
+| D06 | 主观体验             | Subjective Experience                      |
 
 以上六个一级维度是本规范定义的内置维度。
 
@@ -191,14 +191,14 @@ ScoringPolicy 回答：
 
 Dimension Catalog 包含以下核心对象：
 
-| 对象 | 职责 |
-|---|---|
-| DimensionCatalog | 维度目录及版本管理 |
-| DimensionDefinition | 一级或二级维度定义 |
-| DimensionRelationship | 维度之间的层级关系 |
-| MetricBinding | 维度与指标的关联 |
-| DimensionLifecycle | 维度生命周期 |
-| DimensionCompatibility | 维度版本兼容关系 |
+| 对象                   | 职责               |
+| ---------------------- | ------------------ |
+| DimensionCatalog       | 维度目录及版本管理 |
+| DimensionDefinition    | 一级或二级维度定义 |
+| DimensionRelationship  | 维度之间的层级关系 |
+| MetricBinding          | 维度与指标的关联   |
+| DimensionLifecycle     | 维度生命周期       |
+| DimensionCompatibility | 维度版本兼容关系   |
 
 ### 3.2 领域关系
 
@@ -311,13 +311,13 @@ DimensionCatalog 是权威维度目录。
 
 典型指标：
 
-| 指标方向 | 示例 |
-|---|---|
-| 完成情况 | Task Completion Rate |
-| 成功情况 | Task Success Rate |
-| 结果质量 | Task Outcome Correctness |
-| 失败情况 | Task Failure Rate |
-| 完整性 | Task Completion Completeness |
+| 指标方向 | 示例                         |
+| -------- | ---------------------------- |
+| 完成情况 | Task Completion Rate         |
+| 成功情况 | Task Success Rate            |
+| 结果质量 | Task Outcome Correctness     |
+| 失败情况 | Task Failure Rate            |
+| 完整性   | Task Completion Completeness |
 
 测量方式：
 
@@ -361,12 +361,12 @@ DimensionCatalog 是权威维度目录。
 
 典型指标：
 
-| 指标方向 | 示例 |
-|---|---|
-| 时间 | Task Completion Time |
-| 操作数量 | Interaction Count |
-| 路径长度 | Task Path Length |
-| 输入成本 | Input Effort |
+| 指标方向 | 示例                        |
+| -------- | --------------------------- |
+| 时间     | Task Completion Time        |
+| 操作数量 | Interaction Count           |
+| 路径长度 | Task Path Length            |
+| 输入成本 | Input Effort                |
 | 操作冗余 | Redundant Interaction Ratio |
 
 测量方式：
@@ -413,13 +413,13 @@ DimensionCatalog 是权威维度目录。
 
 典型指标：
 
-| 指标方向 | 示例 |
-|---|---|
-| 内容理解 | Content Comprehensibility |
-| 导航理解 | Navigation Understandability |
-| 操作可预测性 | Interaction Predictability |
-| 认知负荷 | Cognitive Load |
-| 信息组织 | Information Organization |
+| 指标方向     | 示例                         |
+| ------------ | ---------------------------- |
+| 内容理解     | Content Comprehensibility    |
+| 导航理解     | Navigation Understandability |
+| 操作可预测性 | Interaction Predictability   |
+| 认知负荷     | Cognitive Load               |
+| 信息组织     | Information Organization     |
 
 测量方式：
 
@@ -467,14 +467,14 @@ DOM 元素数量、页面文本数量和自动化执行步骤不能单独作为�
 
 典型指标：
 
-| 指标方向 | 示例 |
-|---|---|
-| 键盘操作 | Keyboard Accessibility |
-| 语义完整性 | Semantic Accessibility |
-| 对比度 | Color Contrast |
-| 焦点管理 | Focus Management |
-| 辅助技术 | Assistive Technology Support |
-| 包容性 | Inclusive Interaction Support |
+| 指标方向   | 示例                          |
+| ---------- | ----------------------------- |
+| 键盘操作   | Keyboard Accessibility        |
+| 语义完整性 | Semantic Accessibility        |
+| 对比度     | Color Contrast                |
+| 焦点管理   | Focus Management              |
+| 辅助技术   | Assistive Technology Support  |
+| 包容性     | Inclusive Interaction Support |
 
 测量方式：
 
@@ -522,14 +522,14 @@ DOM 元素数量、页面文本数量和自动化执行步骤不能单独作为�
 
 典型指标：
 
-| 指标方向 | 示例 |
-|---|---|
-| 交互可靠性 | Interaction Reliability |
-| 状态一致性 | State Consistency |
-| 错误发生 | Interaction Error Rate |
-| 错误反馈 | Error Feedback Quality |
-| 恢复能力 | Error Recovery Success Rate |
-| 撤销支持 | Undo and Recovery Support |
+| 指标方向   | 示例                        |
+| ---------- | --------------------------- |
+| 交互可靠性 | Interaction Reliability     |
+| 状态一致性 | State Consistency           |
+| 错误发生   | Interaction Error Rate      |
+| 错误反馈   | Error Feedback Quality      |
+| 恢复能力   | Error Recovery Success Rate |
+| 撤销支持   | Undo and Recovery Support   |
 
 测量方式：
 
@@ -576,14 +576,14 @@ DOM 元素数量、页面文本数量和自动化执行步骤不能单独作为�
 
 典型指标：
 
-| 指标方向 | 示例 |
-|---|---|
-| 满意度 | User Satisfaction |
-| 易用性感知 | Perceived Usability |
-| 信心 | User Confidence |
-| 信任 | User Trust |
-| 情感体验 | Emotional Experience |
-| 推荐意愿 | Recommendation Intention |
+| 指标方向   | 示例                     |
+| ---------- | ------------------------ |
+| 满意度     | User Satisfaction        |
+| 易用性感知 | Perceived Usability      |
+| 信心       | User Confidence          |
+| 信任       | User Trust               |
+| 情感体验   | Emotional Experience     |
+| 推荐意愿   | Recommendation Intention |
 
 测量方式：
 
@@ -704,7 +704,7 @@ interface DimensionCatalog {
   schemaVersion: string;
 
   locale: string;
-  status: "DRAFT" | "ACTIVE" | "DEPRECATED";
+  status: 'DRAFT' | 'ACTIVE' | 'DEPRECATED';
 
   dimensions: DimensionDefinition[];
 
@@ -729,7 +729,7 @@ interface DimensionDefinition {
   description: string;
   evaluationObjective: string;
 
-  level: "ROOT" | "SUBDIMENSION";
+  level: 'ROOT' | 'SUBDIMENSION';
 
   parentDimensionId: string | null;
 
@@ -742,11 +742,7 @@ interface DimensionDefinition {
 
   evidenceRequirements: string[];
 
-  status:
-    | "DRAFT"
-    | "ACTIVE"
-    | "DEPRECATED"
-    | "RETIRED";
+  status: 'DRAFT' | 'ACTIVE' | 'DEPRECATED' | 'RETIRED';
 
   introducedIn: string;
   deprecatedIn?: string;
@@ -781,13 +777,9 @@ interface MetricBinding {
 
   relatedDimensionIds: string[];
 
-  bindingType:
-    | "PRIMARY"
-    | "RELATED";
+  bindingType: 'PRIMARY' | 'RELATED';
 
-  status:
-    | "ACTIVE"
-    | "DEPRECATED";
+  status: 'ACTIVE' | 'DEPRECATED';
 }
 ```
 
@@ -815,14 +807,14 @@ Dimension ID 必须满足：
 
 保留现有标识：
 
-| 维度 | ID |
-|---|---|
-| 任务有效性 | D01 |
-| 操作效率 | D02 |
-| 可理解性与认知支持 | D03 |
-| 可访问性与包容性 | D04 |
+| 维度                 | ID  |
+| -------------------- | --- |
+| 任务有效性           | D01 |
+| 操作效率             | D02 |
+| 可理解性与认知支持   | D03 |
+| 可访问性与包容性     | D04 |
 | 交互可靠性与错误恢复 | D05 |
-| 主观体验 | D06 |
+| 主观体验             | D06 |
 
 ### 7.3 二级维度 ID
 
@@ -1103,24 +1095,15 @@ schemas/
 
 ```typescript
 type DimensionId = string & {
-  readonly __brand: "DimensionId";
+  readonly __brand: 'DimensionId';
 };
 
-type RootDimensionId =
-  | "D01"
-  | "D02"
-  | "D03"
-  | "D04"
-  | "D05"
-  | "D06";
+type RootDimensionId = 'D01' | 'D02' | 'D03' | 'D04' | 'D05' | 'D06';
 
 interface DimensionCatalogRegistry {
   catalogVersion: string;
 
-  dimensions: ReadonlyMap<
-    DimensionId,
-    DimensionDefinition
-  >;
+  dimensions: ReadonlyMap<DimensionId, DimensionDefinition>;
 
   has(id: DimensionId): boolean;
 
@@ -1141,14 +1124,14 @@ interface DimensionCatalogRegistry {
 建议提供：
 
 ```typescript
-getDimension(id)
-getDimensionName(id, locale)
-getParentDimension(id)
-getChildDimensions(id)
-getDimensionAncestors(id)
-getDimensionDescendants(id)
-validateDimensionReference(id)
-getDimensionCatalog(version)
+getDimension(id);
+getDimensionName(id, locale);
+getParentDimension(id);
+getChildDimensions(id);
+getDimensionAncestors(id);
+getDimensionDescendants(id);
+validateDimensionReference(id);
+getDimensionCatalog(version);
 ```
 
 所有调用方必须通过统一目录访问维度元数据。
@@ -1280,15 +1263,15 @@ Finding 应当可以关联一个或多个评价维度。
 
 必须覆盖：
 
-| 测试场景 | 预期结果 |
-|---|---|
-| 重复 Dimension ID | 拒绝 |
-| 不存在的父维度 | 拒绝 |
-| 一级维度具有非法父节点 | 拒绝 |
-| 循环父子关系 | 拒绝 |
-| 非法层级 | 拒绝 |
+| 测试场景               | 预期结果           |
+| ---------------------- | ------------------ |
+| 重复 Dimension ID      | 拒绝               |
+| 不存在的父维度         | 拒绝               |
+| 一级维度具有非法父节点 | 拒绝               |
+| 循环父子关系           | 拒绝               |
+| 非法层级               | 拒绝               |
 | 已退役维度被新定义引用 | 按生命周期策略拒绝 |
-| 无效目录版本 | 拒绝 |
+| 无效目录版本           | 拒绝               |
 
 ### 14.3 Metric Binding Tests
 

@@ -244,18 +244,18 @@ UX 回归必须能够在以下层级识别：
 
 UXQ 应明确区分以下领域对象：
 
-| 对象 | 说明 |
-|---|---|
-| Evaluation | 一次完整评价活动 |
-| Evaluation Run | 一次具体执行 |
-| Evaluation Snapshot | 评价结果及其依赖定义的冻结快照 |
-| Evaluation Baseline | 被选作比较基准的历史评价快照 |
-| Regression Comparison | 两个评价快照之间的比较 |
-| Comparison Dimension | 本次比较的指标或维度范围 |
-| Regression Signal | 检测到的潜在回归信号 |
-| Regression Finding | 经确认的回归问题 |
-| Regression Report | 回归评价报告 |
-| Verification Evaluation | 用于验证修复效果的新评价 |
+| 对象                    | 说明                           |
+| ----------------------- | ------------------------------ |
+| Evaluation              | 一次完整评价活动               |
+| Evaluation Run          | 一次具体执行                   |
+| Evaluation Snapshot     | 评价结果及其依赖定义的冻结快照 |
+| Evaluation Baseline     | 被选作比较基准的历史评价快照   |
+| Regression Comparison   | 两个评价快照之间的比较         |
+| Comparison Dimension    | 本次比较的指标或维度范围       |
+| Regression Signal       | 检测到的潜在回归信号           |
+| Regression Finding      | 经确认的回归问题               |
+| Regression Report       | 回归评价报告                   |
+| Verification Evaluation | 用于验证修复效果的新评价       |
 
 ### 3.2 Evaluation 与 Evaluation Run
 
@@ -432,15 +432,15 @@ Baseline 是被正式指定为比较参照的评价快照。
 
 UXQ 至少支持：
 
-| 类型 | 标识 | 说明 |
-|---|---|---|
-| 初始基线 | INITIAL_BASELINE | 产品首次正式评价 |
-| 发布基线 | RELEASE_BASELINE | 正式发布版本评价 |
-| 质量基线 | QUALITY_BASELINE | 满足既定质量目标的版本 |
-| 修复前基线 | PRE_FIX_BASELINE | 某项改进实施前的评价 |
+| 类型         | 标识                 | 说明                     |
+| ------------ | -------------------- | ------------------------ |
+| 初始基线     | INITIAL_BASELINE     | 产品首次正式评价         |
+| 发布基线     | RELEASE_BASELINE     | 正式发布版本评价         |
+| 质量基线     | QUALITY_BASELINE     | 满足既定质量目标的版本   |
+| 修复前基线   | PRE_FIX_BASELINE     | 某项改进实施前的评价     |
 | 最近稳定基线 | LAST_STABLE_BASELINE | 最近一次被认可的稳定版本 |
-| 人工指定基线 | MANUAL_BASELINE | 经授权选择的比较参照 |
-| 历史基线 | HISTORICAL_BASELINE | 指定时间或历史版本的基线 |
+| 人工指定基线 | MANUAL_BASELINE      | 经授权选择的比较参照     |
+| 历史基线     | HISTORICAL_BASELINE  | 指定时间或历史版本的基线 |
 
 ### 5.3 基线选择规则
 
@@ -631,12 +631,12 @@ Snapshot 应能够回答：
 
 建议定义四级比较能力：
 
-| 级别 | 标识 | 含义 |
-|---|---|---|
-| 直接可比 | DIRECT_COMPARABLE | 可按相同测量与评分口径直接比较 |
-| 转换后可比 | TRANSFORMABLE | 存在经过验证的转换方法 |
-| 方向性可比 | DIRECTIONAL_ONLY | 可以识别变化方向，但不能直接比较绝对差值 |
-| 不可比较 | NOT_COMPARABLE | 缺乏足够依据支持比较 |
+| 级别       | 标识              | 含义                                     |
+| ---------- | ----------------- | ---------------------------------------- |
+| 直接可比   | DIRECT_COMPARABLE | 可按相同测量与评分口径直接比较           |
+| 转换后可比 | TRANSFORMABLE     | 存在经过验证的转换方法                   |
+| 方向性可比 | DIRECTIONAL_ONLY  | 可以识别变化方向，但不能直接比较绝对差值 |
+| 不可比较   | NOT_COMPARABLE    | 缺乏足够依据支持比较                     |
 
 ### 7.3 DIRECT_COMPARABLE
 
@@ -840,18 +840,18 @@ Snapshot 应能够回答：
 
 ### 8.9 比较矩阵示例
 
-| 检查对象 | 变化是否必然阻断 | 处理方式 |
-|---|---|---|
-| 产品版本 | 否 | 本身就是比较对象 |
-| Dimension 定义 | 视变化程度而定 | 兼容性审查 |
-| Metric 语义 | 通常是 | 需要映射或阻断 |
-| Measurement Protocol | 视影响而定 | 验证转换或阻断 |
-| 浏览器版本 | 否 | 分析环境影响 |
-| 评分权重 | 不能忽略 | 新旧模型分开分析 |
-| Calibration Profile | 不能忽略 | 映射验证或分开评分 |
-| 任务定义 | 视变化而定 | 确定共同测量范围 |
-| 样本构成 | 视研究设计而定 | 分层或统计调整 |
-| 证据缺失 | 可能阻断 | 降低比较范围或阻断 |
+| 检查对象             | 变化是否必然阻断 | 处理方式           |
+| -------------------- | ---------------- | ------------------ |
+| 产品版本             | 否               | 本身就是比较对象   |
+| Dimension 定义       | 视变化程度而定   | 兼容性审查         |
+| Metric 语义          | 通常是           | 需要映射或阻断     |
+| Measurement Protocol | 视影响而定       | 验证转换或阻断     |
+| 浏览器版本           | 否               | 分析环境影响       |
+| 评分权重             | 不能忽略         | 新旧模型分开分析   |
+| Calibration Profile  | 不能忽略         | 映射验证或分开评分 |
+| 任务定义             | 视变化而定       | 确定共同测量范围   |
+| 样本构成             | 视研究设计而定   | 分层或统计调整     |
+| 证据缺失             | 可能阻断         | 降低比较范围或阻断 |
 
 ---
 
@@ -1520,13 +1520,13 @@ Finding Severity 表示某个 UX 问题本身的严重程度。
 
 ### 17.3 建议等级
 
-| 等级 | 标识 | 定义 |
-|---|---|---|
+| 等级     | 标识        | 定义                               |
+| -------- | ----------- | ---------------------------------- |
 | 致命回归 | R0 CRITICAL | 关键任务或核心使用能力受到严重影响 |
-| 高严重度 | R1 HIGH | 重要任务或大量用户受到明显影响 |
-| 中严重度 | R2 MODERATE | 部分使用场景出现明显质量退化 |
-| 低严重度 | R3 LOW | 影响范围或严重程度有限 |
-| 轻微回归 | R4 COSMETIC | 轻微体验退化，未形成实质功能障碍 |
+| 高严重度 | R1 HIGH     | 重要任务或大量用户受到明显影响     |
+| 中严重度 | R2 MODERATE | 部分使用场景出现明显质量退化       |
+| 低严重度 | R3 LOW      | 影响范围或严重程度有限             |
+| 轻微回归 | R4 COSMETIC | 轻微体验退化，未形成实质功能障碍   |
 
 ### 17.4 严重度判定
 
@@ -1862,11 +1862,7 @@ interface RegressionComparison {
   };
 
   compatibility: {
-    overallStatus:
-      | "DIRECT_COMPARABLE"
-      | "TRANSFORMABLE"
-      | "DIRECTIONAL_ONLY"
-      | "NOT_COMPARABLE";
+    overallStatus: 'DIRECT_COMPARABLE' | 'TRANSFORMABLE' | 'DIRECTIONAL_ONLY' | 'NOT_COMPARABLE';
 
     compatibleMetricIds: string[];
 
@@ -1877,11 +1873,7 @@ interface RegressionComparison {
     assessmentReference: string;
   };
 
-  comparisonMethod:
-    | "DIRECT"
-    | "TRANSFORMED"
-    | "COMMON_SCOPE"
-    | "DIRECTIONAL";
+  comparisonMethod: 'DIRECT' | 'TRANSFORMED' | 'COMMON_SCOPE' | 'DIRECTIONAL';
 
   scoreDelta?: {
     overall?: number;
@@ -1895,13 +1887,7 @@ interface RegressionComparison {
 
   regressionFindings: string[];
 
-  status:
-    | "PENDING"
-    | "RUNNING"
-    | "COMPLETED"
-    | "INCONCLUSIVE"
-    | "BLOCKED"
-    | "FAILED";
+  status: 'PENDING' | 'RUNNING' | 'COMPLETED' | 'INCONCLUSIVE' | 'BLOCKED' | 'FAILED';
 
   createdAt: string;
 
@@ -1955,13 +1941,13 @@ interface RegressionSignal {
   comparisonId: string;
 
   signalType:
-    | "METRIC_REGRESSION"
-    | "DIMENSION_REGRESSION"
-    | "OVERALL_REGRESSION"
-    | "COVERAGE_REGRESSION"
-    | "FINDING_REGRESSION"
-    | "HARD_GATE_REGRESSION"
-    | "DISTRIBUTION_REGRESSION";
+    | 'METRIC_REGRESSION'
+    | 'DIMENSION_REGRESSION'
+    | 'OVERALL_REGRESSION'
+    | 'COVERAGE_REGRESSION'
+    | 'FINDING_REGRESSION'
+    | 'HARD_GATE_REGRESSION'
+    | 'DISTRIBUTION_REGRESSION';
 
   targetId: string;
 
@@ -1973,31 +1959,15 @@ interface RegressionSignal {
 
   thresholdReference?: string;
 
-  severity:
-    | "R0"
-    | "R1"
-    | "R2"
-    | "R3"
-    | "R4"
-    | "UNASSESSED";
+  severity: 'R0' | 'R1' | 'R2' | 'R3' | 'R4' | 'UNASSESSED';
 
   evidenceReferences: string[];
 
   compatibilityStatus: string;
 
-  confidenceStatus:
-    | "SUFFICIENT"
-    | "LIMITED"
-    | "INSUFFICIENT"
-    | "UNASSESSED";
+  confidenceStatus: 'SUFFICIENT' | 'LIMITED' | 'INSUFFICIENT' | 'UNASSESSED';
 
-  status:
-    | "DETECTED"
-    | "UNDER_REVIEW"
-    | "CONFIRMED"
-    | "REJECTED"
-    | "DEFERRED"
-    | "CLOSED";
+  status: 'DETECTED' | 'UNDER_REVIEW' | 'CONFIRMED' | 'REJECTED' | 'DEFERRED' | 'CLOSED';
 
   detectedAt: string;
 }
@@ -2447,32 +2417,32 @@ UXQ 能够支持持续版本评价和可审计的长期体验质量治理。
 
 ## 30. 最终验收标准
 
-| 编号 | 验收项 | 验收要求 |
-|---|---|---|
-| REG-01 | Evaluation Snapshot | 评价快照完整且不可变 |
-| REG-02 | Baseline | 基线具有明确身份和选择依据 |
-| REG-03 | Baseline Lifecycle | 基线变更可以审计 |
-| REG-04 | Compatibility Assessment | 比较前执行兼容性审查 |
-| REG-05 | Metric Mapping | 指标语义变化能够识别 |
-| REG-06 | Measurement Compatibility | 测量口径兼容性明确 |
-| REG-07 | Scoring Compatibility | 评分模型差异能够识别 |
-| REG-08 | Calibration Compatibility | 校准版本差异能够识别 |
-| REG-09 | Context Compatibility | 使用情境差异得到处理 |
-| REG-10 | Metric Delta | 能够计算可比较指标的差异 |
-| REG-11 | Dimension Delta | 能够计算可比较维度的差异 |
-| REG-12 | Overall Delta | 总体差异满足可比性条件 |
-| REG-13 | Statistical Analysis | 统计方法适合数据类型 |
-| REG-14 | Practical Significance | 实际影响能够独立评价 |
-| REG-15 | Regression Detection | 潜在回归能够被识别 |
-| REG-16 | Regression Severity | 回归严重程度具有明确依据 |
-| REG-17 | Regression Threshold | 阈值按 Metric 和风险定义 |
-| REG-18 | Hard Gate | 关键退化不能被平均分抵消 |
-| REG-19 | Finding Verification | 修复效果能够验证 |
-| REG-20 | Historical Preservation | 历史评价结果不会被覆盖 |
-| REG-21 | Reproducibility | 回归评价可复核或可重复执行 |
-| REG-22 | Reporting | 比较范围和限制完整展示 |
-| REG-23 | Evidence Traceability | 所有正式差异均有证据血缘 |
-| REG-24 | Golden Regression Tests | 关键比较场景有自动化验证 |
+| 编号   | 验收项                    | 验收要求                   |
+| ------ | ------------------------- | -------------------------- |
+| REG-01 | Evaluation Snapshot       | 评价快照完整且不可变       |
+| REG-02 | Baseline                  | 基线具有明确身份和选择依据 |
+| REG-03 | Baseline Lifecycle        | 基线变更可以审计           |
+| REG-04 | Compatibility Assessment  | 比较前执行兼容性审查       |
+| REG-05 | Metric Mapping            | 指标语义变化能够识别       |
+| REG-06 | Measurement Compatibility | 测量口径兼容性明确         |
+| REG-07 | Scoring Compatibility     | 评分模型差异能够识别       |
+| REG-08 | Calibration Compatibility | 校准版本差异能够识别       |
+| REG-09 | Context Compatibility     | 使用情境差异得到处理       |
+| REG-10 | Metric Delta              | 能够计算可比较指标的差异   |
+| REG-11 | Dimension Delta           | 能够计算可比较维度的差异   |
+| REG-12 | Overall Delta             | 总体差异满足可比性条件     |
+| REG-13 | Statistical Analysis      | 统计方法适合数据类型       |
+| REG-14 | Practical Significance    | 实际影响能够独立评价       |
+| REG-15 | Regression Detection      | 潜在回归能够被识别         |
+| REG-16 | Regression Severity       | 回归严重程度具有明确依据   |
+| REG-17 | Regression Threshold      | 阈值按 Metric 和风险定义   |
+| REG-18 | Hard Gate                 | 关键退化不能被平均分抵消   |
+| REG-19 | Finding Verification      | 修复效果能够验证           |
+| REG-20 | Historical Preservation   | 历史评价结果不会被覆盖     |
+| REG-21 | Reproducibility           | 回归评价可复核或可重复执行 |
+| REG-22 | Reporting                 | 比较范围和限制完整展示     |
+| REG-23 | Evidence Traceability     | 所有正式差异均有证据血缘   |
+| REG-24 | Golden Regression Tests   | 关键比较场景有自动化验证   |
 
 所有验收项必须通过实际数据、兼容性测试、历史快照和比较报告证明，不能仅以接口和数据结构存在作为通过依据。
 

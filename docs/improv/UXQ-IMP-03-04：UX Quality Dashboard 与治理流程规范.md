@@ -180,19 +180,19 @@ Dashboard 不能成为评分、Finding 和 Evidence 的第二套权威存储。
 
 数据仍然归属于各自的领域模块：
 
-| 数据 | 权威领域 |
-|---|---|
-| Metric Definition | Metrics |
-| Measurement Result | Measurement |
-| Metric Score | Scoring |
-| Dimension Score | Scoring |
-| Overall Score | Scoring |
-| Evidence | Evidence |
-| Finding | Diagnostic |
-| Regression Comparison | Regression |
-| Recommendation | Improvement / Recommendation Management |
-| Calibration Profile | Scoring Calibration |
-| Evaluation Snapshot | Evaluation / Execution |
+| 数据                  | 权威领域                                |
+| --------------------- | --------------------------------------- |
+| Metric Definition     | Metrics                                 |
+| Measurement Result    | Measurement                             |
+| Metric Score          | Scoring                                 |
+| Dimension Score       | Scoring                                 |
+| Overall Score         | Scoring                                 |
+| Evidence              | Evidence                                |
+| Finding               | Diagnostic                              |
+| Regression Comparison | Regression                              |
+| Recommendation        | Improvement / Recommendation Management |
+| Calibration Profile   | Scoring Calibration                     |
+| Evaluation Snapshot   | Evaluation / Execution                  |
 
 Dashboard 可以建立只读查询模型和索引，但不得通过修改其展示数据改变领域事实。
 
@@ -1618,17 +1618,17 @@ Dashboard 应根据授权范围展示相应数据和操作。
 
 ### 17.2 建议角色
 
-| 角色 | 主要职责 |
-|---|---|
-| UX Analyst | 分析评价结果和证据 |
-| UX Reviewer | 审查 Finding 和诊断 |
-| UX Designer | 设计体验改进方案 |
-| Product Owner | 确认改进目标和优先级 |
-| Developer | 实施技术修复 |
-| QA Engineer | 组织测试和回归验证 |
-| Governance Manager | 管理质量流程和审批 |
-| Administrator | 管理用户、权限和系统策略 |
-| Auditor | 审查历史结果和治理记录 |
+| 角色               | 主要职责                 |
+| ------------------ | ------------------------ |
+| UX Analyst         | 分析评价结果和证据       |
+| UX Reviewer        | 审查 Finding 和诊断      |
+| UX Designer        | 设计体验改进方案         |
+| Product Owner      | 确认改进目标和优先级     |
+| Developer          | 实施技术修复             |
+| QA Engineer        | 组织测试和回归验证       |
+| Governance Manager | 管理质量流程和审批       |
+| Administrator      | 管理用户、权限和系统策略 |
+| Auditor            | 审查历史结果和治理记录   |
 
 角色为初始建议，组织可以建立自己的角色映射。
 
@@ -1723,11 +1723,7 @@ interface QualityOverviewProjection {
 
   overallScore?: number;
 
-  overallScoreStatus:
-    | "VALID"
-    | "INCOMPLETE"
-    | "BLOCKED"
-    | "UNAVAILABLE";
+  overallScoreStatus: 'VALID' | 'INCOMPLETE' | 'BLOCKED' | 'UNAVAILABLE';
 
   globalCoverage: number;
 
@@ -1877,10 +1873,7 @@ Projection 应记录：
 interface SubmitFindingReviewCommand {
   findingId: string;
 
-  decision:
-    | "APPROVE"
-    | "REJECT"
-    | "REQUEST_EVIDENCE";
+  decision: 'APPROVE' | 'REJECT' | 'REQUEST_EVIDENCE';
 
   reason: string;
 
@@ -1906,7 +1899,7 @@ interface ApproveRecommendationCommand {
 
   approver: string;
 
-  decision: "APPROVE" | "REJECT";
+  decision: 'APPROVE' | 'REJECT';
 
   reason: string;
 }
@@ -2643,33 +2636,33 @@ AI 诊断、建议、审查和验证结果能够进入统一治理工作流。
 
 ## 28. 最终验收标准
 
-| 编号 | 验收项 | 验收要求 |
-|---|---|---|
-| DB-01 | Dashboard Architecture | 展示、查询、命令和领域职责清晰 |
-| DB-02 | Overview | 能够展示可信质量总览 |
-| DB-03 | Evaluation Management | 评价及历史结果可查询 |
-| DB-04 | Dimension Dashboard | 六个一级维度可独立分析 |
-| DB-05 | Metric Health | 测量、有效性和覆盖率状态明确 |
-| DB-06 | Finding Management | Finding 生命周期得到支持 |
-| DB-07 | Review Queue | 待审查事项可集中处理 |
-| DB-08 | Regression Monitoring | 回归结果具有兼容性提示 |
-| DB-09 | Recommendation Management | 改进建议可跟踪至验证 |
-| DB-10 | Evidence Explorer | 证据能够追溯原始来源 |
-| DB-11 | Benchmark | 基准范围和版本明确 |
-| DB-12 | Quality Trend | 历史趋势不混淆不同模型版本 |
-| DB-13 | Governance Work Queue | 治理任务具有责任人和状态 |
-| DB-14 | Review and Approval | 审查审批通过领域 Command 执行 |
-| DB-15 | Quality Gate | 门禁结果和例外审批清楚 |
-| DB-16 | RBAC / ABAC | 服务端权限有效 |
-| DB-17 | Data Projection | Dashboard 投影可重建 |
-| DB-18 | Data Freshness | 数据更新时间可见 |
-| DB-19 | Command Integrity | 重要操作可追溯且具备幂等处理 |
-| DB-20 | Notification | 重要治理事件能够触达相关人员 |
-| DB-21 | UI Accessibility | Dashboard 本身符合可访问性要求 |
-| DB-22 | Security | 敏感数据和证据受到保护 |
-| DB-23 | Performance | 高频查询满足设定性能目标 |
-| DB-24 | Audit | 关键操作可以审计 |
-| DB-25 | End-to-End Governance | 能够完成问题到改进验证的治理闭环 |
+| 编号  | 验收项                    | 验收要求                         |
+| ----- | ------------------------- | -------------------------------- |
+| DB-01 | Dashboard Architecture    | 展示、查询、命令和领域职责清晰   |
+| DB-02 | Overview                  | 能够展示可信质量总览             |
+| DB-03 | Evaluation Management     | 评价及历史结果可查询             |
+| DB-04 | Dimension Dashboard       | 六个一级维度可独立分析           |
+| DB-05 | Metric Health             | 测量、有效性和覆盖率状态明确     |
+| DB-06 | Finding Management        | Finding 生命周期得到支持         |
+| DB-07 | Review Queue              | 待审查事项可集中处理             |
+| DB-08 | Regression Monitoring     | 回归结果具有兼容性提示           |
+| DB-09 | Recommendation Management | 改进建议可跟踪至验证             |
+| DB-10 | Evidence Explorer         | 证据能够追溯原始来源             |
+| DB-11 | Benchmark                 | 基准范围和版本明确               |
+| DB-12 | Quality Trend             | 历史趋势不混淆不同模型版本       |
+| DB-13 | Governance Work Queue     | 治理任务具有责任人和状态         |
+| DB-14 | Review and Approval       | 审查审批通过领域 Command 执行    |
+| DB-15 | Quality Gate              | 门禁结果和例外审批清楚           |
+| DB-16 | RBAC / ABAC               | 服务端权限有效                   |
+| DB-17 | Data Projection           | Dashboard 投影可重建             |
+| DB-18 | Data Freshness            | 数据更新时间可见                 |
+| DB-19 | Command Integrity         | 重要操作可追溯且具备幂等处理     |
+| DB-20 | Notification              | 重要治理事件能够触达相关人员     |
+| DB-21 | UI Accessibility          | Dashboard 本身符合可访问性要求   |
+| DB-22 | Security                  | 敏感数据和证据受到保护           |
+| DB-23 | Performance               | 高频查询满足设定性能目标         |
+| DB-24 | Audit                     | 关键操作可以审计                 |
+| DB-25 | End-to-End Governance     | 能够完成问题到改进验证的治理闭环 |
 
 所有验收项必须基于实际工作流、数据一致性、权限、安全和用户交互测试完成。
 

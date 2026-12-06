@@ -120,8 +120,28 @@ function goldenPolicy(): ScoringPolicy {
     name: 'Golden 标准策略',
     mode: 'SCORE',
     bindings: [
-      { metricId: 'metric-mr-001', weight: 0.6, normalization: 'PIECEWISE_LINEAR', min: 0, max: 1000, controlPoints: [{x: 0, y: 100}, {x: 1000, y: 0}] },
-      { metricId: 'metric-mr-002', weight: 0.4, normalization: 'PIECEWISE_LINEAR', min: 0, max: 100, controlPoints: [{x: 0, y: 0}, {x: 100, y: 100}] },
+      {
+        metricId: 'metric-mr-001',
+        weight: 0.6,
+        normalization: 'PIECEWISE_LINEAR',
+        min: 0,
+        max: 1000,
+        controlPoints: [
+          { x: 0, y: 100 },
+          { x: 1000, y: 0 },
+        ],
+      },
+      {
+        metricId: 'metric-mr-002',
+        weight: 0.4,
+        normalization: 'PIECEWISE_LINEAR',
+        min: 0,
+        max: 100,
+        controlPoints: [
+          { x: 0, y: 0 },
+          { x: 100, y: 100 },
+        ],
+      },
     ],
     dimensions: [{ dimensionId: 'D02', weight: 1, minimumCoverage: 0 }],
     missingPolicy: 'EXCLUDE_WITH_DISCLOSURE',
@@ -178,7 +198,17 @@ describe('Golden: 评分结算', () => {
 
   it('标准化函数在边界值稳定', () => {
     expect(
-      normalize(0, { metricId: 'm', weight: 1, normalization: 'PIECEWISE_LINEAR', min: 0, max: 1000, controlPoints: [{x: 0, y: 100}, {x: 1000, y: 0}] }),
+      normalize(0, {
+        metricId: 'm',
+        weight: 1,
+        normalization: 'PIECEWISE_LINEAR',
+        min: 0,
+        max: 1000,
+        controlPoints: [
+          { x: 0, y: 100 },
+          { x: 1000, y: 0 },
+        ],
+      }),
     ).toBe(100);
     expect(
       normalize(1000, {
@@ -187,7 +217,10 @@ describe('Golden: 评分结算', () => {
         normalization: 'PIECEWISE_LINEAR',
         min: 0,
         max: 1000,
-        controlPoints: [{x: 0, y: 100}, {x: 1000, y: 0}],
+        controlPoints: [
+          { x: 0, y: 100 },
+          { x: 1000, y: 0 },
+        ],
       }),
     ).toBe(0);
     expect(
@@ -197,11 +230,24 @@ describe('Golden: 评分结算', () => {
         normalization: 'PIECEWISE_LINEAR',
         min: 0,
         max: 1000,
-        controlPoints: [{x: 0, y: 100}, {x: 1000, y: 0}],
+        controlPoints: [
+          { x: 0, y: 100 },
+          { x: 1000, y: 0 },
+        ],
       }),
     ).toBe(50);
     expect(
-      normalize(0, { metricId: 'm', weight: 1, normalization: 'PIECEWISE_LINEAR', min: 0, max: 100, controlPoints: [{x: 0, y: 0}, {x: 100, y: 100}] }),
+      normalize(0, {
+        metricId: 'm',
+        weight: 1,
+        normalization: 'PIECEWISE_LINEAR',
+        min: 0,
+        max: 100,
+        controlPoints: [
+          { x: 0, y: 0 },
+          { x: 100, y: 100 },
+        ],
+      }),
     ).toBe(0);
     expect(
       normalize(100, {
@@ -210,11 +256,24 @@ describe('Golden: 评分结算', () => {
         normalization: 'PIECEWISE_LINEAR',
         min: 0,
         max: 100,
-        controlPoints: [{x: 0, y: 0}, {x: 100, y: 100}],
+        controlPoints: [
+          { x: 0, y: 0 },
+          { x: 100, y: 100 },
+        ],
       }),
     ).toBe(100);
     expect(
-      normalize(50, { metricId: 'm', weight: 1, normalization: 'PIECEWISE_LINEAR', min: 0, max: 100, controlPoints: [{x: 0, y: 0}, {x: 100, y: 100}] }),
+      normalize(50, {
+        metricId: 'm',
+        weight: 1,
+        normalization: 'PIECEWISE_LINEAR',
+        min: 0,
+        max: 100,
+        controlPoints: [
+          { x: 0, y: 0 },
+          { x: 100, y: 100 },
+        ],
+      }),
     ).toBe(50);
   });
 });

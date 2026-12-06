@@ -29,6 +29,9 @@ import type {
   EvaluationDefinition,
   EvaluationSnapshot,
   ScoreResult,
+  DimensionResult,
+  DiagnosticSignal,
+  Finding,
 } from '@uxq/contracts';
 import { parseContract } from '@uxq/contracts';
 
@@ -52,6 +55,9 @@ export interface StoredRun {
   evaluations: EvaluationResult[];
   snapshots?: EvaluationSnapshot[];
   scores?: ScoreResult[];
+  dimensions?: DimensionResult[];
+  signals?: DiagnosticSignal[];
+  findings?: Finding[];
   manifest: RunManifest;
 }
 
@@ -87,10 +93,15 @@ function runDir(root: string, runId: string): string {
 }
 
 function artifactPath(root: string, runId: string, relativePath: string): string {
-  invariant(relativePath.length > 0 && !relativePath.includes('\\') &&
-    !relativePath.includes(':') && !path.isAbsolute(relativePath) &&
-    relativePath.split('/').every((part) => part !== '..' && part !== '.' && part.length > 0),
-    'ARTIFACT_PATH', '工件路径必须是安全的相对路径');
+  invariant(
+    relativePath.length > 0 &&
+      !relativePath.includes('\\') &&
+      !relativePath.includes(':') &&
+      !path.isAbsolute(relativePath) &&
+      relativePath.split('/').every((part) => part !== '..' && part !== '.' && part.length > 0),
+    'ARTIFACT_PATH',
+    '工件路径必须是安全的相对路径',
+  );
   return path.join(artifactsDir(root, runId), relativePath);
 }
 
@@ -176,7 +187,10 @@ export async function openLocalStore(
   let pending = Promise.resolve();
   function enqueue<T>(operation: () => Promise<T>): Promise<T> {
     const result = pending.then(operation);
-    pending = result.then(() => undefined, () => undefined);
+    pending = result.then(
+      () => undefined,
+      () => undefined,
+    );
     return result;
   }
 
@@ -238,10 +252,21 @@ export async function openLocalStore(
       const rules = await readJson<RuleResult[]>(path.join(dir, 'rules.json'));
       const evidence = await readJson<Evidence[]>(path.join(dir, 'evidence.json'));
       const evaluations = await readJson<EvaluationResult[]>(path.join(dir, 'evaluations.json'));
-      const snapshots = await fileExists(path.join(dir, 'snapshots.json'))
-        ? await readJson<EvaluationSnapshot[]>(path.join(dir, 'snapshots.json')) : [];
-      const scores = await fileExists(path.join(dir, 'scores.json'))
-        ? await readJson<ScoreResult[]>(path.join(dir, 'scores.json')) : [];
+      const snapshots = (await fileExists(path.join(dir, 'snapshots.json')))
+        ? await readJson<EvaluationSnapshot[]>(path.join(dir, 'snapshots.json'))
+        : [];
+      const scores = (await fileExists(path.join(dir, 'scores.json')))
+        ? await readJson<ScoreResult[]>(path.join(dir, 'scores.json'))
+        : [];
+      const dimensions = (await fileExists(path.join(dir, 'dimensions.json')))
+        ? await readJson<DimensionResult[]>(path.join(dir, 'dimensions.json'))
+        : [];
+      const signals = (await fileExists(path.join(dir, 'signals.json')))
+        ? await readJson<DiagnosticSignal[]>(path.join(dir, 'signals.json'))
+        : [];
+      const findings = (await fileExists(path.join(dir, 'findings.json')))
+        ? await readJson<Finding[]>(path.join(dir, 'findings.json'))
+        : [];
       const manifest = await loadManifest(rid);
       return {
         definition,
@@ -259,6 +284,9 @@ export async function openLocalStore(
         evaluations,
         snapshots,
         scores,
+        dimensions,
+        signals,
+        findings,
         manifest,
       };
     },
@@ -266,20 +294,23 @@ export async function openLocalStore(
     async saveRun(input) {
       const stored = structuredClone(input);
       return enqueue(async () => {
-      const dir = runDir(rootDir, stored.run.id);
-      await writeJson(path.join(dir, 'run.json'), stored.run);
-      await writeJson(path.join(dir, 'steps.json'), stored.steps);
-      await writeJson(path.join(dir, 'attempts.json'), stored.attempts);
-      await writeJson(path.join(dir, 'tasks.json'), stored.tasks);
-      await writeJson(path.join(dir, 'observations.json'), stored.observations);
-      await writeJson(path.join(dir, 'metrics.json'), stored.metrics);
-      await writeJson(path.join(dir, 'rules.json'), stored.rules);
-      await writeJson(path.join(dir, 'evidence.json'), stored.evidence);
-      await writeJson(path.join(dir, 'evaluations.json'), stored.evaluations);
-      await writeJson(path.join(dir, 'snapshots.json'), stored.snapshots ?? []);
-      await writeJson(path.join(dir, 'scores.json'), stored.scores ?? []);
-      await writeJson(path.join(dir, 'context.json'), stored.context);
-      await writeJson(path.join(dir, MANIFEST_FILE), stored.manifest);
+        const dir = runDir(rootDir, stored.run.id);
+        await writeJson(path.join(dir, 'run.json'), stored.run);
+        await writeJson(path.join(dir, 'steps.json'), stored.steps);
+        await writeJson(path.join(dir, 'attempts.json'), stored.attempts);
+        await writeJson(path.join(dir, 'tasks.json'), stored.tasks);
+        await writeJson(path.join(dir, 'observations.json'), stored.observations);
+        await writeJson(path.join(dir, 'metrics.json'), stored.metrics);
+        await writeJson(path.join(dir, 'rules.json'), stored.rules);
+        await writeJson(path.join(dir, 'evidence.json'), stored.evidence);
+        await writeJson(path.join(dir, 'evaluations.json'), stored.evaluations);
+        await writeJson(path.join(dir, 'snapshots.json'), stored.snapshots ?? []);
+        await writeJson(path.join(dir, 'scores.json'), stored.scores ?? []);
+        await writeJson(path.join(dir, 'dimensions.json'), stored.dimensions ?? []);
+        await writeJson(path.join(dir, 'signals.json'), stored.signals ?? []);
+        await writeJson(path.join(dir, 'findings.json'), stored.findings ?? []);
+        await writeJson(path.join(dir, 'context.json'), stored.context);
+        await writeJson(path.join(dir, MANIFEST_FILE), stored.manifest);
       });
     },
 
@@ -333,7 +364,8 @@ export async function openLocalStore(
       try {
         await writeFile(lockPath, lockId, { encoding: 'utf8', flag: 'wx' });
       } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === 'EEXIST') invariant(false, 'STORE_LOCKED', `运行 ${rid} 已被锁定`);
+        if ((error as NodeJS.ErrnoException).code === 'EEXIST')
+          invariant(false, 'STORE_LOCKED', `运行 ${rid} 已被锁定`);
         throw error;
       }
       let released = false;

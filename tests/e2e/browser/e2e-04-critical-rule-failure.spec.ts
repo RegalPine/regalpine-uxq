@@ -61,8 +61,9 @@ test.describe('E2E-04: 关键规则失败与 Finding 生成', () => {
     const buttons = page.locator('button');
     const buttonCount = await buttons.count();
     const unnamedButtonCount = await page.evaluate(() => {
-      return Array.from(document.querySelectorAll('button:not([aria-label]):not([aria-labelledby])'))
-        .filter((el) => !(el as HTMLElement).innerText.trim()).length;
+      return Array.from(
+        document.querySelectorAll('button:not([aria-label]):not([aria-labelledby])'),
+      ).filter((el) => !(el as HTMLElement).innerText.trim()).length;
     });
 
     // 规则 3: 检查输入是否有 label

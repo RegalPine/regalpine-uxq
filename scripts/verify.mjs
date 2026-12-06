@@ -48,10 +48,13 @@ const report = {
 };
 for (const args of checks) {
   const startedAt = new Date().toISOString();
+  // Windows 下 pnpm 以 pnpm.cmd 分发，spawnSync 需 shell 才能解析（否则 ENOENT/EINVAL）。
+  const isWin = process.platform === 'win32';
   const result = spawnSync('pnpm', args, {
     encoding: 'utf8',
     timeout: 600000,
     maxBuffer: 20 * 1024 * 1024,
+    shell: isWin,
   });
   process.stdout.write(result.stdout ?? '');
   process.stderr.write(result.stderr ?? '');
