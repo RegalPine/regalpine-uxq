@@ -66,9 +66,6 @@ jobs:
           path: .
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --reporter=list
-        # 降级路径（UXQ-IMP-01-06 §6c）：真实浏览器 E2E 基线尚未连续两次全绿（预存的跨进程结算失败），
-        # 暂不硬阻断合并；改由 merge-gate 输出 ::warning:: 并列入 Gate Summary。待前置满足后删除本行。
-        continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -105,7 +102,7 @@ jobs:
           path: tests/golden/__snapshots__/
           if-no-files-found: error
 
-  # ─── 性能基准（扩展门禁 EG-01）：周期性运行，采集基线，不阻断合并 ───
+  # ─── 性能基准（扩展门禁 EG-11）：周期性运行，采集基线并回归判定，不阻断合并 ───
   performance:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     needs: offline
@@ -140,8 +137,8 @@ jobs:
         run: |
           echo "## Gate Summary" >> "$GITHUB_STEP_SUMMARY"
           status=0
-          # 硬阻断门禁：offline、golden（blocking job）。
-          for pair in "offline:$OFFLINE" "golden:$GOLDEN"; do
+          # 全部阻断门禁：offline、browser-e2e、golden（RG-08 已恢复阻断，ADR-001 已 Superseded）。
+          for pair in "offline:$OFFLINE" "browser-e2e:$BROWSER_E2E" "golden:$GOLDEN"; do
             name="${pair%%:*}"; result="${pair#*:}"
             printf -- '- %s: %s\n' "$name" "$result" >> "$GITHUB_STEP_SUMMARY"
             if [ "$result" != "success" ]; then
@@ -149,13 +146,8 @@ jobs:
               status=1
             fi
           done
-          # 降级门禁：browser-e2e 预存红，仅告警不阻断。
-          if [ "$BROWSER_E2E" != "success" ]; then
-            echo "::warning::browser-e2e job result=$BROWSER_E2E (non-blocking, pending UXQ-IMP-01-06 §6c 前置)"
-          fi
-          printf -- '- browser-e2e: %s (non-blocking/warning)\n' "$BROWSER_E2E" >> "$GITHUB_STEP_SUMMARY"
           if [ "$status" -ne 0 ]; then
             echo "Merge BLOCKED: one or more blocking gates did not pass."
             exit 1
           fi
-          echo "All blocking quality gates passed (browser-e2e advisory)."
+          echo "All blocking quality gates passed."

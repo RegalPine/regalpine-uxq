@@ -93,22 +93,30 @@
     },
     {
       "requirementId": "UXQ-IMP-006",
-      "status": "IN_PROGRESS",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "ownerRole": "maintainer",
       "sourceSection": "UXQ-IMP-01-06",
       "implementationTargets": [
         "scripts/quality-gates.mjs",
         "scripts/verify.mjs",
-        ".github/workflows/ci.yml"
+        ".github/workflows/ci.yml",
+        "docs/implementation/gate-waivers.json",
+        "docs/implementation/decisions.md"
       ],
       "acceptanceCriteria": [
         "12 项 Required Gates 定义完整",
         "CI workflow 存在且执行阻断门禁",
-        "Browser E2E 降级有明确记录"
+        "Browser E2E（RG-08）为阻断门禁，merge-gate 将 browser-e2e 计入阻断",
+        "任何降级必须登记结构化豁免记录（原因/影响/风险/批准人/失效日期/替代验证/恢复条件，§18.2）且治理测试校验降级 job 与豁免记录一一对应",
+        "豁免在 PR Gate Summary 披露且不得无限期（§18.3/§18.5）"
       ],
       "schemaTargets": [],
       "testTargets": ["tests/governance/qualityGates.test.ts"],
-      "evidenceRefs": ["scripts/quality-gates.mjs", ".github/workflows/ci.yml"]
+      "evidenceRefs": [
+        "scripts/quality-gates.mjs",
+        ".github/workflows/ci.yml",
+        "docs/implementation/gate-waivers.json"
+      ]
     },
     {
       "requirementId": "UXQ-IMP-007",

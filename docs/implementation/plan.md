@@ -11,14 +11,14 @@
 
 ## Phase 1 Status (UXQ-IMP-01 series)
 
-| Task        | Title                  | Status             | Evidence                                                 |
-| ----------- | ---------------------- | ------------------ | -------------------------------------------------------- |
-| UXQ-IMP-001 | Dimension Catalog 统一 | IMPLEMENTED        | `packages/contracts/src/dimension-catalog.ts`            |
-| UXQ-IMP-002 | 评分覆盖率修复         | IMPLEMENTED        | `packages/scoring/src/index.ts#effectiveMinimumCoverage` |
-| UXQ-IMP-003 | 缺失数据策略修复       | IMPLEMENTED        | `packages/scoring/src/missing.ts`                        |
-| UXQ-IMP-004 | 重复计分检查修复       | IMPLEMENTED        | `packages/scoring/src/index.ts#checkDuplicateScoring`    |
-| UXQ-IMP-005 | 浏览器重定向安全       | IMPLEMENTED        | `packages/browser/src/playwright.ts`                     |
-| UXQ-IMP-006 | CI/CD 质量门禁         | PARTIALLY_RESOLVED | Gate定义完整，CI workflow 待补                           |
+| Task        | Title                  | Status      | Evidence                                                                                                                      |
+| ----------- | ---------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| UXQ-IMP-001 | Dimension Catalog 统一 | IMPLEMENTED | `packages/contracts/src/dimension-catalog.ts`                                                                                 |
+| UXQ-IMP-002 | 评分覆盖率修复         | IMPLEMENTED | `packages/scoring/src/index.ts#effectiveMinimumCoverage`                                                                      |
+| UXQ-IMP-003 | 缺失数据策略修复       | IMPLEMENTED | `packages/scoring/src/missing.ts`                                                                                             |
+| UXQ-IMP-004 | 重复计分检查修复       | IMPLEMENTED | `packages/scoring/src/index.ts#checkDuplicateScoring`                                                                         |
+| UXQ-IMP-005 | 浏览器重定向安全       | IMPLEMENTED | `packages/browser/src/playwright.ts`                                                                                          |
+| UXQ-IMP-006 | CI/CD 质量门禁         | IMPLEMENTED | 12 项 RG + CI 四条 job；RG-08 Browser E2E 已恢复硬阻断（无活跃豁免，WAIVER-001 已关闭；`npx playwright test` 本地 44 例全绿） |
 
 ## Phase 2 Status (UXQ-IMP-02 series)
 
@@ -33,9 +33,10 @@
 
 ### 本轮工程一致性修复
 
+- 修正 e2e-05 与现行 CLI 契约的失配（响应嵌套 `data` 的投影、init profile 无 `capture` 步骤、`PIECEWISE_LINEAR` 控制点、`compare` 不可比较返回 5）：Browser E2E 本地全绿，RG-08 恢复阻断。
 - 修复 35 个预存在 typecheck 契约漂移错误（`FindingTemplate` 放宽 entityId/scenarioId；`ExitCode` 标注；`StoredRun` 扩展并持久化 dimensions/signals/findings；e2e `missingPolicy`/`normalization` 枚举迁移）。
 - 契约再生成一致：`pnpm generate` / `contracts:check` 通过（101 契约）。
-- 全量单测 495 通过、typecheck 清零、build 通过。
+- 全量单测 554 通过、typecheck 清零、build 通过（`pnpm verify` 九项本地门禁 exit 0）。
 
 ## Phase 3 Status (UXQ-IMP-03 series)
 
@@ -51,13 +52,16 @@
 ### Phase 3 说明
 
 - 3.4 Dashboard 为可运行 Web 交付物：`node apps/dashboard/src/server.mjs` 启动，浏览器验证质量总览/维度/趋势/Finding 治理/改进闭环均正常渲染；集成冒烟测试见 `tests/dashboard/dashboard.test.ts`。
-- 3.6-E 性能基准作为**扩展门禁**（`EXTENDED_GATES` / `EG-01`，CI `performance` job 周期执行），不并入 12 项阻断 Required Gates。
+- 3.6-E 性能基准作为**扩展门禁**（`EXTENDED_GATES` / `EG-11`，CI `performance` job 周期执行，含 `pnpm perf:baseline` 回归判定），不并入 12 项阻断 Required Gates。编号避让 UXQ-IMP-01-06 §7.2 已固定的 EG-01=Cross-browser Matrix。
 - 新增 workspace 包 `@uxq/dashboard`（无外部依赖），`pnpm-lock.yaml` 已同步（29 workspace projects）。
 
 ## Governance Infrastructure
 
-| ID     | Task                           | Status |
-| ------ | ------------------------------ | ------ |
-| GOV-01 | 改进任务追踪 traceability.json | DONE   |
-| GOV-02 | 现状验证清单模板               | DONE   |
-| GOV-03 | ADR 模板                       | DONE   |
+| ID     | Task                           | Status         |
+| ------ | ------------------------------ | -------------- |
+| GOV-01 | 改进任务追踪 traceability.json | DONE           |
+| GOV-02 | 现状验证清单模板               | NOT_APPLICABLE |
+| GOV-03 | ADR 模板                       | NOT_APPLICABLE |
+
+GOV-02 / GOV-03 的独立模板文件已删除：跟踪信息直接写入 `docs/implementation/traceability.json`，
+ADR 结构内联说明并首个实例为 `docs/implementation/decisions.md#adr-001`，不再维护模板工件。

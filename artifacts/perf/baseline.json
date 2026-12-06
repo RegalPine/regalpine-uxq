@@ -1,16 +1,19 @@
 {
-  "recordedAt": "2026-12-06T13:38:05.732Z",
+  "recordedAt": "2026-12-06T14:02:35.362Z",
   "node": "v24.9.0",
   "platform": "win32",
   "measured": {
     "resourceGuard.evaluate": {
-      "p95Ms": 0,
+      "p50Ms": 0.0002,
+      "p95Ms": 0.001,
+      "p99Ms": 0.0017,
       "meanMs": 0.0006,
       "count": 20000,
       "failureRatio": 0
     },
     "concurrency.isolated": {
-      "durationMs": 2,
+      "durationMs": 7.1913,
+      "opsPerSecond": 695285,
       "tasks": 5000,
       "concurrency": 8,
       "fulfilled": 5000

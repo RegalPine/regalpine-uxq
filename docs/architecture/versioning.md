@@ -83,4 +83,4 @@ UXQ 的评价模型具有业务语义，不能用单一 npm 包版本表达。�
 1. 更新本文件的矩阵与说明；
 2. 同步 `versioning.ts` 及其测试；
 3. 在 CHANGELOG 的 `[Unreleased]` 追加结构化条目并关联规范编号；
-4. 影响契约或评价模型时补 ADR（见 `docs/implementation/templates/adr.md`）。
+4. 影响契约或评价模型时在 `docs/implementation/decisions.md` 补 ADR（参照 ADR-001 的小节结构）。

@@ -1,0 +1,18 @@
+{
+  "policy": "UXQ-IMP-01-06 §18.2 豁免记录必备字段 / §18.3 不得无限期 / §18.5 必须披露；计划 1.6-E 排除项记录机制",
+  "disclosureTargets": [
+    ".github/workflows/ci.yml merge-gate 的 Gate Summary（降级 job 的 Exception ID 必须出现在 CI 输出中，由 qualityGates.test.ts 断言）",
+    "docs/implementation/decisions.md 对应 ADR",
+    "docs/implementation/plan.md 与 traceability.json 的门禁状态标注"
+  ],
+  "waivers": [],
+  "closedWaivers": [
+    {
+      "exceptionId": "WAIVER-001",
+      "gateId": "RG-08",
+      "ciJob": "browser-e2e",
+      "closedAt": "2026-12-06",
+      "closure": "复核证明降级前提不成立：e2e-05 的失败源于测试侧未同步 CLI 契约（统一响应把命令输出嵌套在 data 下；init 页面 profile 已改为 10 指标 / cap-* 步骤），并非 execution 存储层的跨进程结算缺陷。修正 tests/e2e/browser/e2e-05-cli-pipeline.spec.ts 后，`npx playwright test` 本地 44 例全绿，RG-08 已恢复 blocking=true，ci.yml 删除 continue-on-error，merge-gate 对 browser-e2e 计入阻断。详见 ADR-001（Superseded）。"
+    }
+  ]
+}

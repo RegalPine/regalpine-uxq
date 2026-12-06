@@ -74,7 +74,11 @@ async function cli(args: string[], code = 0): Promise<CliResponse> {
     stderr = result.stderr;
   }
   expect(actual, `${args.join(' ')}\n${stderr}\n${stdout}`).toBe(code);
-  return JSON.parse(stdout) as CliResponse;
+  // CLI 统一响应契约将命令输出嵌套在 `data` 下（见 skills/uxq-ux-evaluation/references/cli.md），
+  // 本测试的 CliResponse 投影按字段名直接访问，故展开 `data` 并让其字段覆盖信封同名字段
+  // （evaluate 的 `data.status` 是运行状态，比信封的 COMPLETED/PARTIAL 投影更精确）。
+  const envelope = JSON.parse(stdout) as { status: string; data?: Record<string, unknown> };
+  return { status: envelope.status, ...envelope.data } as unknown as CliResponse;
 }
 
 async function jsonFile(name: string, value: unknown): Promise<string> {
@@ -90,7 +94,89 @@ async function readJson(file: string): Promise<unknown> {
 async function pageDefinition(): Promise<{ file: string; definition: EvaluationDefinition }> {
   const file = join(root, 'nested', 'page.json');
   await cli(['init', file, '--url', url]);
-  return { file, definition: parseContract('EvaluationDefinition', await readJson(file)) };
+  const definition = singleMetricPage(parseContract('EvaluationDefinition', await readJson(file)));
+  // 裁剪后的定义必须落盘：部分用例直接把该文件交给 CLI（evaluate <file>）而非内存对象。
+  await writeFile(file, JSON.stringify(definition, null, 2));
+  return { file, definition };
+}
+
+/**
+ * 把 init 默认页面 profile 收敛为单指标最小链路。
+ *
+ * init 现生成 10 个指标 / 5 条规则（content profile），聚合分数与覆盖度会随 profile 演进漂移；
+ * 本文件的 CLI 闭环用例依赖确定的单指标算术（恰好 1 个 h1 → 100/PASS；2 个 → critical 规则 FAIL），
+ * 因此按「首个 CAPTURE 步骤 → 其 sourceKey 对应指标 → 引用该指标的规则」裁剪 steps/metrics/rules/policy。
+ */
+function singleMetricPage(definition: EvaluationDefinition): EvaluationDefinition {
+  const cap = captureStep(definition);
+  const key = (cap.action as { key?: string } | undefined)?.key;
+  const metric = definition.metrics.find((m) => m.sourceKey === key) ?? definition.metrics[0]!;
+  const baseRule =
+    definition.rules.find(
+      (r) => (r.expression as { metricId?: string } | undefined)?.metricId === metric.id,
+    ) ?? definition.rules[0]!;
+  const rule = {
+    ...baseRule,
+    expression: {
+      op: 'EQ',
+      metricId: metric.id,
+      expected: 1,
+    } as EvaluationDefinition['rules'][number]['expression'],
+    required: true,
+    critical: true,
+  };
+
+  const keep = new Set([
+    'navigate',
+    cap.stepId,
+    'screenshot',
+    'calc-metrics',
+    'eval-rules',
+    'scoring',
+  ]);
+  definition.metrics = [metric];
+  definition.rules = [rule];
+  definition.dimensions = [metric.dimensionId];
+  definition.steps = [
+    ...definition.steps
+      .filter((step) => keep.has(step.stepId))
+      .map((step) => {
+        if (step.stepId === 'screenshot') return { ...step, dependsOn: [cap.stepId] };
+        if (step.stepId === 'calc-metrics')
+          return {
+            ...step,
+            dependsOn: [cap.stepId],
+            metricIds: [metric.id],
+            inputRefs: [{ stepId: cap.stepId, contract: 'RawObservation' as const }],
+          };
+        if (step.stepId === 'eval-rules')
+          return {
+            ...step,
+            dependsOn: ['calc-metrics'],
+            ruleIds: [rule.id],
+            inputRefs: [{ stepId: 'calc-metrics', contract: 'MetricResult' as const }],
+          };
+        return step;
+      }),
+  ] as EvaluationDefinition['steps'];
+  definition.policy.bindings = definition.policy.bindings.filter((b) => b.metricId === metric.id);
+  definition.policy.dimensions = [
+    { dimensionId: metric.dimensionId, weight: 1, minimumCoverage: 1 },
+  ];
+  definition.policy.criticalRuleIds = [rule.id];
+  return definition;
+}
+
+/**
+ * 选取 init 页面 profile 生成的首个采集步骤（stepId 形如 `cap-<key>`）。
+ * 按 kind + action 类型选取而非写死 stepId，避免与 profile 的命名解耦失败。
+ */
+function captureStep(definition: EvaluationDefinition) {
+  return definition.steps.find(
+    (step) =>
+      step.kind === 'OBSERVATION_CAPTURE' &&
+      (step.action as { action?: string } | undefined)?.action === 'CAPTURE',
+  )!;
 }
 
 test.beforeEach(async ({ browserName: _browserName }, testInfo) => {
@@ -189,7 +275,13 @@ test('真实页面闭环、关键规则、跨进程基线、复测与重结算',
 
   const policy = structuredClone(definition.policy);
   policy.version = '0.2.0';
+  // PIECEWISE_LINEAR 由控制点决定映射（max 不参与，见 packages/scoring/src/index.ts#normalize），
+  // 因此口径改宽需同时改控制点：1 个标题从满分变为 50 分。
   policy.bindings[0]!.max = 2;
+  policy.bindings[0]!.controlPoints = [
+    { x: 0, y: 0 },
+    { x: 2, y: 100 },
+  ];
   policy.overallThreshold = 80;
   const policyFile = await jsonFile('policy.json', policy);
   const settled = await cli(['settle', fixed.runId, '--policy', policyFile]);
@@ -197,7 +289,8 @@ test('真实页面闭环、关键规则、跨进程基线、复测与重结算',
   expect((await cli(['report', fixed.runId])).report.evaluation.overallScore).toBe(50);
   expect((await cli(['inspect', fixed.runId, 'evaluation'])).policy.version).toBe('0.2.0');
   expect((await cli(['quality-gate', fixed.runId], 1)).overallScore).toBe(50);
-  const different = await cli(['compare', fixed.runId, 'main'], 4);
+  // 可比性判定失败属于契约/口径问题，CLI 返回 CONTRACT_ERROR(5)，非 EXECUTION_ERROR(4)。
+  const different = await cli(['compare', fixed.runId, 'main'], 5);
   expect(different.scoreDelta).toBeNull();
   expect(different.metricDeltas[0]?.delta).toBeNull();
   const baseline = (await cli(['baseline', 'list'])).baselines[0];
@@ -235,7 +328,7 @@ test('嵌套 YAML、单文档 JSON、离线数据、空证据和合法 false', a
   metric.direction = 'HIGHER_IS_BETTER';
   booleanDefinition.policy.bindings = [{ metricId: metric.id, normalization: 'NONE', weight: 1 }];
   booleanDefinition.rules[0]!.expression = { op: 'EQ', metricId: metric.id, expected: false };
-  booleanDefinition.steps.find((step) => step.stepId === 'capture')!.action = {
+  captureStep(booleanDefinition).action = {
     action: 'CAPTURE',
     extractor: 'VISIBLE',
     selector: '#missing',
@@ -246,7 +339,11 @@ test('嵌套 YAML、单文档 JSON、离线数据、空证据和合法 false', a
   const report = (await cli(['report', bool.runId])).report;
   expect(report.metrics[0]).toMatchObject({ status: 'MEASURED', value: false });
   expect(report.rules[0]?.outcome).toBe('PASS');
-  expect(bool.evaluation.overallScore).toBe(0);
+  // 布尔值不参与数值评分（scoring 仅接受 number），但必须记为「已测量」而非缺数据；
+  // 本用例守住的是 `false` 不被误归为缺失，评分为 null 且覆盖度计入 measured。
+  expect(bool.evaluation.overallScore).toBeNull();
+  expect(bool.evaluation.coverage.measured).toBe(1);
+  expect(bool.evaluation.coverage.scored).toBe(0);
 });
 
 test('HTTP 重定向不能请求未授权目标，失败报告仍可读取', async () => {
@@ -274,7 +371,7 @@ test('真实任务连续采样可配对计算比率', async () => {
   metric.numeratorKey = 'n';
   metric.denominatorKey = 'd';
   metric.unit = 'ratio';
-  const capture = definition.steps.find((step) => step.stepId === 'capture')!;
+  const capture = captureStep(definition);
   const task: TaskDefinition = {
     id: 'task-ratio',
     schemaVersion: '1.0.0',
@@ -310,7 +407,7 @@ test('真实任务连续采样可配对计算比率', async () => {
 
 test('任务条件失败与未授权私网不能伪装成成功', async () => {
   const { definition } = await pageDefinition();
-  const capture = definition.steps.find((step) => step.stepId === 'capture')!;
+  const capture = captureStep(definition);
   const task: TaskDefinition = {
     id: 'task-check',
     schemaVersion: '1.0.0',

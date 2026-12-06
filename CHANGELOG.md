@@ -21,7 +21,8 @@ Phase 1 — 核心正确性与安全（UXQ-IMP-01 系列）
 - 缺失数据处置策略 `EXCLUDE_WITH_DISCLOSURE` 与数据状态枚举（UXQ-IMP-01-03）
 - 四层重复计分检测与聚合幂等性保证（UXQ-IMP-01-04）
 - 浏览器重定向逐跳安全校验（Origin 白名单 / 私网拒绝 / 降级拦截 / 循环检测，UXQ-IMP-01-05）
-- 12 项 Required Gates 质量门禁单一真源与 CI 阻断（UXQ-IMP-01-06）
+- 12 项 Required Gates 质量门禁单一真源与 CI 阻断（UXQ-IMP-01-06），含 RG-08 Browser E2E 硬阻断
+- 门禁降级豁免机制 `docs/implementation/gate-waivers.json`（原因/影响/风险/批准人/失效日期/替代验证/恢复条件 + 治理测试双向校验，UXQ-IMP-01-06 §18.2/§18.3/§18.5）；当前无活跃豁免
 
 Phase 2 — 测量可信与诊断（UXQ-IMP-02 系列）
 
@@ -46,12 +47,23 @@ Phase 3 — 架构演进与产品化（UXQ-IMP-03 系列）
 
 - 硬编码维度枚举统一为 Dimension Catalog 引用（UXQ-IMP-01-01）
 - 评分结果增加 `scoringModelVersion` 与有效指标数量披露（UXQ-IMP-01-02 / 01-03）
+- 扩展门禁编号由 `EG-01` 改为 `EG-11`，避让 UXQ-IMP-01-06 §7.2 已固定的 EG-01=Cross-browser Matrix
 
 ### 修复
 
+- 修正 `tests/e2e/browser/e2e-05-cli-pipeline.spec.ts` 与现行 CLI 契约的失配：按文档展开统一响应的 `data` 层、
+  按 kind+action 选取采集步骤并将页面定义收敛为单指标确定算术、适配 `PIECEWISE_LINEAR` 控制点与
+  `compare` 不可比较的 `CONTRACT_ERROR(5)` 退出码；全量 Browser E2E 本地 44 例全绿（计划 1.6-B 据此恢复阻断）
+- 修正 3.6-A 性能基线脚本测量空闭包的问题：`scripts/perf-baseline.mjs` 改为对
+  `evaluateResourceGuard` / `runIsolated` 的真实路径采样，并将并发目标纳入回归判定
+- 修复 `scripts/verify.mjs` 在 Windows 下 `spawnSync('pnpm', …)` 无法解析导致统一门禁入口不可用
 - 修复 35 个预存在的 typecheck 契约漂移错误（`FindingTemplate`、`ExitCode`、`StoredRun`、e2e 枚举迁移）
 
-## [0.1.0] - 2025-01-01
+## [0.1.0] - 未发布（基线版本）
+
+> 说明：`package.json` 声明的产品版本为 0.1.0，但仓库尚未创建任何 `v*` tag，
+> 因此本节记录的是本次改进开始前的基线能力，而非一次已发布的版本。
+> 首次发布时应按 `docs/architecture/versioning.md` 的发布流程打 tag 并补齐日期。
 
 ### 新增
 
@@ -74,5 +86,4 @@ Phase 3 — 架构演进与产品化（UXQ-IMP-03 系列）
 - Playwright 1.64.x（E2E 测试）
 - ESLint 9.x + Prettier 3.x
 
-[Unreleased]: https://github.com/RegalPine/regalpine-uxq/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/RegalPine/regalpine-uxq/releases/tag/v0.1.0
+[Unreleased]: https://github.com/RegalPine/regalpine-uxq/compare/f5fb9a8...HEAD

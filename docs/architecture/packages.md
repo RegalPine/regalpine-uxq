@@ -66,4 +66,4 @@ UXQ 采用三层架构。依赖方向只允许从高层指向低层或同层，�
 
 1. 更新本文件的分类与职责；
 2. 同步 `dependencies.test.ts` 的 `allowed` 与 `tiers`；
-3. 影响评价维度或契约时补 ADR（见 `docs/implementation/templates/`）。
+3. 影响评价维度或契约时在 `docs/implementation/decisions.md` 补 ADR（参照 ADR-001 的小节结构）。
